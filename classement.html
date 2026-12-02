@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090b10">
+<meta name="description" content="AnimeDle : profils de joueurs personnalisables, podium et classement local des tournois.">
+<title>Hall of Fame — AnimeDle ∞</title>
+<link rel="stylesheet" href="./arcade.css?v=1"><link rel="stylesheet" href="./tournoi.css?v=3">
+<style>
+:root{--accent:#b8a6ff;--shine:#c0f1df}
+.hall-hero{position:relative;overflow:hidden;padding:32px clamp(19px,4vw,36px);border:1px solid #474357;border-radius:22px;background:radial-gradient(circle at 82% 0%,#4c3b6999 0,transparent 42%),linear-gradient(140deg,#211f31,#121925)}
+.hall-hero::after{content:"∞";font-size:clamp(135px,28vw,250px);font-weight:900;position:absolute;right:-21px;bottom:-130px;opacity:.075;pointer-events:none}
+.hall-hero>*{position:relative;z-index:1}.hall-hero h1{font-size:clamp(33px,6vw,67px);line-height:1.04;font-weight:950;letter-spacing:-2.3px;margin:12px 0}.hall-hero h1 em{font-style:normal;color:#c0aeff}.hall-hero p{color:#bac1d1;max-width:570px;font-size:13px;margin:10px 0 0}.hall-eyebrow{display:inline-flex;align-items:center;gap:7px;color:#c7e8d8;border:1px solid #567568;border-radius:100px;padding:7px 12px;font-size:10px;font-weight:850;letter-spacing:1px;text-transform:uppercase;background:#2e483f63}
+.hall-top-actions{margin-top:19px;display:flex;gap:10px;flex-wrap:wrap}
+.hall-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:20px 0}
+.hall-stat{border:1px solid #364452;border-radius:14px;background:#161c26;padding:16px 18px}.hall-stat strong{font-size:clamp(24px,4vw,35px);line-height:1.1;display:block;font-variant-numeric:tabular-nums}.hall-stat span{font-size:11px;color:#a8b4c6;font-weight:700}
+.hall-two{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,.78fr);gap:17px}
+.hall-section-head{display:flex;justify-content:space-between;align-items:center;gap:11px;margin-bottom:16px;flex-wrap:wrap}.hall-section-head h2{margin:0;font-size:18px}.hall-section-head small{color:#a7b5c3;font-size:11px}
+.hall-podium{display:grid;grid-template-columns:repeat(3,1fr);align-items:end;gap:11px;margin:8px 0 20px;min-height:180px}
+.hall-podium-card{border:1px solid #51546b;padding:15px 8px 12px;text-align:center;border-radius:15px;background:linear-gradient(145deg,#28283b,#1d2434);min-width:0}
+.hall-podium-card.first{background:linear-gradient(145deg,#4a3e31,#2a2833);border-color:#907555;min-height:170px}
+.hall-podium-card .medal{display:block;font-size:25px;margin-bottom:8px}.hall-podium-card .av{margin:0 auto 8px;display:grid;place-items:center;width:53px;height:53px;border-radius:50%;border:2px solid #ebedff69;font-size:29px;box-shadow:0 6px 21px #0005}
+.hall-podium-card strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px}.hall-podium-card b{display:block;font-size:18px;color:#c9e6d3}.hall-podium-card small{display:block;font-size:10px;color:#aab8ca}
+.hall-empty{color:#aeb9ca;background:#1a2130;border:1px dashed #506172;border-radius:12px;padding:20px;text-align:center;font-size:13px}
+.hall-table-wrap{overflow-x:auto;border-radius:12px}.hall-table{width:100%;border-collapse:separate;border-spacing:0;border:1px solid #354050;border-radius:12px;overflow:hidden}.hall-table th{background:#242b3a;color:#a9bdd0;font-size:10px;letter-spacing:1px;text-align:left;padding:11px 9px}.hall-table td{padding:10px 9px;border-top:1px solid #2e3746;font-size:12px;font-variant-numeric:tabular-nums}.hall-table tr{background:#181f2b}.hall-table tr:hover{background:#293044}.hall-table tr.is-selected{background:#2c2c45}
+.hall-person-btn{display:flex;align-items:center;gap:9px;color:#f0f3ff;background:none;border:0;text-align:left;font-weight:850;max-width:205px;width:100%;padding:0;cursor:pointer}.hall-person-btn span:last-child{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}.hall-small-avatar{height:34px;width:34px;flex:none;border-radius:10px;display:grid;place-items:center;font-size:20px;border:1px solid #ffffff3d}
+.hall-sort{background:#202839;color:#e3eaf5;border:1px solid #46516a;border-radius:9px;padding:8px;font-size:11px}
+.hall-profile{border:1px solid #48405f;border-radius:17px;overflow:hidden;background:#1b2230}
+.hall-cover{height:91px;background:linear-gradient(125deg,#4d3881,#294253);position:relative}.hall-cover:after{content:"✦";position:absolute;right:18px;top:-35px;font-size:150px;opacity:.12;transform:rotate(15deg)}
+.hall-id{padding:0 20px 23px}.hall-main-avatar{height:88px;width:88px;display:grid;place-items:center;font-size:46px;border:5px solid #1b2230;border-radius:24px;margin-top:-44px;position:relative;box-shadow:0 7px 24px #0006}
+.hall-id h3{margin:12px 0 2px;font-size:25px;line-height:1.2;overflow-wrap:anywhere}.hall-id .tag{font-size:11px;color:#b9a4ec;font-weight:900;letter-spacing:.7px;text-transform:uppercase}.hall-id p{font-size:12px;color:#b3c1cf;margin:9px 0 16px}.hall-profile-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.hall-profile-kpis>div{text-align:center;background:#263044;padding:9px 3px;border-radius:10px}.hall-profile-kpis strong{display:block;font-size:21px}.hall-profile-kpis span{font-size:10px;color:#afbdd0}
+.hall-level-info{display:flex;justify-content:space-between;gap:7px;color:#afb9cb;font-size:10px;margin:15px 0 7px}.hall-level-info b{color:#efedff}
+.hall-create{display:grid;grid-template-columns:1fr 1fr;gap:11px}.hall-create .wide{grid-column:1/-1}
+.hall-emojis{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}
+.hall-emojis button{border:1px solid #465568;background:#212939;border-radius:10px;min-height:43px;font-size:23px}
+.hall-emojis button.active{border:2px solid #c8b2ff;background:#4b406a}
+.hall-colors{display:flex;gap:10px;flex-wrap:wrap}
+.hall-colors button{width:34px;height:34px;border-radius:50%;border:2px solid #ffffff50}
+.hall-colors button.active{outline:2px solid #fff;outline-offset:3px}
+.hall-history{display:grid;gap:9px}.hall-history-row{padding:13px;border:1px solid #39475a;background:#1c2330;border-radius:12px;display:flex;justify-content:space-between;gap:13px;font-size:12px}.hall-history-row strong{display:block}.hall-history-row small{color:#a7b7c8}.hall-history-row b{color:#c3efcc;white-space:nowrap}
+.hall-live{background:linear-gradient(90deg,#1e3031,#242439);border:1px solid #496766;border-radius:15px;padding:16px;margin:17px 0}.hall-live strong{font-size:13px}.hall-live p{font-size:12px;color:#b3c8c1;margin:7px 0 0}
+.hall-live-players{display:flex;flex-wrap:wrap;gap:9px;margin:13px 0 0}.hall-live-players span{padding:7px 11px;background:#1b2b30;border-radius:100px;border:1px solid #496467;font-size:11px;font-weight:780}
+.hall-privacy{border:1px solid #586578;background:#222839;color:#c0cadb;border-radius:13px;padding:13px 16px;font-size:12px;margin:20px 0}
+@media(max-width:870px){.hall-two{grid-template-columns:1fr}.hall-profile{max-width:560px;margin:0 auto}.hall-stats{margin:14px 0}.hall-create{grid-template-columns:1fr}.hall-create .wide{grid-column:auto}}
+@media(max-width:550px){.hall-podium{gap:7px}.hall-podium-card{padding:11px 4px}.hall-podium-card .av{width:44px;height:44px}.hall-podium-card strong{font-size:10px}.hall-podium-card b{font-size:16px}.hall-podium-card.first{min-height:158px}.hall-stat{padding:13px 10px}.hall-table th,.hall-table td{padding:10px 6px}.hall-emojis{grid-template-columns:repeat(6,1fr);gap:4px}.hall-person-btn{max-width:110px}}
+</style></head>
+<body>
+<div class="av-wrap">
+<header class="av-bar"><a class="av-logo" href="./index.html"><i>∞</i> ANIMEDLE</a><a href="./index.html" class="av-back">← Tous les jeux</a></header>
+<section class="hall-hero">
+ <span class="hall-eyebrow">🏅 Hall of Fame · Sur cet appareil</span>
+ <h1>PROFILS &amp;<br><em>CLASSEMENT</em></h1>
+ <p>Crée ton pseudo, choisis ton avatar et collectionne les victoires de vos tournois anime. Un classement qui grandit après chaque tournoi de 10 manches !</p>
+ <div class="hall-top-actions"><a class="av-btn" href="./index.html">🎮 Jouer maintenant</a><a class="av-btn secondary" href="#profile-editor">✎ Personnaliser mon profil</a></div>
+</section>
+<div class="hall-stats" aria-label="Statistiques locales">
+ <div class="hall-stat"><strong id="hall-people">0</strong><span>joueurs locaux</span></div>
+ <div class="hall-stat"><strong id="hall-matches">0</strong><span>tournois terminés</span></div>
+ <div class="hall-stat"><strong id="hall-points">0</strong><span>points attribués</span></div>
+</div>
+<section class="hall-live" id="hall-live" hidden>
+ <strong>🟢 Tournoi en cours · <span id="hall-live-step"></span></strong>
+ <p>Les points de ce tournoi sont provisoires. Ils rejoindront le classement général à la fin de la manche 10.</p>
+ <div class="hall-live-players" id="hall-live-players"></div>
+</section>
+<div class="hall-two">
+<div>
+ <section class="av-panel">
+  <div class="hall-section-head"><h2>🏆 Le podium</h2><small>Tous les tournois terminés</small></div>
+  <div class="hall-podium" id="hall-podium"></div>
+  <div class="hall-section-head"><h2>Classement général</h2><select class="hall-sort" id="hall-sort" aria-label="Trier le classement"><option value="points">Trier : points</option><option value="wins">Trier : victoires</option><option value="played">Trier : tournois joués</option></select></div>
+  <div class="hall-table-wrap"><table class="hall-table"><thead><tr><th>Rang</th><th>Joueur</th><th>Points</th><th>Titres</th><th>Tournois</th></tr></thead><tbody id="hall-rows"></tbody></table></div>
+  <p class="av-sub">Classement construit avec les résultats des tournois terminés sur ce navigateur. Les égalités en première place comptent comme des titres partagés.</p>
+ </section>
+ <section class="av-panel" id="hall-history-panel">
+  <div class="hall-section-head"><h2>📜 Derniers tournois</h2><small id="hall-history-count">0 enregistrés</small></div>
+  <div class="hall-history" id="hall-history"></div>
+ </section>
+</div>
+<div>
+ <section class="av-panel">
+  <div class="hall-section-head"><h2>✨ Carte de joueur</h2><small id="hall-profile-rank">Rookie</small></div>
+  <div class="hall-profile">
+   <div class="hall-cover" id="hall-cover"></div>
+   <div class="hall-id">
+    <div class="hall-main-avatar" id="hall-avatar">🎮</div>
+    <h3 id="hall-profile-name">Ton prochain champion</h3>
+    <span class="tag" id="hall-profile-title">Rookie · niveau 1</span>
+    <p id="hall-profile-bio">Crée un profil pour commencer.</p>
+    <div class="hall-profile-kpis"><div><strong id="hall-profile-points">0</strong><span>Points</span></div><div><strong id="hall-profile-wins">0</strong><span>Titres</span></div><div><strong id="hall-profile-played">0</strong><span>Tournois</span></div></div>
+    <div class="hall-level-info"><span id="hall-xp-label">0 XP</span><b id="hall-next-label">Prochain palier : 200 XP</b></div>
+    <div class="av-progress"><div class="av-progress-bar" id="hall-level-bar"></div></div>
+   </div>
+  </div>
+ </section>
+ <section class="av-panel" id="profile-editor">
+  <div class="hall-section-head"><h2>✎ Personnaliser</h2><small>Profil local, sans compte</small></div>
+  <form id="hall-profile-form">
+   <div class="av-field"><label for="hall-profile-select">Profil à personnaliser</label><select class="av-select" id="hall-profile-select"><option value="new">+ Créer un nouveau profil</option></select></div>
+   <div class="av-field" style="margin-top:13px"><label for="hall-edit-name">Pseudo</label><input class="av-input" id="hall-edit-name" maxlength="22" required placeholder="Ex. ShadowHunter" autocomplete="off"></div>
+   <p class="av-sub" style="margin-top:6px">Pour retrouver tes scores, garde le même pseudo dans les tournois. N'utilise pas d'informations personnelles.</p>
+   <div class="av-field" style="margin-top:15px"><label>Avatar</label><div class="hall-emojis" id="hall-avatar-options" role="group" aria-label="Choisir un avatar"></div></div>
+   <div class="av-field" style="margin-top:15px"><label>Couleur du profil</label><div class="hall-colors" id="hall-color-options" role="group" aria-label="Choisir une couleur"></div></div>
+   <div class="av-field" style="margin-top:15px"><label for="hall-edit-universe">Anime préféré</label><select class="av-select" id="hall-edit-universe"><option value="">Aucun pour l'instant</option><option>Naruto</option><option>Jujutsu Kaisen</option><option>Hunter × Hunter</option><option>Attack on Titan</option><option>Tokyo Ghoul</option><option>One Piece</option><option>Demon Slayer</option><option>Death Note</option><option>Autre</option></select></div>
+   <div class="av-field" style="margin-top:15px"><label for="hall-edit-bio">Ta devise (60 caractères)</label><input class="av-input" id="hall-edit-bio" maxlength="60" placeholder="Ex. Toujours prêt pour un duel"></div>
+   <p class="av-alert error" id="hall-error" hidden role="alert"></p>
+   <div class="av-actions"><button type="submit" class="av-btn full">💾 Enregistrer mon profil</button></div>
+  </form>
+ </section>
+</div>
+</div>
+<div class="hall-privacy">🔒 <strong>Classement local :</strong> les pseudos, avatars et scores sont enregistrés uniquement dans ce navigateur. Ce n'est pas encore un classement mondial et les profils ne sont pas des comptes en ligne. Pour jouer depuis plusieurs appareils avec les mêmes scores, il faudra un service de comptes et une base de données.</div>
+<footer class="av-footer">AnimeDle ∞ · <a href="./index.html">Accueil</a> · <a href="https://github.com/Rxse0/animedle-infini">GitHub</a></footer>
+</div>
+<script src="./tournoi.js?v=4" defer></script>
+<script>
+(() => {
+"use strict";
+const PROFILE_KEY="animedle-profils-v1",HISTORY_KEY="animedle-historique-v1",TOURNAMENT_KEY="animedle-tournoi-10manches-v1";
+const AVATARS=["🎮","🥷","⚡","🔥","🐉","🦊","🕷️","👑","🌙","💎","🧠","🌀"];
+const COLORS=["#87dfb9","#aab4ff","#f6b3cf","#ffcb7a","#78c3ef","#c3d989"];
+const $=id=>document.getElementById(id);
+const key=s=>String(s||"").trim().normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase("fr");
+const cleanName=s=>String(s||"").trim().slice(0,22);
+const read=(k)=>{try{return JSON.parse(localStorage.getItem(k)||"{}")}catch{return {}}};
+const profiles=()=>{const p=read(PROFILE_KEY);return Array.isArray(p.profiles)?p.profiles.filter(x=>x&&typeof x.name==="string"&&x.name.trim()):[]};
+const matches=()=>{const d=read(HISTORY_KEY);return Array.isArray(d.matches)?d.matches.filter(x=>x&&x.id&&Array.isArray(x.players)&&x.players.length>=3&&x.players.length<=6):[]};
+let selected="",avatar=AVATARS[0],color=COLORS[0],editingNew=true;
+function rankFor(xp){
+ const levels=[{xp:0,title:"Rookie"},{xp:200,title:"Challenger"},{xp:600,title:"Élite"},{xp:1400,title:"Maître"},{xp:2800,title:"Légende"}];
+ let level=levels[0],index=0;
+ for(let i=0;i<levels.length;i++)if(xp>=levels[i].xp){level=levels[i];index=i}
+ const next=levels[index+1];
+ return {level:level.title,index:index+1,low:level.xp,high:next?next.xp:null,pct:next?Math.max(0,Math.min(100,100*(xp-level.xp)/(next.xp-level.xp))):100};
+}
+function summary(){
+ const data=new Map();
+ function add(name){
+  const k=key(name);if(!k)return;
+  if(!data.has(k))data.set(k,{key:k,name:cleanName(name),points:0,wins:0,played:0,xp:0,profile:null});
+  return data.get(k);
+ }
+ for(const p of profiles()){const item=add(p.name);if(item)item.profile=p}
+ for(const t of matches()){
+  const arr=t.players.filter(p=>p&&typeof p.name==="string"&&Number.isFinite(p.points)&&p.points>=0&&p.points<=10);
+  if(!arr.length)continue;
+  const max=Math.max(...arr.map(x=>x.points));
+  for(const p of arr){
+   const item=add(p.name);
+   if(!item)continue;
+   item.points+=p.points;item.played++;if(p.points===max)item.wins++;
+  }
+ }
+ const ongoing=read(TOURNAMENT_KEY);
+ if(ongoing.active&&Array.isArray(ongoing.names))ongoing.names.forEach(add);
+ const result=[...data.values()];
+ result.forEach(o=>{o.xp=o.points*25+o.wins*100+o.played*10});
+ return result;
+}
+const el=(tag,className,textContent)=>{
+ const node=document.createElement(tag);if(className)node.className=className;
+ if(textContent!==undefined)node.textContent=String(textContent);return node
+};
+function decorated(p){return {avatar:AVATARS.includes(p?.profile?.avatar)?p.profile.avatar:"🎮",color:COLORS.includes(p?.profile?.color)?p.profile.color:COLORS[0]}}
+function sorting(items){
+ const mode=$("hall-sort").value;
+ return [...items].sort((a,b)=>{
+  const cmp=mode==="wins"?b.wins-a.wins:mode==="played"?b.played-a.played:b.points-a.points;
+  return cmp||b.points-a.points||b.wins-a.wins||a.name.localeCompare(b.name,"fr")
+ });
+}
+function renderPodium(items){
+ const wrap=$("hall-podium");wrap.replaceChildren();
+ const ranked=[items[1],items[0],items[2]];
+ if(!items.length){const empty=el("div","hall-empty","Aucun champion pour le moment. Termine un tournoi à 3–6 joueurs pour débloquer le podium !");empty.style.gridColumn="1 / -1";wrap.append(empty);return}
+ ranked.forEach((p,index)=>{
+  if(!p){wrap.append(el("div"));return}
+  const look=decorated(p),card=el("div","hall-podium-card"+(index===1?" first":""));
+  const medal=el("span","medal",["🥈","🥇","🥉"][index]);
+  const av=el("span","av",look.avatar);av.style.backgroundColor=look.color+"33";av.style.borderColor=look.color;
+  const name=el("strong",null,p.name),points=el("b",null,p.points+" pts"),small=el("small",null,p.wins+" titre"+(p.wins>1?"s":""));
+  card.append(medal,av,name,points,small);wrap.append(card);
+ });
+}
+function renderTable(items){
+ const tbody=$("hall-rows"),fragment=document.createDocumentFragment();
+ if(!items.length){
+  const tr=el("tr"),td=el("td",null,"Aucun joueur enregistré. Crée un profil ou lance un tournoi !");td.colSpan=5;tr.append(td);tbody.replaceChildren(tr);return
+ }
+ let rank=0;
+ items.forEach((p,i)=>{
+  if(i===0||p.points!==items[i-1].points)rank=i+1;
+  const tr=el("tr",key(selected)===p.key?"is-selected":"");
+  const place=el("td",null,rank<=3?["🥇","🥈","🥉"][rank-1]:rank);
+  const nameCell=el("td"),button=el("button","hall-person-btn"),look=decorated(p);
+  button.type="button";button.setAttribute("aria-label","Voir le profil de "+p.name);
+  const avatarEl=el("span","hall-small-avatar",look.avatar);avatarEl.style.backgroundColor=look.color+"33";avatarEl.style.borderColor=look.color;
+  button.append(avatarEl,el("span",null,p.name));button.addEventListener("click",()=>choose(p.key));
+  nameCell.append(button);
+  tr.append(place,nameCell,el("td",null,p.points),el("td",null,p.wins),el("td",null,p.played));fragment.append(tr);
+ });
+ tbody.replaceChildren(fragment);
+}
+function displayProfile(p){
+ const look=decorated(p),name=p?.name||"Ton prochain champion",xp=p?.xp||0;
+ const lvl=rankFor(xp);
+ $("hall-avatar").textContent=look.avatar;$("hall-avatar").style.backgroundColor=look.color;
+ $("hall-cover").style.background="linear-gradient(125deg,"+look.color+"89,#262b43)";
+ $("hall-profile-name").textContent=name;
+ $("hall-profile-title").textContent=lvl.level+" · Niveau "+lvl.index;
+ $("hall-profile-rank").textContent=lvl.level;
+ const favorite=p?.profile?.universe?" · Fan de "+p.profile.universe:"";
+ $("hall-profile-bio").textContent=(p?.profile?.bio||"Prêt pour la prochaine manche !")+favorite;
+ $("hall-profile-points").textContent=p?.points||0;
+ $("hall-profile-wins").textContent=p?.wins||0;
+ $("hall-profile-played").textContent=p?.played||0;
+ $("hall-xp-label").textContent=xp+" XP";
+ $("hall-next-label").textContent=lvl.high!==null?"Prochain palier : "+lvl.high+" XP":"Rang maximum !";
+ $("hall-level-bar").style.width=lvl.pct+"%";
+}
+function renderHistory(){
+ const list=matches().slice(-7).reverse(),wrap=$("hall-history");wrap.replaceChildren();
+ $("hall-history-count").textContent=matches().length+" enregistrés";
+ if(!list.length){wrap.append(el("div","hall-empty","Aucun tournoi terminé. Le premier classement apparaîtra après 10 manches."));return}
+ for(const m of list){
+  const players=m.players.filter(x=>x&&Number.isFinite(x.points)),highest=Math.max(0,...players.map(x=>x.points));
+  const winners=players.filter(x=>x.points===highest).map(x=>x.name).join(" · ");
+  const item=el("div","hall-history-row");
+  const info=el("div"),winner=el("strong",null,"🏆 "+winners),date=el("small",null,new Date(m.date||Date.now()).toLocaleDateString("fr-FR")+" · "+players.length+" joueurs");
+  info.append(winner,date);item.append(info,el("b",null,highest+" pts"));wrap.append(item);
+ }
+}
+function live(){
+ const match=read(TOURNAMENT_KEY),wrap=$("hall-live");
+ if(!match.active||!Array.isArray(match.names)||!Array.isArray(match.rounds)||match.finished){wrap.hidden=true;return}
+ wrap.hidden=false;
+ $("hall-live-step").textContent="manche "+(match.round||1)+" / 10";
+ const view=$("hall-live-players");view.replaceChildren();
+ match.names.forEach((name,i)=>{
+  const points=match.rounds.reduce((sum,row)=>sum+(Array.isArray(row)&&row[i]?1:0),0);
+  view.append(el("span",null,name+" · "+points+" pt"+(points>1?"s":"")));
+ });
+}
+function selectedProfile(items){return items.find(p=>p.key===selected)||null}
+function refresh(){
+ const all=summary(),ordered=sorting(all),m=matches();
+ $("hall-people").textContent=all.length;$("hall-matches").textContent=m.length;
+ $("hall-points").textContent=m.reduce((n,match)=>n+match.players.reduce((sum,p)=>sum+(Number(p.points)||0),0),0);
+ const scored=sorting(all.filter(p=>p.played>0));renderPodium(scored);renderTable(ordered);renderHistory();live();
+ if(!selected&&all.length)selected=ordered[0].key;
+ displayProfile(selectedProfile(all));
+ const selector=$("hall-profile-select"),value=editingNew?"new":selected;
+ selector.replaceChildren(el("option",null,"+ Créer un nouveau profil"));selector.firstChild.value="new";
+ for(const p of all.sort((a,b)=>a.name.localeCompare(b.name,"fr"))){const option=el("option",null,p.name);option.value=p.key;selector.append(option)}
+ selector.value=value==="new"||!all.some(p=>p.key===value)?"new":value;
+}
+function renderChoices(){
+ const emojis=$("hall-avatar-options");emojis.replaceChildren();
+ AVATARS.forEach(symbol=>{
+  const button=el("button",symbol===avatar?"active":"",symbol);button.type="button";button.setAttribute("aria-label","Avatar "+symbol);
+  button.setAttribute("aria-pressed",String(symbol===avatar));button.addEventListener("click",()=>{avatar=symbol;renderChoices()});emojis.append(button);
+ });
+ const colors=$("hall-color-options");colors.replaceChildren();
+ COLORS.forEach(c=>{
+  const button=el("button",c===color?"active":"");button.type="button";button.style.backgroundColor=c;
+  button.setAttribute("aria-label","Couleur "+c);button.setAttribute("aria-pressed",String(c===color));
+  button.addEventListener("click",()=>{color=c;renderChoices()});colors.append(button);
+ });
+}
+function fillEditor(){
+ const current=selectedProfile(summary()),p=editingNew?null:current?.profile;
+ $("hall-profile-select").value=editingNew?"new":selected;
+ $("hall-edit-name").readOnly=!editingNew;
+ $("hall-edit-name").value=editingNew?"":current?.name||"";
+ $("hall-edit-bio").value=p?.bio||"";
+ $("hall-edit-universe").value=p?.universe||"";
+ avatar=AVATARS.includes(p?.avatar)?p.avatar:AVATARS[0];
+ color=COLORS.includes(p?.color)?p.color:COLORS[0];renderChoices();
+}
+function choose(pkey){
+ selected=pkey;editingNew=false;refresh();fillEditor();
+}
+$("hall-profile-select").addEventListener("change",()=>{
+ const value=$("hall-profile-select").value;
+ if(value==="new"){editingNew=true;selected="";refresh();fillEditor();return}
+ choose(value);
+});
+$("hall-sort").addEventListener("change",refresh);
+$("hall-profile-form").addEventListener("submit",event=>{
+ event.preventDefault();
+ const name=cleanName($("hall-edit-name").value),bio=$("hall-edit-bio").value.trim().slice(0,60),
+ universe=$("hall-edit-universe").value;
+ const error=$("hall-error");
+ if(!name||name.length>22){error.textContent="Entre un pseudo de 1 à 22 caractères.";error.hidden=false;return}
+ const existing=profiles(),k=key(name),index=existing.findIndex(p=>key(p.name)===k);
+ if(editingNew&&index>=0){error.textContent="Ce pseudo existe déjà : sélectionne-le dans la liste pour modifier son profil.";error.hidden=false;return}
+ const entry={name,avatar,color,bio,universe,createdAt:index>=0?existing[index].createdAt||Date.now():Date.now()};
+ if(index>=0)existing[index]=entry;else existing.push(entry);
+ try{localStorage.setItem(PROFILE_KEY,JSON.stringify({version:1,profiles:existing.slice(0,100)}))}
+ catch{error.textContent="Impossible d'enregistrer : vérifie que le stockage du navigateur est autorisé.";error.hidden=false;return}
+ error.hidden=true;editingNew=false;selected=k;refresh();fillEditor();
+});
+window.addEventListener("storage",e=>{if([PROFILE_KEY,HISTORY_KEY,TOURNAMENT_KEY].includes(e.key))refresh()});
+window.addEventListener("animedle:tournoi-change",refresh);
+refresh();fillEditor();
+})();
+</script>
+</body></html>
