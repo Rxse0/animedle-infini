@@ -65,3 +65,8 @@
 .tournoi-footer-controls{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:12px}
 .tournoi-reset-wrap span{flex:1}
 @media(max-width:520px){#tournoi-name-fields{grid-template-columns:1fr}.tournoi-footer-controls{gap:6px;max-width:180px}}
+
+/* Hall of Fame navigation inside tournaments */
+.tournoi-rank-link{display:inline-block;margin-top:8px;color:#c2f3dd;text-decoration:underline;text-underline-offset:3px;font-weight:800}
+.tournoi-rank-link:hover{color:#fff}
+.tournoi-rank-link:focus-visible{outline:2px solid #aff4cd;outline-offset:3px}
