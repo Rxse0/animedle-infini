@@ -38,7 +38,7 @@
  <div class="av-pill-row"><span class="av-chip">✅ <b id="face-wins">0</b> trouvés</span><span class="av-chip">🔥 <b id="face-streak">0</b> de suite</span></div>
 </div>
 <div class="face-layout">
- <div><div class="face-stage" id="face-stage"><div class="face-cover" id="face-loading"><div style="font-size:44px">👁️</div><div id="face-load-label">Chargement des personnages…</div></div><img class="face-photo" id="face-photo" alt="Visage d'un personnage mystère" hidden><div class="face-mask"></div><span class="face-symbol" id="face-step-label">MYSTÈRE</span></div><div class="face-tools"><button class="av-btn secondary" id="face-hint" type="button" disabled>👁️ Plus d'indices</button><button class="av-btn ghost" id="face-skip" type="button" disabled>Révéler</button></div><p class="av-sub av-center">Images de personnages chargées depuis Jikan / MyAnimeList. Une connexion Internet est nécessaire.</p></div>
+ <div><div class="face-stage" id="face-stage"><div class="face-cover" id="face-loading"><div style="font-size:44px">👁️</div><div id="face-load-label">Chargement des personnages…</div><button id="face-retry" type="button" class="av-btn secondary" hidden>↻ Réessayer</button></div><img class="face-photo" id="face-photo" alt="Visage d'un personnage mystère" referrerpolicy="no-referrer" hidden><div class="face-mask"></div><span class="face-symbol" id="face-step-label">MYSTÈRE</span></div><div class="face-tools"><button class="av-btn secondary" id="face-hint" type="button" disabled>👁️ Plus d'indices</button><button class="av-btn ghost" id="face-skip" type="button" disabled>Révéler</button></div><p class="av-sub av-center">Portraits chargés depuis AniList (avec source de secours). Connexion Internet nécessaire.</p></div>
  <div><div class="av-meta" style="margin-bottom:13px"><span>UNIVERS</span><strong id="face-series">Anime mystère</strong></div><p class="face-question">À toi de <em>deviner !</em></p><p class="av-sub">Clique sur une réponse, ou utilise « Plus d'indices » pour dévoiler davantage le visage.</p><div class="face-seq" id="face-seq"><span class="on"></span><span></span><span></span></div>
  <div class="av-answer-list" id="face-choices" style="grid-template-columns:1fr 1fr"></div>
  <div class="face-reveal-box" id="face-reveal-box" hidden><span>LE PERSONNAGE ÉTAIT</span><b id="face-reveal-name"></b><span id="face-result-text"></span></div>
@@ -57,7 +57,7 @@ const universes=[
  {id:22319,name:"Tokyo Ghoul"},{id:21,name:"One Piece"},{id:38000,name:"Demon Slayer"},{id:31964,name:"My Hero Academia"},
  {id:1535,name:"Death Note"},{id:5114,name:"Fullmetal Alchemist"}
 ];
-const CACHE="animedle-face-pools-v1",STATS="animedle-face-stats-v1";
+const CACHE="animedle-face-pools-v2",STATS="animedle-face-stats-v1";
 const status={round:0,correct:0,streak:0,current:null,step:0,locked:false,choices:[],bag:[],lastName:null};
 let pools={},loading=false,sequence=0;
 try{const d=JSON.parse(localStorage.getItem(STATS)||"{}");status.round=Number.isFinite(d.round)&&d.round>=0?d.round:0;status.correct=Number.isFinite(d.correct)?d.correct:0;status.streak=Number.isFinite(d.streak)?d.streak:0;}catch{}
@@ -66,30 +66,82 @@ function save(){try{localStorage.setItem(STATS,JSON.stringify({round:status.roun
 function savePool(){try{localStorage.setItem(CACHE,JSON.stringify({updated:Date.now(),pools}));}catch{}}
 function shuffle(a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
 function sleep(ms){return new Promise(ok=>setTimeout(ok,ms))}
-async function getPool(universe){
- if(Array.isArray(pools[universe.id])&&pools[universe.id].length>=4)return pools[universe.id];
- const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),10500);
+async function fetchJSON(url,options={},deadline=8000){
+ const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),deadline);
  try{
-  const res=await fetch("https://api.jikan.moe/v4/anime/"+universe.id+"/characters",{signal:controller.signal});
-  if(!res.ok)throw Error("HTTP "+res.status);
+  const res=await fetch(url,{...options,signal:controller.signal});
+  if(!res.ok)throw Error("Service indisponible : "+res.status);
   const json=await res.json();
-  const values=(Array.isArray(json.data)?json.data:[]).filter(item=>item&&item.character&&item.character.name&&
-    item.character.images&&item.character.images.jpg&&item.character.images.jpg.image_url)
-   .sort((a,b)=>(b.favorites||0)-(a.favorites||0))
-   .slice(0,45)
-   .map(item=>({name:item.character.name,image:item.character.images.jpg.image_url,series:universe.name,id:item.character.mal_id}));
-  const seen=new Set();const data=values.filter(x=>{const key=x.name.toLowerCase();if(seen.has(key))return false;seen.add(key);return true}).slice(0,30);
-  if(data.length<4)throw Error("Pas assez de personnages disponibles.");
-  pools[universe.id]=data;savePool();return data;
+  if(!json||json.errors)throw Error("Réponse du service incorrecte");
+  return json;
  }finally{clearTimeout(timeout)}
+}
+function uniqueImages(list){
+ return [...new Set(list.filter(u=>typeof u==="string"&&/^https:\/\//i.test(u)&&!u.includes("default.jpg")))].slice(0,4)
+}
+function cleanPool(values,universe){
+ const seen=new Set(),out=[];
+ for(const raw of values){
+  const name=String(raw.name||"").trim(),pictures=uniqueImages(raw.images||[]);
+  const normalized=name.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+  if(!name||!pictures.length||seen.has(normalized))continue;
+  seen.add(normalized);
+  out.push({name,images:pictures,image:pictures[0],series:universe.name,id:raw.id});
+ }
+ return out.slice(0,40);
+}
+async function fromAniList(universe){
+ const query="query($id:Int){Media(idMal:$id,type:ANIME){characters(page:1,perPage:50,sort:[FAVOURITES_DESC]){nodes{id name{full} image{large medium}}}}}";
+ const json=await fetchJSON("https://graphql.anilist.co",{
+  method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},
+  body:JSON.stringify({query,variables:{id:universe.id}})
+ },9500);
+ const nodes=json.data?.Media?.characters?.nodes;
+ if(!Array.isArray(nodes))throw Error("Personnages AniList indisponibles");
+ const pool=cleanPool(nodes.map(x=>({name:x.name?.full,id:x.id,images:[x.image?.large,x.image?.medium]})),universe);
+ if(pool.length<4)throw Error("Pas assez de personnages AniList");return pool;
+}
+async function fromEdge(universe){
+ const json=await fetchJSON("https://jikan.lucashdo.com/v1/anime/"+universe.id+"/characters",{},9500);
+ const raw=Array.isArray(json.data)?json.data:Array.isArray(json.data?.characters)?json.data.characters:[];
+ const items=raw.map(x=>{
+  const ch=x.character||x,images=ch.images||{},jpg=images.jpg||{},webp=images.webp||{},pic=ch.image||{};
+  return {name:ch.name,id:ch.malId||ch.mal_id||ch.id,
+   images:[images.large,images.medium,ch.imageUrl,pic.large,pic.medium,jpg.large_image_url,jpg.image_url,webp.large_image_url,webp.image_url]};
+ });
+ const pool=cleanPool(items,universe);
+ if(pool.length<4)throw Error("Pas assez de personnages sur le serveur de secours");return pool;
+}
+async function getPool(universe,forceBackup=false){
+ if(!forceBackup&&Array.isArray(pools[universe.id])&&pools[universe.id].length>=4&&pools[universe.id].every(x=>Array.isArray(x.images)))return pools[universe.id];
+ let data;
+ if(forceBackup)data=await fromEdge(universe);
+ else{
+  // Les deux sources sont indépendantes : la plus rapide qui fonctionne est utilisée.
+  data=await Promise.any([fromAniList(universe),fromEdge(universe)]);
+ }
+ pools[universe.id]=data;savePool();return data;
 }
 function preload(src){
  return new Promise(resolve=>{
-  const image=new Image(),timer=setTimeout(()=>resolve(false),9000);
-  image.onload=()=>{clearTimeout(timer);resolve(true)};
-  image.onerror=()=>{clearTimeout(timer);resolve(false)};
+  const image=new Image();let done=false;
+  const timeout=setTimeout(()=>finish(false),4500);
+  function finish(ok){if(done)return;done=true;clearTimeout(timeout);image.onload=null;image.onerror=null;resolve(ok)}
+  image.referrerPolicy="no-referrer";
+  image.onload=()=>finish(image.naturalWidth>0);
+  image.onerror=()=>finish(false);
   image.src=src;
  });
+}
+async function findWorkingPortrait(pool,previous){
+ const candidates=shuffle(pool).filter(x=>x.name!==previous).slice(0,7);
+ const tests=await Promise.all(candidates.map(async candidate=>{
+  for(const src of candidate.images.slice(0,3)){
+   if(await preload(src))return {...candidate,image:src};
+  }
+  return null;
+ }));
+ return tests.find(Boolean)||null;
 }
 function display(){
  $("face-count").textContent="MANCHE #"+String(status.round).padStart(3,"0");
@@ -128,46 +180,65 @@ function showLoading(message){
  $("face-load-label").textContent=message;
  $("face-loading").hidden=false;
  $("face-photo").hidden=true;
+ $("face-retry").hidden=true;
  $("face-stage").querySelector(".face-symbol").textContent="CHARGEMENT";
  $("face-choices").replaceChildren();
  $("face-reveal-box").hidden=true;
  $("face-hint").disabled=true;$("face-skip").disabled=true;$("face-next").disabled=true;
 }
 async function nextRound(){
- if(loading)return;loading=true;const ticket=++sequence;status.current=null;status.locked=false;status.step=0;
- showLoading("Recherche des portraits…");
+ const ticket=++sequence;loading=true;status.current=null;status.locked=false;status.step=0;
+ showLoading("Recherche d'un portrait…");
  const desired=$("face-universe").value;
- const options=desired==="all"?shuffle(universes):universes.filter(u=>String(u.id)===desired);
+ const options=desired==="all"?shuffle(universes).slice(0,4):universes.filter(u=>String(u.id)===desired);
  let chosen=null,others=[];
  for(const universe of options){
-  if(ticket!==sequence)break;
+  if(ticket!==sequence)return;
   try{
-   const pool=await getPool(universe);
-   const candidates=shuffle(pool).filter(x=>x.name!==status.lastName);
-   for(const candidate of candidates.slice(0,8)){
-    if(await preload(candidate.image)){chosen=candidate;others=pool.filter(x=>x.name!==candidate.name);break}
+   let pool=await getPool(universe);
+   chosen=await findWorkingPortrait(pool,status.lastName);
+   // Une liste correcte mais des images refusées par le CDN ? On essaie le serveur alternatif.
+   if(!chosen){
+    pool=await getPool(universe,true);
+    chosen=await findWorkingPortrait(pool,status.lastName);
    }
-   if(chosen)break;
-  }catch(e){if(options.length===1){$("face-load-label").textContent="Images indisponibles pour cet animé. Réessaie ou choisis un autre univers."}}
-  if(options.length>1)await sleep(550);
+   if(chosen){others=pool.filter(x=>x.name!==chosen.name);break}
+  }catch(err){
+   console.warn("Face Reveal : "+universe.name+" n'a pas répondu.",err);
+  }
+  if(options.length>1)await sleep(250);
  }
- if(ticket!==sequence){loading=false;return}
- if(!chosen){
-  showLoading("Impossible de charger les portraits. Vérifie ta connexion puis réessaie.");
-  $("face-next").disabled=false;$("face-next").textContent="Réessayer →";loading=false;return;
+ if(ticket!==sequence)return;
+ loading=false;
+ if(!chosen||others.length<3){
+  showLoading("Aucune image disponible actuellement. Essaie « Réessayer » ou sélectionne un autre animé.");
+  $("face-retry").hidden=false;
+  $("face-next").disabled=false;
+  $("face-next").textContent="Réessayer →";
+  return;
  }
  status.current=chosen;
  status.lastName=chosen.name;
  status.choices=shuffle([chosen,...shuffle(others).slice(0,3)]);
  status.round++;
- $("face-photo").src=chosen.image;
+ const photo=$("face-photo");
+ photo.onerror=()=>{
+  if(ticket!==sequence)return;
+  showLoading("L'image a été bloquée. Réessaie ou choisis un autre univers.");
+  $("face-retry").hidden=false;
+  $("face-next").disabled=false;
+  $("face-next").textContent="Réessayer →";
+  status.current=null;
+ };
+ photo.src=chosen.image;
  $("face-next").textContent="Personnage suivant →";
- loading=false;display();
+ display();
 }
 $("face-hint").addEventListener("click",()=>{if(status.current&&!status.locked&&status.step<2){status.step++;display()}});
 $("face-skip").addEventListener("click",()=>{if(status.current&&!status.locked)answer("")});
 $("face-next").addEventListener("click",nextRound);
-$("face-universe").addEventListener("change",()=>{if(!loading)nextRound()});
+$("face-universe").addEventListener("change",nextRound);
+$("face-retry").addEventListener("click",nextRound);
 display();nextRound();
 })();
 </script>
