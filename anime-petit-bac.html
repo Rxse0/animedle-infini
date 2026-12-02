@@ -1,0 +1,185 @@
+<!doctype html><html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090b10">
+<meta name="description" content="Anime Petit Bac : un jeu chronométré à quatre joueurs avec personnages, animés, techniques et lieux.">
+<title>Anime Petit Bac — AnimeDle</title>
+<link rel="stylesheet" href="./arcade.css?v=1"><link rel="stylesheet" href="./tournoi.css?v=1">
+<style>:root{--accent:#afdb94}.bac-letter{width:125px;height:125px;display:grid;place-items:center;background:radial-gradient(circle,#3c5a37,#182923);border:1px solid #639458;border-radius:22px;color:#d6ffb1;font-size:82px;line-height:1;font-weight:950;margin:17px auto 9px;box-shadow:0 12px 40px #0006}.bac-lead{text-align:center}.bac-lead h2{margin:0;font-size:21px}.bac-lead p{font-size:12px;color:#bbc6b8}.bac-clock{font-size:47px;font-weight:950;font-variant-numeric:tabular-nums;letter-spacing:-2px;color:#e3ffc7}.bac-clock.low{color:#ff979e}.bac-layout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:17px 0}.bac-card{padding:15px;background:#1a2226;border:1px solid #36484b;border-radius:13px}.bac-card h3{margin:0 0 11px;font-size:17px;letter-spacing:-.3px}.bac-card h3 span{color:#c3dfab;font-size:12px;font-weight:700}.bac-card .av-field{margin:8px 0}.bac-card .av-input{min-height:40px;padding:8px 10px;font-size:12px}.bac-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}.bac-score{padding:15px 10px;text-align:center;border-radius:12px;background:#202d29;border:1px solid #455b4a}.bac-score b{font-size:28px;display:block;color:#dbf8c4}.bac-score span{color:#bdcfbe;font-size:12px;overflow-wrap:anywhere}.bac-review{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.bac-review-card{border:1px solid #384846;border-radius:12px;padding:15px;background:#182127}.bac-review-card h3{margin:0 0 12px;font-size:15px}.bac-answer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #34413f}.bac-answer:last-child{border:0}.bac-answer small{display:block;color:#91aaa4}.bac-answer strong{font-size:13px;font-weight:750;overflow-wrap:anywhere}.bac-answer label{display:flex;align-items:center;gap:5px;font-size:11px;color:#c6dacc;white-space:nowrap;cursor:pointer}.bac-answer input{width:17px;height:17px;accent-color:#9ace8f}.bac-help{font-size:11px;color:#b1bfbe;line-height:1.75}.bac-progress{display:flex;gap:5px}.bac-progress>span{background:#374635;flex:1;height:6px;border-radius:100px}.bac-progress>span.on{background:#a5db99}
+@media(max-width:680px){.bac-layout,.bac-review{grid-template-columns:1fr}.bac-summary{grid-template-columns:repeat(2,1fr)}.bac-card{padding:12px}.bac-clock{font-size:37px}.bac-letter{width:100px;height:100px;font-size:65px}}
+</style></head>
+<body><main class="av-wrap">
+<header class="av-bar"><a href="./index.html" class="av-logo"><i>∞</i> ANIMEDLE</a><a href="./index.html" class="av-back">← Tous les jeux</a></header>
+<section class="av-heading"><span class="av-kicker">✍️ Mémoire, rapidité et créativité</span><h1>ANIME <em>PETIT BAC</em></h1><p>Une lettre, quatre catégories, quatre joueurs ! Trouvez des réponses avant la fin du temps, puis comparez-les et validez les points ensemble.</p></section>
+<section class="av-panel">
+<div class="av-panel-top"><h2 id="bac-heading">Nouvelle partie</h2><span class="av-tag" id="bac-badge">4 JOUEURS</span></div>
+<section id="bac-setup">
+<p class="av-sub">Saisissez vos prénoms. Si un tournoi à quatre est déjà commencé, vos noms sont repris automatiquement. Tout se joue sur ce même ordinateur.</p>
+<div class="av-grid2">
+<div class="av-field"><label for="bac-n0">Joueur 1</label><input id="bac-n0" class="av-input" placeholder="Prénom 1" maxlength="20"></div>
+<div class="av-field"><label for="bac-n1">Joueur 2</label><input id="bac-n1" class="av-input" placeholder="Prénom 2" maxlength="20"></div>
+<div class="av-field"><label for="bac-n2">Joueur 3</label><input id="bac-n2" class="av-input" placeholder="Prénom 3" maxlength="20"></div>
+<div class="av-field"><label for="bac-n3">Joueur 4</label><input id="bac-n3" class="av-input" placeholder="Prénom 4" maxlength="20"></div></div>
+<div class="av-grid2" style="margin-top:15px">
+<div class="av-field"><label for="bac-duration">Temps par manche</label><select class="av-select" id="bac-duration"><option value="90">90 secondes</option><option value="60">60 secondes</option><option value="120">120 secondes</option><option value="180">180 secondes (à tour de rôle)</option><option value="0">Sans chronomètre</option></select></div>
+<div class="av-field"><label for="bac-letter-option">Lettre</label><select class="av-select" id="bac-letter-option"><option value="random">Aléatoire</option></select></div>
+</div>
+<p class="av-alert error" id="bac-error" hidden>Indique quatre prénoms différents pour démarrer.</p>
+<div class="av-actions"><button type="button" class="av-btn full" id="bac-start">🎲 Tirer la lettre et jouer →</button></div>
+</section>
+<section id="bac-play" hidden>
+<div class="bac-lead"><div class="bac-letter" id="bac-letter">A</div><h2>Un mot commençant par <span id="bac-letter-text">A</span> !</h2><p>Personnage · Animé · Technique / Pouvoir · Lieu</p>
+<div class="bac-clock" id="bac-clock">90s</div></div>
+<div class="bac-progress" aria-hidden="true" id="bac-progress"><span class="on"></span><span></span><span></span><span></span></div>
+<div class="bac-layout" id="bac-input-cards"></div>
+<div class="av-actions"><button class="av-btn secondary" type="button" id="bac-pause">⏸ Pause</button><button class="av-btn" type="button" id="bac-finish">Terminer et corriger →</button></div>
+<p class="av-score-hint">Sur un seul clavier, passez-vous la place à tour de rôle et utilisez « Pause » si besoin. Chaque case accepte une réponse.</p>
+</section>
+<section id="bac-result" hidden>
+<div class="bac-lead"><div class="bac-letter" id="bac-result-letter">A</div><h2>Correction des réponses</h2><p>Une réponse valide et unique vaut 2 points ; une réponse identique à celle d'un autre joueur vaut 1 point ; une réponse incorrecte vaut 0.</p></div>
+<p class="av-alert" style="margin:15px 0">✅ Les réponses commençant par la bonne lettre sont pré-cochées. <strong>Vérifiez vous-mêmes</strong> si chaque réponse est bien un personnage, un animé, une technique ou un lieu.</p>
+<div class="bac-summary" id="bac-summary"></div>
+<div class="bac-review" id="bac-review"></div>
+<div class="av-actions"><button class="av-btn secondary" type="button" id="bac-new-names">Changer les noms</button><button class="av-btn" type="button" id="bac-next">Nouvelle lettre →</button></div>
+<p class="av-score-hint">🏆 Ce classement est celui du Petit Bac. Pour le <strong>tournoi commun de 10 manches</strong>, ouvrez le bouton Tournoi pour attribuer +1 au(x) vainqueur(s) de la manche.</p>
+</section></section>
+<footer class="av-footer">Petit Bac à validation manuelle · <a href="./index.html">Retour à tous les mini-jeux</a></footer>
+</main><script src="./tournoi.js?v=2" defer></script><script>
+(()=>{
+"use strict";
+const $=id=>document.getElementById(id);
+const LETTERS="ABCDEFGHIJKLMNOPRSTUV".split("");
+const CAT=[["character","Personnage"],["anime","Animé"],["technique","Technique / Pouvoir"],["place","Lieu"]];
+const KEY="animedle-petitbac-v1",TOURNAMENT="animedle-tournoi-10manches-v1";
+const defaults=()=>({version:1,phase:"setup",players:["","","",""],letter:"A",round:0,seconds:90,duration:90,paused:false,answers:Array.from({length:4},()=>["","","",""]),valid:Array.from({length:4},()=>[false,false,false,false])});
+let st=defaults(),ticker=null;
+try{
+ const old=JSON.parse(localStorage.getItem(KEY)||"{}");
+ if(old&&old.version===1&&Array.isArray(old.players)&&old.players.length===4&&
+   Array.isArray(old.answers)&&old.answers.length===4&&old.answers.every(r=>Array.isArray(r)&&r.length===4&&r.every(x=>typeof x==="string"))&&
+   Array.isArray(old.valid)&&old.valid.length===4&&old.valid.every(r=>Array.isArray(r)&&r.length===4)&&
+   ["setup","play","result"].includes(old.phase)){
+  st=Object.assign(defaults(),old);if(st.phase==="play")st.paused=true;
+ }
+}catch{}
+if(st.phase==="setup"){
+ try{const t=JSON.parse(localStorage.getItem(TOURNAMENT)||"{}");if(t.active&&Array.isArray(t.names)&&t.names.length===4)st.players=t.names}catch{}
+}
+for(let i=0;i<4;i++)$("bac-n"+i).value=st.players[i]||"";
+for(const l of LETTERS){const option=document.createElement("option");option.value=l;option.textContent=l;$("bac-letter-option").append(option)}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch{}}
+function shuffledIndex(max){if(window.crypto&&window.crypto.getRandomValues){const a=new Uint32Array(1);window.crypto.getRandomValues(a);return a[0]%max}return Math.floor(Math.random()*max)}
+function normalize(text){return String(text).trim().normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase("fr").replace(/\s+/g," ")}
+function start(){
+ const players=[0,1,2,3].map(i=>$("bac-n"+i).value.trim());
+ if(players.some(p=>!p||p.length>20)||new Set(players.map(normalize)).size!==4){$("bac-error").hidden=false;return}
+ $("bac-error").hidden=true;stop();const chosen=$("bac-letter-option").value;
+ st.players=players;st.round++;st.letter=chosen==="random"?LETTERS[shuffledIndex(LETTERS.length)]:chosen;
+ st.duration=Number($("bac-duration").value);st.seconds=st.duration;st.paused=false;
+ st.answers=Array.from({length:4},()=>["","","",""]);st.valid=Array.from({length:4},()=>[false,false,false,false]);
+ st.phase="play";persist();render();if(st.duration>0)runClock();
+}
+function stop(){if(ticker!==null)clearInterval(ticker);ticker=null}
+function runClock(){
+ stop();if(!st.duration||st.paused||st.phase!=="play")return;
+ let previous=Date.now();
+ ticker=setInterval(()=>{
+  if(document.hidden){previous=Date.now();return}
+  const elapsed=Math.floor((Date.now()-previous)/1000);
+  if(!elapsed)return;
+  previous+=elapsed*1000;st.seconds=Math.max(0,st.seconds-elapsed);renderClock();
+  if(st.seconds===0){stop();finish()}
+ },240);
+}
+function renderClock(){
+ $("bac-clock").textContent=st.duration?st.seconds+"s":"∞";
+ $("bac-clock").classList.toggle("low",st.duration>0&&st.seconds<=12);
+ $("bac-pause").textContent=st.paused?"▶ Reprendre":"⏸ Pause";
+ $("bac-pause").disabled=!st.duration;
+}
+function renderInputs(){
+ const cards=$("bac-input-cards");cards.replaceChildren();
+ for(let i=0;i<4;i++){
+  const card=document.createElement("div");card.className="bac-card";
+  const title=document.createElement("h3");title.textContent=st.players[i]+" ";const tag=document.createElement("span");tag.textContent="Joueur "+(i+1);title.append(tag);card.append(title);
+  CAT.forEach(([key,label],j)=>{
+   const wrap=document.createElement("div");wrap.className="av-field";
+   const id="bac-input-"+i+"-"+j;const lab=document.createElement("label");lab.htmlFor=id;lab.textContent=label;
+   const field=document.createElement("input");field.id=id;field.type="text";field.className="av-input";field.maxLength=55;field.autocomplete="off";
+   field.placeholder="Un mot en "+st.letter+"…";field.value=st.answers[i][j];field.dataset.i=String(i);field.dataset.j=String(j);
+   wrap.append(lab,field);card.append(wrap);
+  });
+  cards.append(card);
+ }
+}
+function score(){
+ const points=[0,0,0,0],details=Array.from({length:4},()=>[0,0,0,0]);
+ for(let j=0;j<4;j++){
+  const duplicates={};
+  for(let i=0;i<4;i++){const value=normalize(st.answers[i][j]);if(st.valid[i][j]&&value)duplicates[value]=(duplicates[value]||0)+1}
+  for(let i=0;i<4;i++){const value=normalize(st.answers[i][j]);
+   const p=st.valid[i][j]&&value?(duplicates[value]>1?1:2):0;
+   details[i][j]=p;points[i]+=p;
+  }
+ }
+ return {points,details};
+}
+function renderResults(){
+ const {points,details}=score(),frag=document.createDocumentFragment(),cards=document.createDocumentFragment();
+ for(let i=0;i<4;i++){
+  const sum=document.createElement("div");sum.className="bac-score";const b=document.createElement("b");b.textContent=points[i];
+  const label=document.createElement("span");label.textContent=st.players[i];sum.append(b,label);frag.append(sum);
+  const card=document.createElement("section");card.className="bac-review-card";
+  const title=document.createElement("h3");title.textContent=st.players[i]+" · "+points[i]+" pts";card.append(title);
+  for(let j=0;j<4;j++){
+   const line=document.createElement("div");line.className="bac-answer";
+   const info=document.createElement("div");const cat=document.createElement("small");cat.textContent=CAT[j][1];
+   const answer=document.createElement("strong");answer.textContent=st.answers[i][j].trim()||"—";
+   info.append(cat,answer);
+   const label=document.createElement("label");const box=document.createElement("input");box.type="checkbox";box.checked=st.valid[i][j];
+   box.dataset.i=String(i);box.dataset.j=String(j);box.disabled=!st.answers[i][j].trim();
+   const num=document.createElement("span");num.textContent=details[i][j]+" pt"+(details[i][j]>1?"s":"");label.append(box,num);line.append(info,label);card.append(line);
+  }
+  cards.append(card);
+ }
+ $("bac-summary").replaceChildren(frag);$("bac-review").replaceChildren(cards);
+}
+function render(){
+ for(const phase of ["setup","play","result"])$("bac-"+phase).hidden=st.phase!==phase;
+ $("bac-heading").textContent=st.phase==="setup"?"Nouvelle partie":st.phase==="play"?"La manche est lancée":"Les résultats de la manche";
+ $("bac-badge").textContent=st.phase==="setup"?"4 JOUEURS":"MANCHE "+st.round;
+ if(st.phase==="setup"){
+  for(let i=0;i<4;i++)$("bac-n"+i).value=st.players[i];
+ }
+ if(st.phase==="play"){
+  $("bac-letter").textContent=st.letter;$("bac-letter-text").textContent=st.letter;renderClock();renderInputs();
+ }else if(st.phase==="result"){
+  $("bac-result-letter").textContent=st.letter;renderResults();
+ }
+}
+function finish(){
+ if(st.phase!=="play")return;
+ stop();
+ for(let i=0;i<4;i++)for(let j=0;j<4;j++)st.valid[i][j]=normalize(st.answers[i][j]).startsWith(st.letter.toLowerCase())&&!!st.answers[i][j].trim();
+ st.phase="result";st.paused=true;persist();render();
+}
+$("bac-start").addEventListener("click",start);
+$("bac-input-cards").addEventListener("input",e=>{
+ const input=e.target.closest("input[data-i][data-j]");if(!input||st.phase!=="play")return;
+ const i=Number(input.dataset.i),j=Number(input.dataset.j);st.answers[i][j]=input.value;persist();
+});
+$("bac-pause").addEventListener("click",()=>{
+ if(!st.duration)return;
+ st.paused=!st.paused;persist();renderClock();if(st.paused)stop();else runClock();
+});
+$("bac-finish").addEventListener("click",finish);
+$("bac-review").addEventListener("change",e=>{
+ const box=e.target.closest("input[type=checkbox][data-i][data-j]");if(!box||st.phase!=="result")return;
+ const i=Number(box.dataset.i),j=Number(box.dataset.j);st.valid[i][j]=box.checked;persist();renderResults();
+});
+$("bac-new-names").addEventListener("click",()=>{st.phase="setup";persist();render()});
+$("bac-next").addEventListener("click",()=>{
+ st.phase="setup";for(let i=0;i<4;i++)$("bac-n"+i).value=st.players[i];
+ start();
+});
+render();
+})();
+</script></body></html>
