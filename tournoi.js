@@ -3,10 +3,42 @@
 "use strict";
 if(document.getElementById("tournoi-launch")) return;
 const KEY="animedle-tournoi-10manches-v1";
+const HISTORY_KEY="animedle-historique-v1",PROFILES_KEY="animedle-profils-v1";
+function newId(){return "t-"+(typeof crypto!=="undefined"&&crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,10))}
+const normalizeName=name=>String(name||"").trim().normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase("fr");
+function storeProfiles(){
+ if(!state.active)return;
+ try{
+  const data=JSON.parse(localStorage.getItem(PROFILES_KEY)||"{}");
+  const profiles=Array.isArray(data.profiles)?data.profiles:[];
+  let changed=false;
+  for(const name of state.names){
+   if(profiles.some(profile=>normalizeName(profile.name)===normalizeName(name)))continue;
+   if(profiles.length>=100)break;
+   profiles.push({name,avatar:"🎮",color:"#87dfb9",bio:"",universe:"",createdAt:Date.now()});changed=true;
+  }
+  if(changed)localStorage.setItem(PROFILES_KEY,JSON.stringify({version:1,profiles}));
+ }catch{}
+}
+function syncHistory(){
+ if(!state.active||!state.id)return;
+ try{
+  const old=JSON.parse(localStorage.getItem(HISTORY_KEY)||"{}");
+  const matches=Array.isArray(old.matches)?old.matches.filter(m=>m&&typeof m.id==="string"):[];
+  const index=matches.findIndex(m=>m.id===state.id);
+  if(!state.finished){if(index>=0){matches.splice(index,1);localStorage.setItem(HISTORY_KEY,JSON.stringify({version:1,matches}))}return;}
+  const points=totals();
+  const entry={id:state.id,date:Date.now(),players:state.names.map((name,i)=>({name,points:points[i]}))};
+  if(index>=0)entry.date=matches[index].date;
+  if(index>=0)matches[index]=entry;else matches.push(entry);
+  localStorage.setItem(HISTORY_KEY,JSON.stringify({version:1,matches:matches.slice(-300)}));
+ }catch{}
+}
+
 const LIMIT=10;
 const validCount=n=>Number.isInteger(n)&&n>=3&&n<=6;
 const $=id=>document.getElementById(id);
-const blank=(count=4)=>({version:3,count,active:false,finished:false,names:Array(count).fill(""),rounds:Array.from({length:LIMIT},()=>Array(count).fill(false)),round:1});
+const blank=(count=4)=>({version:3,id:newId(),count,active:false,finished:false,names:Array(count).fill(""),rounds:Array.from({length:LIMIT},()=>Array(count).fill(false)),round:1});
 const validNames=names=>Array.isArray(names)&&validCount(names.length)&&names.every(n=>typeof n==="string"&&n.trim().length>0&&n.trim().length<=22)&&new Set(names.map(n=>n.trim().toLocaleLowerCase("fr"))).size===names.length;
 function load(){
  try{
@@ -23,14 +55,15 @@ function load(){
  }catch{return blank();}
 }
 let state=load();
+if(typeof state.id!=="string"||!state.id)state.id=newId();
 const totals=()=>Array.from({length:state.count},(_,i)=>state.rounds.reduce((n,row)=>n+(row[i]?1:0),0));
-function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch{}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch{}storeProfiles();syncHistory();window.dispatchEvent(new Event("animedle:tournoi-change"));}
 const launch=document.createElement("button");
 launch.type="button";launch.id="tournoi-launch";launch.className="tournoi-fab";
 launch.innerHTML='<span class="tournoi-fab-icon" aria-hidden="true">🏆</span><span class="tournoi-fab-label">Tournoi · 3 à 6 joueurs</span>';
 const dialog=document.createElement("dialog");
 dialog.className="tournoi-modal";dialog.id="tournoi-modal";dialog.setAttribute("aria-labelledby","tournoi-title");
-dialog.innerHTML="\n<div class=\"tournoi-header\">\n <div class=\"tournoi-header-left\"><span class=\"tournoi-emblem\" aria-hidden=\"true\">🏆</span><div><span class=\"tournoi-eyebrow\">MODE MULTIJOUEUR</span><h2 id=\"tournoi-title\">Tournoi à 3–6 joueurs</h2></div></div>\n <button class=\"tournoi-close\" type=\"button\" id=\"tournoi-close\" aria-label=\"Fermer le tableau des scores\">×</button>\n</div>\n<div class=\"tournoi-inner\">\n <section id=\"tournoi-setup\" aria-label=\"Créer un tournoi\">\n  <p class=\"tournoi-copy\">Choisis <strong>3 à 6 prénoms</strong> pour jouer sur le même ordinateur. Vous avez <strong>10 manches</strong> au total, même si vous changez de mini-jeu.</p>\n  <form id=\"tournoi-form\" class=\"tournoi-form\">\n   <div class=\"tournoi-field\"><label for=\"tournoi-count\">Combien de joueurs ?</label>\n    <select id=\"tournoi-count\" class=\"tournoi-select\">\n     <option value=\"3\">3 joueurs</option><option value=\"4\" selected>4 joueurs</option><option value=\"5\">5 joueurs</option><option value=\"6\">6 joueurs</option>\n    </select>\n   </div>\n   <div id=\"tournoi-name-fields\" class=\"tournoi-form\"></div>\n   <p class=\"tournoi-error\" id=\"tournoi-error\" role=\"alert\"></p>\n   <button class=\"tournoi-main-btn\" type=\"submit\">Commencer les 10 manches →</button>\n  </form>\n </section>\n <section id=\"tournoi-match\" hidden aria-label=\"Tableau des scores\">\n  <div class=\"tournoi-meta\"><span id=\"tournoi-round-label\">MANCHE 1 / 10</span><b id=\"tournoi-total-label\">0 point attribué</b></div>\n  <div class=\"tournoi-progress\" id=\"tournoi-progress\" aria-hidden=\"true\"></div>\n  <p class=\"tournoi-help\">Bonne réponse ? Cliquez sur <strong>+1 point</strong> à côté du prénom. Plusieurs joueurs peuvent gagner un point pendant la même manche.</p>\n  <div class=\"tournoi-players\" id=\"tournoi-players\"></div>\n  <div class=\"tournoi-actions\">\n   <button type=\"button\" class=\"tournoi-sub-btn\" id=\"tournoi-prev\">← Précédente</button>\n   <button type=\"button\" class=\"tournoi-main-btn\" id=\"tournoi-next\">Manche suivante →</button>\n  </div>\n  <p class=\"tournoi-note\">Vous décidez quand passer à la manche suivante. Pour corriger un score, cliquez sur « Annuler −1 » ou revenez à une manche précédente.</p>\n </section>\n <section id=\"tournoi-final\" class=\"tournoi-finish\" hidden aria-label=\"Classement final\">\n  <div class=\"tournoi-finish-kicker\">10 / 10 MANCHES TERMINÉES</div>\n  <h3>🏆 Classement final</h3>\n  <p id=\"tournoi-winner\"></p>\n  <ol class=\"tournoi-ranking\" id=\"tournoi-ranking\"></ol>\n  <div class=\"tournoi-finish-actions\">\n   <button type=\"button\" class=\"tournoi-sub-btn\" id=\"tournoi-edit-last\">← Corriger la manche 10</button>\n   <button type=\"button\" class=\"tournoi-main-btn\" id=\"tournoi-new\">Nouveau tournoi →</button>\n  </div>\n </section>\n</div>\n<div class=\"tournoi-reset-wrap\"><span>Scores sauvegardés sur cet ordinateur. Wordle ne participe pas au tournoi.</span><button type=\"button\" class=\"tournoi-reset\" id=\"tournoi-reset\">Tout recommencer</button></div>";
+dialog.innerHTML="\n<div class=\"tournoi-header\">\n <div class=\"tournoi-header-left\"><span class=\"tournoi-emblem\" aria-hidden=\"true\">🏆</span><div><span class=\"tournoi-eyebrow\">MODE MULTIJOUEUR</span><h2 id=\"tournoi-title\">Tournoi à 3–6 joueurs</h2></div></div>\n <button class=\"tournoi-close\" type=\"button\" id=\"tournoi-close\" aria-label=\"Fermer le tableau des scores\">×</button>\n</div>\n<div class=\"tournoi-inner\">\n <section id=\"tournoi-setup\" aria-label=\"Créer un tournoi\">\n  <p class=\"tournoi-copy\">Choisis <strong>3 à 6 prénoms</strong> pour jouer sur le même ordinateur. Vous avez <strong>10 manches</strong> au total, même si vous changez de mini-jeu.</p>\n  <form id=\"tournoi-form\" class=\"tournoi-form\">\n   <div class=\"tournoi-field\"><label for=\"tournoi-count\">Combien de joueurs ?</label>\n    <select id=\"tournoi-count\" class=\"tournoi-select\">\n     <option value=\"3\">3 joueurs</option><option value=\"4\" selected>4 joueurs</option><option value=\"5\">5 joueurs</option><option value=\"6\">6 joueurs</option>\n    </select>\n   </div>\n   <div id=\"tournoi-name-fields\" class=\"tournoi-form\"></div>\n   <p class=\"tournoi-error\" id=\"tournoi-error\" role=\"alert\"></p>\n   <button class=\"tournoi-main-btn\" type=\"submit\">Commencer les 10 manches →</button>\n  </form>\n </section>\n <section id=\"tournoi-match\" hidden aria-label=\"Tableau des scores\">\n  <div class=\"tournoi-meta\"><span id=\"tournoi-round-label\">MANCHE 1 / 10</span><b id=\"tournoi-total-label\">0 point attribué</b></div>\n  <div class=\"tournoi-progress\" id=\"tournoi-progress\" aria-hidden=\"true\"></div>\n  <p class=\"tournoi-help\">Bonne réponse ? Cliquez sur <strong>+1 point</strong> à côté du prénom. Plusieurs joueurs peuvent gagner un point pendant la même manche.</p>\n  <div class=\"tournoi-players\" id=\"tournoi-players\"></div>\n  <div class=\"tournoi-actions\">\n   <button type=\"button\" class=\"tournoi-sub-btn\" id=\"tournoi-prev\">← Précédente</button>\n   <button type=\"button\" class=\"tournoi-main-btn\" id=\"tournoi-next\">Manche suivante →</button>\n  </div>\n  <p class=\"tournoi-note\">Vous décidez quand passer à la manche suivante. Pour corriger un score, cliquez sur « Annuler −1 » ou revenez à une manche précédente.</p>\n </section>\n <section id=\"tournoi-final\" class=\"tournoi-finish\" hidden aria-label=\"Classement final\">\n  <div class=\"tournoi-finish-kicker\">10 / 10 MANCHES TERMINÉES</div>\n  <h3>🏆 Classement final</h3>\n  <p id=\"tournoi-winner\"></p>\n  <ol class=\"tournoi-ranking\" id=\"tournoi-ranking\"></ol>\n  <div class=\"tournoi-finish-actions\">\n   <button type=\"button\" class=\"tournoi-sub-btn\" id=\"tournoi-edit-last\">← Corriger la manche 10</button>\n   <button type=\"button\" class=\"tournoi-main-btn\" id=\"tournoi-new\">Nouveau tournoi →</button>\n  </div>\n </section>\n</div>\n<div class=\"tournoi-reset-wrap\"><span>Scores sauvegardés sur cet ordinateur. Wordle ne participe pas au tournoi. <a class=\"tournoi-rank-link\" href=\"./classement.html\">🏅 Voir les profils et le classement local</a></span><button type=\"button\" class=\"tournoi-reset\" id=\"tournoi-reset\">Tout recommencer</button></div>";
 document.body.append(launch,dialog);
 const setup=$("tournoi-setup"),match=$("tournoi-match"),final=$("tournoi-final");
 $("tournoi-count").value=String(state.count);
@@ -177,5 +210,5 @@ launch.addEventListener("click",()=>{
  else dialog.setAttribute("open","");
 });
 window.addEventListener("storage",e=>{if(e.key===KEY){state=load();render();}});
-render();
+save();render();
 })();
