@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#08090b">
-  <meta name="description" content="AnimeDle infini : 8 mini-jeux Naruto, AOT, Tokyo Ghoul, Hunter x Hunter, Jujutsu Kaisen, Wordle, Image et Vidéo Mystère.">
+  <meta name="description" content="AnimeDle infini : 12 mini-jeux Naruto, AOT, Tokyo Ghoul, Hunter x Hunter, Jujutsu Kaisen, Wordle, Image Mystère, Vidéo Mystère, Face Reveal, Quiz Battle, Imposteur Anime, Petit Bac.">
   <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
   <title>AnimeDle ∞ — Choisis ton jeu</title>
   <style>
@@ -28,7 +28,7 @@
     .tile-title{font-size:clamp(13px,2.6vw,19px);font-weight:850;letter-spacing:-.45px;line-height:1.17;color:#fff;overflow-wrap:break-word}
     .tile .arrow{position:absolute;right:15px;bottom:15px;color:#ffffff8a;font-size:17px;opacity:0;transform:translate(-4px,4px);transition:opacity .2s,transform .2s}
     .tile:hover .arrow,.tile:focus-visible .arrow{opacity:1;transform:none}
-    .naruto{background:#593a2e}.aot{background:#254b49}.tokyo{background:#4c2a4a}.hxh{background:linear-gradient(135deg,#254e35,#2a3b34)}.jjk{background:linear-gradient(135deg,#42304f,#2e2946)}.wordle{background:#252d29}.image{background:#292737}.video{background:#33292c;grid-column:1/-1;min-height:126px}
+    .naruto{background:#593a2e}.aot{background:#254b49}.tokyo{background:#4c2a4a}.hxh{background:linear-gradient(135deg,#254e35,#2a3b34)}.jjk{background:linear-gradient(135deg,#42304f,#2e2946)}.wordle{background:#252d29}.image{background:#292737}.video{background:#33292c}.face{background:linear-gradient(145deg,#2c4d5c,#24313f)}.quiz{background:linear-gradient(145deg,#594327,#363023)}.spy{background:linear-gradient(145deg,#583748,#352e44)}.bac{background:linear-gradient(145deg,#355335,#283e36)}
     .glyph.wordle-glyph{font-family:ui-sans-serif,system-ui;font-weight:850}
     .footer{text-align:center;margin:20px 0 0;color:#797c84;font-size:11px;line-height:1.7}
     .footer a{text-decoration:underline;text-underline-offset:3px}
@@ -55,7 +55,7 @@
         <h1 id="homeTitle">ANIMEDLE <span>∞</span></h1>
         <p class="subtitle">CHOISIS UN JEU. JOUE SANS LIMITE.</p>
       </header>
-      <nav class="tiles" aria-label="Les huit jeux disponibles">
+      <nav class="tiles" aria-label="Les douze jeux disponibles">
         <a class="tile naruto" href="./personnages.html#naruto" aria-label="Jouer à Narutodle">
           <span class="glyph" aria-hidden="true">忍</span><span class="tile-title">NARUTODLE</span><span class="arrow" aria-hidden="true">↗</span>
         </a>
@@ -80,9 +80,21 @@
         <a class="tile video" href="./anime-mystery.html#video" aria-label="Jouer à Vidéo Mystère">
           <span class="glyph" aria-hidden="true">▶</span><span class="tile-title">VIDÉO MYSTÈRE</span><span class="arrow" aria-hidden="true">↗</span>
         </a>
+        <a class="tile face" href="./face-reveal.html" aria-label="Jouer à Face Reveal">
+          <span class="glyph" aria-hidden="true">◉</span><span class="tile-title">FACE REVEAL</span><span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="tile quiz" href="./quiz-battle.html" aria-label="Jouer au Quiz Battle">
+          <span class="glyph" aria-hidden="true">⚡</span><span class="tile-title">QUIZ BATTLE</span><span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="tile spy" href="./imposteur-anime.html" aria-label="Jouer à l'Imposteur Anime">
+          <span class="glyph" aria-hidden="true">🕵</span><span class="tile-title">L'IMPOSTEUR ANIME</span><span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="tile bac" href="./anime-petit-bac.html" aria-label="Jouer à Anime Petit Bac">
+          <span class="glyph" aria-hidden="true">✎</span><span class="tile-title">ANIME PETIT BAC</span><span class="arrow" aria-hidden="true">↗</span>
+        </a>
       </nav>
     </section>
-    <p class="footer">8 jeux · Parties illimitées · Gratuit · <a href="https://github.com/Rxse0/animedle-infini" target="_blank" rel="noopener noreferrer">Projet GitHub</a></p>
+    <p class="footer">12 jeux · Parties illimitées · Gratuit · <a href="https://github.com/Rxse0/animedle-infini" target="_blank" rel="noopener noreferrer">Projet GitHub</a></p>
   </main>
   <script src="./tournoi.js?v=2" defer></script>
 </body>
