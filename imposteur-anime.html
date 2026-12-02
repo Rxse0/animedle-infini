@@ -1,0 +1,148 @@
+<!doctype html><html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090b10">
+<meta name="description" content="L'Imposteur Anime : le jeu de déduction et de bluff pour quatre joueurs sur un seul ordinateur.">
+<title>L'Imposteur Anime — AnimeDle</title>
+<link rel="stylesheet" href="./arcade.css?v=1"><link rel="stylesheet" href="./tournoi.css?v=1">
+<style>:root{--accent:#f4a8ba}.spy-stage{max-width:740px;margin:0 auto}.spy-secret{display:grid;place-items:center;gap:12px;min-height:242px;background:radial-gradient(circle at 50% 25%,#493347,#1a1d2b 75%);border:1px solid #625064;border-radius:20px;text-align:center;padding:26px;margin:19px 0}.spy-secret h2{font-size:clamp(29px,5vw,47px);letter-spacing:-1px;margin:0;line-height:1.13}.spy-secret strong{color:#f9d1da}.spy-secret p{color:#b7c1d0;margin:0;font-size:12px}.spy-secret .spy-icon{font-size:39px}.spy-steps{display:flex;gap:7px;justify-content:center;flex-wrap:wrap}.spy-steps span{background:#242c3a;border:1px solid #4b5363;border-radius:100px;padding:7px 12px;font-size:11px;color:#c9d1df;font-weight:800}.spy-steps span.on{background:#4b304a;border-color:#c587a5;color:#ffedf1}.spy-player{display:grid;gap:14px}.spy-votes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.spy-votes button{padding:18px 13px;border:1px solid #4e5e6f;border-radius:13px;background:#1c2736;color:#edf2f7;font-weight:850;font-size:14px}.spy-votes button:hover{background:#354557;border-color:#f4a8ba}.spy-final{background:#241e2a;border:1px solid #73506b;border-radius:17px;padding:22px;margin-top:18px}.spy-final h3{margin:0;font-size:25px}.spy-final p{color:#bac2ce;font-size:13px}.spy-bullets{display:grid;gap:8px;margin:16px 0}.spy-bullets>span{display:block;color:#bbc8d5;font-size:12px}.spy-swap{font-size:12px;color:#aab8c5;text-align:center;max-width:610px;margin:10px auto}.spy-big-number{font-variant-numeric:tabular-nums;font-size:55px;font-weight:950;letter-spacing:-2px;color:#f8cad8}.spy-bubble{border:1px solid #554655;background:#2c2632;padding:10px;border-radius:11px;text-align:center;font-size:12px;color:#d4c3d6}@media(max-width:600px){.spy-secret{min-height:202px;padding:19px}.spy-votes button{padding:13px 10px}}</style></head>
+<body><main class="av-wrap">
+<header class="av-bar"><a href="./index.html" class="av-logo"><i>∞</i> ANIMEDLE</a><a href="./index.html" class="av-back">← Tous les jeux</a></header>
+<section class="av-heading"><span class="av-kicker">🕵️ Jeu de bluff à 4 joueurs</span><h1>L'IMPOSTEUR <em>ANIME</em></h1><p>Trois joueurs voient le même personnage, un quatrième en voit un autre. À tour de rôle, donnez un indice et démasquez l'imposteur !</p></section>
+<section class="av-panel spy-stage"><div class="av-panel-top"><h2 id="spy-heading">Préparer la partie</h2><span class="av-tag" id="spy-round-label">4 JOUEURS</span></div>
+<section id="spy-setup">
+<p class="av-sub">Jouez sur <strong>le même PC</strong>. Chaque joueur révèle sa carte en privé, puis la cache avant de passer l'écran au suivant. Ne prononcez pas le nom de votre personnage !</p>
+<div class="av-grid2" id="spy-name-fields">
+<div class="av-field"><label for="spy-n0">Joueur 1</label><input id="spy-n0" class="av-input" placeholder="Prénom 1" maxlength="20"></div>
+<div class="av-field"><label for="spy-n1">Joueur 2</label><input id="spy-n1" class="av-input" placeholder="Prénom 2" maxlength="20"></div>
+<div class="av-field"><label for="spy-n2">Joueur 3</label><input id="spy-n2" class="av-input" placeholder="Prénom 3" maxlength="20"></div>
+<div class="av-field"><label for="spy-n3">Joueur 4</label><input id="spy-n3" class="av-input" placeholder="Prénom 4" maxlength="20"></div>
+</div>
+<div class="av-grid2" style="margin-top:16px">
+<div class="av-field"><label for="spy-category">Univers</label><select class="av-select" id="spy-category"><option value="all">Tous les animés</option></select></div>
+<div class="av-field"><label for="spy-seconds">Durée de discussion</label><select class="av-select" id="spy-seconds"><option value="90">90 secondes</option><option value="60">60 secondes</option><option value="120">120 secondes</option><option value="0">Sans chronomètre</option></select></div>
+</div>
+<p class="av-alert error" id="spy-error" hidden>Indique quatre prénoms différents pour démarrer.</p>
+<div class="av-actions"><button type="button" class="av-btn full" id="spy-start">Mélanger les rôles →</button></div>
+<p class="av-score-hint">🏆 Le tournoi à 4 joueurs reste disponible en bas à droite. Attribuez les points après chaque manche selon vos règles.</p>
+</section>
+<section id="spy-peek" hidden>
+<div class="spy-steps" id="spy-steps"></div><p class="spy-swap">⚠️ Les autres doivent détourner le regard pendant la révélation !</p>
+<div class="spy-secret" aria-live="polite"><div class="spy-icon" id="spy-peek-icon">🔐</div><span class="av-kicker" id="spy-peek-label">CARTE SECRÈTE</span><h2 id="spy-peek-name">Cache la carte</h2><p id="spy-peek-desc">Appuie pour voir ton personnage.</p></div>
+<button class="av-btn full" id="spy-peek-button" type="button">👁️ Voir ma carte (en privé)</button>
+</section>
+<section id="spy-discuss" hidden>
+<div class="spy-secret"><span class="spy-icon">💬</span><h2>À vous de jouer !</h2><span class="spy-big-number" id="spy-clock">90s</span><p>Chacun donne un indice sans révéler le nom ni l'animé. Qui a vu un personnage différent ?</p></div>
+<div class="av-actions"><button type="button" class="av-btn secondary" id="spy-pause">Pause</button><button type="button" class="av-btn" id="spy-vote-start">Passer aux votes →</button></div>
+</section>
+<section id="spy-voting" hidden><div class="spy-steps" id="spy-vote-steps"></div>
+<p class="av-sub av-center">Votez chacun votre tour, discrètement. Vous ne pouvez pas voter pour vous-même.</p>
+<div class="spy-secret"><span class="spy-icon">🗳️</span><span class="av-kicker">VOTE PRIVÉ</span><h2 id="spy-vote-title"></h2><p id="spy-vote-desc">Clique sur « Voter » quand personne d'autre ne regarde.</p></div>
+<button class="av-btn full" id="spy-open-ballot" type="button">🗳️ Ouvrir mon bulletin</button>
+<div class="spy-votes" id="spy-vote-options" hidden></div></section>
+<section id="spy-result" hidden>
+<div class="spy-final"><span class="av-kicker">🕵️ RÉVÉLATION</span><h3 id="spy-final-title"></h3>
+<p id="spy-final-text"></p><div class="spy-bullets" id="spy-final-votes"></div>
+<div class="spy-bubble">🏆 Pour vos 10 manches de tournoi, ouvrez le bouton Tournoi pour attribuer les points manuellement.</div>
+</div><div class="av-actions"><button class="av-btn secondary" id="spy-reset" type="button">Changer les noms</button><button class="av-btn" id="spy-next" type="button">Nouvelle manche →</button></div>
+</section>
+</section>
+<footer class="av-footer">Jeu local sans serveur · Les cartes secrètes ne sont pas envoyées en ligne · <a href="./index.html">Retour à tous les jeux</a></footer>
+</main><script src="./tournoi.js?v=2" defer></script><script>
+(()=>{
+"use strict";
+const PAIRS=[["Naruto","Naruto Uzumaki","Sasuke Uchiha"],["Naruto","Sakura Haruno","Hinata Hyûga"],["Naruto","Kakashi Hatake","Gaï Maito"],["Naruto","Itachi Uchiha","Sasuke Uchiha"],["Naruto","Shikamaru Nara","Neji Hyûga"],["Naruto","Jiraya","Orochimaru"],["Naruto","Pain","Obito Uchiha"],["Naruto","Kiba Inuzuka","Shino Aburame"],["Naruto","Rock Lee","Gaï Maito"],["Naruto","Gaara","Kankurô"],["Naruto","Tsunade","Sakura Haruno"],["Naruto","Madara Uchiha","Hashirama Senju"],["Naruto","Minato Namikaze","Kakashi Hatake"],["Naruto","Killer Bee","Naruto Uzumaki"],["Naruto","Deidara","Sasori"],["Jujutsu Kaisen","Satoru Gojo","Suguru Geto"],["Jujutsu Kaisen","Yuji Itadori","Megumi Fushiguro"],["Jujutsu Kaisen","Nobara Kugisaki","Maki Zenin"],["Jujutsu Kaisen","Ryomen Sukuna","Mahito"],["Jujutsu Kaisen","Jogo","Hanami"],["Jujutsu Kaisen","Kento Nanami","Satoru Gojo"],["Jujutsu Kaisen","Aoi Todo","Yuji Itadori"],["Jujutsu Kaisen","Yuta Okkotsu","Yuji Itadori"],["Jujutsu Kaisen","Panda","Toge Inumaki"],["Jujutsu Kaisen","Toji Fushiguro","Satoru Gojo"],["Hunter × Hunter","Gon Freecss","Killua Zoldyck"],["Hunter × Hunter","Kurapika","Leorio"],["Hunter × Hunter","Hisoka","Illumi Zoldyck"],["Hunter × Hunter","Chrollo Lucilfer","Feitan"],["Hunter × Hunter","Biscuit Krueger","Wing"],["Hunter × Hunter","Meruem","Neferpitou"],["Hunter × Hunter","Isaac Netero","Ging Freecss"],["Hunter × Hunter","Shalnark","Shizuku Murasaki"],["Hunter × Hunter","Zeno Zoldyck","Silva Zoldyck"],["Hunter × Hunter","Knuckle Bine","Shoot McMahon"],["Attack on Titan","Eren Jäger","Armin Arlert"],["Attack on Titan","Mikasa Ackerman","Annie Leonhart"],["Attack on Titan","Levi Ackerman","Erwin Smith"],["Attack on Titan","Reiner Braun","Bertholdt Hoover"],["Attack on Titan","Sasha Braus","Connie Springer"],["Attack on Titan","Hansi Zoë","Erwin Smith"],["Attack on Titan","Jean Kirstein","Marco Bott"],["Attack on Titan","Zeke Jäger","Eren Jäger"],["Tokyo Ghoul","Ken Kaneki","Hide Nagachika"],["Tokyo Ghoul","Touka Kirishima","Hinami Fueguchi"],["Tokyo Ghoul","Rize Kamishiro","Eto Yoshimura"],["Tokyo Ghoul","Jûzô Suzuya","Kôtarô Amon"],["Tokyo Ghoul","Shû Tsukiyama","Nishiki Nishio"],["Tokyo Ghoul","Yoshimura","Ken Kaneki"],["One Piece","Monkey D. Luffy","Roronoa Zoro"],["One Piece","Sanji","Zoro"],["One Piece","Nami","Nico Robin"],["One Piece","Usopp","Franky"],["One Piece","Tony Tony Chopper","Brook"],["One Piece","Shanks","Portgas D. Ace"],["Demon Slayer","Tanjiro Kamado","Zenitsu Agatsuma"],["Demon Slayer","Nezuko Kamado","Kanao Tsuyuri"],["Demon Slayer","Inosuke Hashibira","Zenitsu Agatsuma"],["Demon Slayer","Giyu Tomioka","Kyôjurô Rengoku"],["Demon Slayer","Shinobu Kochô","Mitsuri Kanroji"],["Demon Slayer","Muzan Kibutsuji","Akaza"],["Death Note","Light Yagami","L"],["Death Note","Near","Mello"],["Death Note","Ryuk","Rem"],["Death Note","Misa Amane","Kiyomi Takada"]];
+const $=id=>document.getElementById(id);
+const KEY="animedle-imposteur-players-v1",TOURNAMENT="animedle-tournoi-10manches-v1";
+const names=()=>[0,1,2,3].map(i=>$("spy-n"+i).value.trim());
+let saved=[];try{const t=JSON.parse(localStorage.getItem(TOURNAMENT)||"{}");if(t.active&&Array.isArray(t.names)&&t.names.length===4)saved=t.names;else {const x=JSON.parse(localStorage.getItem(KEY)||"[]");if(Array.isArray(x)&&x.length===4)saved=x}}catch{}
+saved.forEach((v,i)=>{$("spy-n"+i).value=v});
+const universes=[...new Set(PAIRS.map(x=>x[0]))].sort();
+for(const name of universes){const el=document.createElement("option");el.value=name;el.textContent=name;$("spy-category").append(el)}
+let round=0,phase="setup",players=[],pair=null,impostor=-1,peekIndex=0,peekVisible=false,voter=0,ballotOpen=false,votes=[],seconds=0,timer=null;
+let bag=[];
+function random(max){if(window.crypto&&window.crypto.getRandomValues){const a=new Uint32Array(1);window.crypto.getRandomValues(a);return a[0]%max}return Math.floor(Math.random()*max)}
+function shuffle(a){const c=[...a];for(let i=c.length-1;i>0;i--){const j=random(i+1);[c[i],c[j]]=[c[j],c[i]]}return c}
+function stop(){if(timer!==null){clearInterval(timer);timer=null}}
+function show(name){for(const id of ["setup","peek","discuss","voting","result"])$("spy-"+id).hidden=name!==id;phase=name}
+function checkNames(){
+ const list=names();const valid=list.length===4&&list.every(s=>s.length>0&&s.length<=20)&&new Set(list.map(s=>s.toLocaleLowerCase("fr"))).size===4;
+ $("spy-error").hidden=valid;return valid;
+}
+function makeRound(){
+ stop();if(!checkNames())return;
+ players=names();
+ try{localStorage.setItem(KEY,JSON.stringify(players))}catch{}
+ const filter=$("spy-category").value;
+ const all=PAIRS.filter(p=>filter==="all"||p[0]===filter);
+ if(!bag.length)bag=shuffle(all);
+ pair=bag.pop();
+ if(random(2)===1)pair=[pair[0],pair[2],pair[1]];
+ impostor=random(4);round++;peekIndex=0;peekVisible=false;votes=[];voter=0;ballotOpen=false;
+ $("spy-round-label").textContent="MANCHE "+round;
+ $("spy-heading").textContent="Les cartes secrètes";
+ show("peek");renderPeek();
+}
+function renderPeek(){
+ const steps=$("spy-steps");steps.replaceChildren();
+ players.forEach((name,i)=>{const chip=document.createElement("span");chip.textContent=(i+1)+" · "+name;chip.className=i===peekIndex?"on":"";steps.append(chip)});
+ const p=players[peekIndex];$("spy-peek-label").textContent="CARTE DE "+p.toLocaleUpperCase("fr");
+ $("spy-peek-icon").textContent=peekVisible?"👁️":"🔐";
+ $("spy-peek-name").textContent=peekVisible?(peekIndex===impostor?pair[2]:pair[1]):"À "+p+" de regarder";
+ $("spy-peek-desc").textContent=peekVisible?("Anime : "+pair[0]+". Mémorise le personnage et cache la carte."):"Personne d'autre ne doit regarder. Tu découvriras un personnage d'animé.";
+ $("spy-peek-button").textContent=peekVisible?"🔒 Cacher et passer":"👁️ Voir ma carte (en privé)";
+}
+$("spy-start").addEventListener("click",makeRound);
+$("spy-peek-button").addEventListener("click",()=>{
+ if(!peekVisible){peekVisible=true;renderPeek();return}
+ peekVisible=false;peekIndex++;
+ if(peekIndex>=4){show("discuss");startDiscussion();return}
+ renderPeek();
+});
+function startDiscussion(){
+ seconds=Number($("spy-seconds").value);$("spy-pause").textContent="Pause";renderClock();
+ if(!seconds)return;
+ stop();timer=setInterval(()=>{if(document.hidden)return;seconds=Math.max(0,seconds-1);renderClock();if(!seconds){stop();$("spy-pause").textContent="Temps écoulé"}} ,1000);
+}
+function renderClock(){$("spy-clock").textContent=seconds?seconds+"s":"⏱";$("spy-clock").style.color=seconds&&seconds<=10?"#ffa1aa":"#f8cad8"}
+$("spy-pause").addEventListener("click",()=>{
+ if(!seconds)return;
+ if(timer!==null){stop();$("spy-pause").textContent="Reprendre"}else{
+  $("spy-pause").textContent="Pause";
+  timer=setInterval(()=>{if(document.hidden)return;seconds=Math.max(0,seconds-1);renderClock();if(!seconds){stop();$("spy-pause").textContent="Temps écoulé"}},1000);
+ }
+});
+$("spy-vote-start").addEventListener("click",()=>{stop();voter=0;ballotOpen=false;show("voting");renderVote()});
+function renderVote(){
+ const steps=$("spy-vote-steps");steps.replaceChildren();
+ players.forEach((p,i)=>{const span=document.createElement("span");span.textContent=p;span.className=i===voter?"on":"";steps.append(span)});
+ $("spy-vote-title").textContent="À "+players[voter]+" de voter";
+ $("spy-vote-desc").textContent=ballotOpen?"Choisis la personne que tu soupçonnes.":"Demande aux autres de détourner le regard.";
+ $("spy-open-ballot").hidden=ballotOpen;
+ $("spy-vote-options").hidden=!ballotOpen;
+ const list=$("spy-vote-options");list.replaceChildren();
+ if(ballotOpen){
+  players.forEach((p,i)=>{if(i===voter)return;const b=document.createElement("button");b.type="button";b.textContent=p;
+  b.addEventListener("click",()=>castVote(i));list.append(b)});
+ }
+}
+$("spy-open-ballot").addEventListener("click",()=>{ballotOpen=true;renderVote()});
+function castVote(target){
+ if(!ballotOpen||target===voter)return;
+ votes.push(target);ballotOpen=false;voter++;
+ if(voter>=4){show("result");renderResult();return}
+ renderVote();
+}
+function renderResult(){
+ const counts=[0,0,0,0];votes.forEach(v=>counts[v]++);
+ const max=Math.max(...counts),top=counts.map((n,i)=>n===max?i:-1).filter(i=>i>=0);
+ const exposed=top.length===1&&top[0]===impostor;
+ $("spy-final-title").textContent=exposed?"🎯 Imposteur démasqué !":"🕵️ L'imposteur a échappé au vote !";
+ const common=pair[1],different=pair[2],name=players[impostor];
+ $("spy-final-text").textContent="L'imposteur était "+name+" ! Trois personnes ont vu « "+common+" », mais "+name+" a vu « "+different+" » ("+pair[0]+")."+(top.length>1?" Égalité dans les votes.":"");
+ const lines=$("spy-final-votes");lines.replaceChildren();
+ players.forEach((p,i)=>{const span=document.createElement("span");span.textContent=p+" : "+counts[i]+" vote"+(counts[i]>1?"s":"");lines.append(span)});
+}
+$("spy-next").addEventListener("click",makeRound);
+$("spy-reset").addEventListener("click",()=>{stop();show("setup");$("spy-heading").textContent="Préparer la partie";$("spy-round-label").textContent="4 JOUEURS"});
+show("setup");
+})();
+</script></body></html>
