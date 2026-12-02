@@ -57,3 +57,11 @@
 .tournoi-reset:hover{color:#fff}
 @media(max-width:600px){.tournoi-fab{right:12px;bottom:14px;min-height:43px;padding:9px 13px}.tournoi-fab .tournoi-fab-label{font-size:11px}.tournoi-modal{width:calc(100vw - 20px);border-radius:16px;max-height:88dvh}.tournoi-header{padding:17px 17px 15px}.tournoi-header h2{font-size:20px}.tournoi-inner{padding:18px 16px 20px}.tournoi-reset-wrap{padding:12px 16px 17px}.tournoi-person{padding:10px 11px}.tournoi-add{min-width:88px;padding:10px 8px;font-size:11px!important}.tournoi-person-name{font-size:13px}.tournoi-finish h3{font-size:25px}}
 @media(prefers-reduced-motion:reduce){.tournoi-fab{transition:none}}
+
+/* Tournoi flexible 3–6 joueurs */
+.tournoi-field .tournoi-select{width:100%;min-height:44px;background:#1d2024;color:#fff;border:1px solid #4a4c52;border-radius:10px;padding:10px 12px;font:inherit;cursor:pointer}
+.tournoi-field .tournoi-select:focus-visible{outline:2px solid #adddbc;outline-offset:3px}
+#tournoi-name-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.tournoi-footer-controls{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:12px}
+.tournoi-reset-wrap span{flex:1}
+@media(max-width:520px){#tournoi-name-fields{grid-template-columns:1fr}.tournoi-footer-controls{gap:6px;max-width:180px}}
