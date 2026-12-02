@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090b10"><meta name="description" content="Anime Face Reveal : devine les personnages d'animés derrière leur visage caché, seul ou à quatre.">
+<title>Face Reveal ∞ — AnimeDle</title>
+<link rel="stylesheet" href="./arcade.css?v=1"><link rel="stylesheet" href="./tournoi.css?v=1">
+<style>
+:root{--accent:#a9d8fc}
+.face-layout{display:grid;grid-template-columns:minmax(0,350px) minmax(0,1fr);gap:22px;align-items:start}
+.face-stage{position:relative;background:radial-gradient(circle,#3b4754,#12181f);border:1px solid #48586a;border-radius:17px;overflow:hidden;aspect-ratio:3/4;max-width:400px;margin:0 auto;width:100%;display:grid;place-items:center}
+.face-photo{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;transition:filter .4s,clip-path .5s,transform .4s;clip-path:inset(39% 0 42% 0);transform:scale(1.09);filter:brightness(.91)}
+.face-photo[data-step="1"]{clip-path:inset(0 0 31% 0);transform:scale(1.04);filter:brightness(.93)}
+.face-photo[data-step="2"]{clip-path:inset(0 0 0 0);transform:scale(1.03);filter:blur(8px) brightness(.93)}
+.face-photo[data-step="3"]{clip-path:inset(0);transform:scale(1);filter:none}
+.face-mask{position:absolute;inset:0;pointer-events:none;border:9px solid #10182388;border-radius:15px}
+.face-symbol{position:absolute;bottom:15px;left:15px;background:#0d121fcc;border:1px solid #647484;border-radius:8px;color:#d9ebf5;padding:6px 11px;font-size:11px;font-weight:850;letter-spacing:1.5px}
+.face-cover{display:grid;gap:12px;place-items:center;text-align:center;padding:35px;color:#aab8ca}
+.face-question{font-size:clamp(22px,3vw,32px);font-weight:900;letter-spacing:-.7px;line-height:1.22;margin:0 0 9px}
+.face-question em{font-style:normal;color:var(--accent)}
+.face-answer{min-height:63px;font-size:13px}
+.face-tools{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:15px 0}
+.face-reveal-box{border:1px solid #426e6b;border-radius:12px;background:#1a3030;padding:16px;margin-top:12px;text-align:center}
+.face-reveal-box b{display:block;color:#dbfff6;font-size:21px}
+.face-reveal-box span{font-size:12px;color:#b0d5cb}
+.face-seq{display:flex;gap:7px;align-items:center;margin-bottom:15px}
+.face-seq span{height:5px;border-radius:80px;background:#364353;flex:1}
+.face-seq span.on{background:#a9d8fc}
+@media(max-width:770px){.face-layout{grid-template-columns:1fr}.face-stage{max-width:260px;aspect-ratio:3/3.3}.face-question{font-size:24px}}
+</style></head>
+<body>
+<div class="av-wrap">
+<header class="av-bar"><a class="av-logo" href="./index.html"><i>∞</i> ANIMEDLE</a><a href="./index.html" class="av-back">← Tous les jeux</a></header>
+<section class="av-heading"><span class="av-kicker">👁️ Un visage, trois révélations</span><h1>FACE <em>REVEAL</em></h1><p>Qui se cache derrière l'image ? Observe les yeux, dévoile les cheveux et trouve le personnage avant la révélation complète.</p></section>
+<section class="av-panel">
+<div class="av-panel-top"><h2>Qui est ce personnage ?</h2><span id="face-count" class="av-tag">MANCHE #001</span></div>
+<div class="av-grid2" style="align-items:end;margin-bottom:23px">
+ <div class="av-field"><label for="face-universe">Univers</label><select class="av-select" id="face-universe"><option value="all">🎲 Tous les animés</option><option value="20">Naruto</option><option value="16498">Attack on Titan</option><option value="40748">Jujutsu Kaisen</option><option value="11061">Hunter × Hunter</option><option value="22319">Tokyo Ghoul</option><option value="21">One Piece</option><option value="38000">Demon Slayer</option><option value="31964">My Hero Academia</option><option value="1535">Death Note</option><option value="5114">Fullmetal Alchemist</option></select></div>
+ <div class="av-pill-row"><span class="av-chip">✅ <b id="face-wins">0</b> trouvés</span><span class="av-chip">🔥 <b id="face-streak">0</b> de suite</span></div>
+</div>
+<div class="face-layout">
+ <div><div class="face-stage" id="face-stage"><div class="face-cover" id="face-loading"><div style="font-size:44px">👁️</div><div id="face-load-label">Chargement des personnages…</div></div><img class="face-photo" id="face-photo" alt="Visage d'un personnage mystère" hidden><div class="face-mask"></div><span class="face-symbol" id="face-step-label">MYSTÈRE</span></div><div class="face-tools"><button class="av-btn secondary" id="face-hint" type="button" disabled>👁️ Plus d'indices</button><button class="av-btn ghost" id="face-skip" type="button" disabled>Révéler</button></div><p class="av-sub av-center">Images de personnages chargées depuis Jikan / MyAnimeList. Une connexion Internet est nécessaire.</p></div>
+ <div><div class="av-meta" style="margin-bottom:13px"><span>UNIVERS</span><strong id="face-series">Anime mystère</strong></div><p class="face-question">À toi de <em>deviner !</em></p><p class="av-sub">Clique sur une réponse, ou utilise « Plus d'indices » pour dévoiler davantage le visage.</p><div class="face-seq" id="face-seq"><span class="on"></span><span></span><span></span></div>
+ <div class="av-answer-list" id="face-choices" style="grid-template-columns:1fr 1fr"></div>
+ <div class="face-reveal-box" id="face-reveal-box" hidden><span>LE PERSONNAGE ÉTAIT</span><b id="face-reveal-name"></b><span id="face-result-text"></span></div>
+ <div class="av-actions"><button class="av-btn full" id="face-next" type="button" disabled>Personnage suivant →</button></div>
+ <p class="av-score-hint">🏆 Vous jouez à 4 ? Ouvrez <strong>Tournoi</strong> en bas à droite pour attribuer +1 au premier qui trouve.</p></div>
+</div></section>
+<footer class="av-footer">Jeu indépendant · Images servies par des sources tierces · <a href="./index.html">Retour à AnimeDle ∞</a></footer>
+</div>
+<script src="./tournoi.js?v=2" defer></script>
+<script>
+(()=>{
+"use strict";
+const $=id=>document.getElementById(id);
+const universes=[
+ {id:20,name:"Naruto"},{id:16498,name:"Attack on Titan"},{id:40748,name:"Jujutsu Kaisen"},{id:11061,name:"Hunter × Hunter"},
+ {id:22319,name:"Tokyo Ghoul"},{id:21,name:"One Piece"},{id:38000,name:"Demon Slayer"},{id:31964,name:"My Hero Academia"},
+ {id:1535,name:"Death Note"},{id:5114,name:"Fullmetal Alchemist"}
+];
+const CACHE="animedle-face-pools-v1",STATS="animedle-face-stats-v1";
+const status={round:0,correct:0,streak:0,current:null,step:0,locked:false,choices:[],bag:[],lastName:null};
+let pools={},loading=false,sequence=0;
+try{const d=JSON.parse(localStorage.getItem(STATS)||"{}");status.round=Number.isFinite(d.round)&&d.round>=0?d.round:0;status.correct=Number.isFinite(d.correct)?d.correct:0;status.streak=Number.isFinite(d.streak)?d.streak:0;}catch{}
+try{const d=JSON.parse(localStorage.getItem(CACHE)||"{}");if(d.updated&&Date.now()-d.updated<5*86400000&&d.pools&&typeof d.pools==="object")pools=d.pools;}catch{}
+function save(){try{localStorage.setItem(STATS,JSON.stringify({round:status.round,correct:status.correct,streak:status.streak}));}catch{}}
+function savePool(){try{localStorage.setItem(CACHE,JSON.stringify({updated:Date.now(),pools}));}catch{}}
+function shuffle(a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
+function sleep(ms){return new Promise(ok=>setTimeout(ok,ms))}
+async function getPool(universe){
+ if(Array.isArray(pools[universe.id])&&pools[universe.id].length>=4)return pools[universe.id];
+ const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),10500);
+ try{
+  const res=await fetch("https://api.jikan.moe/v4/anime/"+universe.id+"/characters",{signal:controller.signal});
+  if(!res.ok)throw Error("HTTP "+res.status);
+  const json=await res.json();
+  const values=(Array.isArray(json.data)?json.data:[]).filter(item=>item&&item.character&&item.character.name&&
+    item.character.images&&item.character.images.jpg&&item.character.images.jpg.image_url)
+   .sort((a,b)=>(b.favorites||0)-(a.favorites||0))
+   .slice(0,45)
+   .map(item=>({name:item.character.name,image:item.character.images.jpg.image_url,series:universe.name,id:item.character.mal_id}));
+  const seen=new Set();const data=values.filter(x=>{const key=x.name.toLowerCase();if(seen.has(key))return false;seen.add(key);return true}).slice(0,30);
+  if(data.length<4)throw Error("Pas assez de personnages disponibles.");
+  pools[universe.id]=data;savePool();return data;
+ }finally{clearTimeout(timeout)}
+}
+function preload(src){
+ return new Promise(resolve=>{
+  const image=new Image(),timer=setTimeout(()=>resolve(false),9000);
+  image.onload=()=>{clearTimeout(timer);resolve(true)};
+  image.onerror=()=>{clearTimeout(timer);resolve(false)};
+  image.src=src;
+ });
+}
+function display(){
+ $("face-count").textContent="MANCHE #"+String(status.round).padStart(3,"0");
+ $("face-wins").textContent=status.correct;$("face-streak").textContent=status.streak;
+ $("face-hint").disabled=!status.current||status.locked||status.step>=2;
+ $("face-skip").disabled=!status.current||status.locked;
+ $("face-next").disabled=!status.locked;
+ if(!status.current)return;
+ const character=status.current;
+ $("face-photo").dataset.step=String(status.locked?3:status.step);
+ $("face-photo").hidden=false;$("face-loading").hidden=true;
+ $("face-step-label").textContent=status.locked?"RÉVÉLÉ":(["YEUX","CHEVEUX + YEUX","VISAGE FLOU"][status.step]);
+ $("face-series").textContent=character.series;
+ for(const [i,dot] of [...$("face-seq").children].entries())dot.classList.toggle("on",i<=status.step);
+ const container=$("face-choices");container.replaceChildren();
+ for(const [i,opt] of status.choices.entries()){
+  const b=document.createElement("button");b.type="button";b.className="av-answer face-answer";
+  b.append(document.createTextNode(String(i+1)+". "+opt.name));
+  if(status.locked){b.disabled=true;if(opt.name===character.name)b.classList.add("correct");}
+  b.addEventListener("click",()=>answer(opt.name));
+  container.append(b);
+ }
+ $("face-reveal-box").hidden=!status.locked;
+ if(status.locked)$("face-reveal-name").textContent=character.name;
+}
+function answer(name){
+ if(!status.current||status.locked)return;
+ const ok=name===status.current.name;
+ status.locked=true;
+ status.streak=ok?status.streak+1:0;
+ if(ok)status.correct++;
+ $("face-result-text").textContent=ok?"Bravo, bonne réponse ! 🎉":"La bonne réponse est révélée.";
+ save();display();
+}
+function showLoading(message){
+ $("face-load-label").textContent=message;
+ $("face-loading").hidden=false;
+ $("face-photo").hidden=true;
+ $("face-stage").querySelector(".face-symbol").textContent="CHARGEMENT";
+ $("face-choices").replaceChildren();
+ $("face-reveal-box").hidden=true;
+ $("face-hint").disabled=true;$("face-skip").disabled=true;$("face-next").disabled=true;
+}
+async function nextRound(){
+ if(loading)return;loading=true;const ticket=++sequence;status.current=null;status.locked=false;status.step=0;
+ showLoading("Recherche des portraits…");
+ const desired=$("face-universe").value;
+ const options=desired==="all"?shuffle(universes):universes.filter(u=>String(u.id)===desired);
+ let chosen=null,others=[];
+ for(const universe of options){
+  if(ticket!==sequence)break;
+  try{
+   const pool=await getPool(universe);
+   const candidates=shuffle(pool).filter(x=>x.name!==status.lastName);
+   for(const candidate of candidates.slice(0,8)){
+    if(await preload(candidate.image)){chosen=candidate;others=pool.filter(x=>x.name!==candidate.name);break}
+   }
+   if(chosen)break;
+  }catch(e){if(options.length===1){$("face-load-label").textContent="Images indisponibles pour cet animé. Réessaie ou choisis un autre univers."}}
+  if(options.length>1)await sleep(550);
+ }
+ if(ticket!==sequence){loading=false;return}
+ if(!chosen){
+  showLoading("Impossible de charger les portraits. Vérifie ta connexion puis réessaie.");
+  $("face-next").disabled=false;$("face-next").textContent="Réessayer →";loading=false;return;
+ }
+ status.current=chosen;
+ status.lastName=chosen.name;
+ status.choices=shuffle([chosen,...shuffle(others).slice(0,3)]);
+ status.round++;
+ $("face-photo").src=chosen.image;
+ $("face-next").textContent="Personnage suivant →";
+ loading=false;display();
+}
+$("face-hint").addEventListener("click",()=>{if(status.current&&!status.locked&&status.step<2){status.step++;display()}});
+$("face-skip").addEventListener("click",()=>{if(status.current&&!status.locked)answer("")});
+$("face-next").addEventListener("click",nextRound);
+$("face-universe").addEventListener("change",()=>{if(!loading)nextRound()});
+display();nextRound();
+})();
+</script>
+</body></html>
