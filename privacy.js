@@ -4,7 +4,7 @@
   const analyticsEnabled = !!document.querySelector('meta[name="animedle-analytics"][content="enabled"]');
   const lifetime = 180 * 24 * 60 * 60 * 1000;
   const siteRoot = new URL(".", document.currentScript.src);
-  const pages = new Set(["index", "personnages", "wordle", "anime-mystery", "face-reveal",
+  const pages = new Set(["index", "personnages", "anime-mystery", "face-reveal",
     "quiz-battle", "imposteur-anime", "anime-petit-bac", "classement", "cgu", "confidentialite"]);
   let panel, opener;
   let counted = false;

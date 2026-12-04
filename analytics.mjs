@@ -4,7 +4,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const pages = new Set([
-  'index', 'personnages', 'wordle', 'anime-mystery', 'face-reveal', 'quiz-battle',
+  'index', 'personnages', 'anime-mystery', 'face-reveal', 'quiz-battle',
   'imposteur-anime', 'anime-petit-bac', 'classement', 'cgu', 'confidentialite',
 ]);
 const databasePath = process.env.ANALYTICS_DB || fileURLToPath(new URL('./.data/views.sqlite', import.meta.url));

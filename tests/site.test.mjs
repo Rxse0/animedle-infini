@@ -35,7 +35,7 @@ after(async () => {
 test('Chaque page du sitemap est accessible avec un titre distinct et des liens de confidentialité', async () => {
   const sitemap = await (await fetch(origin + '/sitemap.xml')).text();
   const urls = Array.from(sitemap.matchAll(/<loc>(.*?)<\/loc>/g), match => new URL(match[1]));
-  assert.ok(urls.length >= 11);
+  assert.ok(urls.length >= 10);
   const titles = new Set();
   for (const url of urls) {
     const page = await fetch(origin + '/' + url.pathname.split('/').pop());
