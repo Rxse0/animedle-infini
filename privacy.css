@@ -1,0 +1,72 @@
+.site-privacy-links, .privacy-panel, .privacy-legal {
+  box-sizing: border-box;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 15px;
+  line-height: 1.55;
+  text-align: left;
+}
+.site-privacy-links {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin: 14px auto 0;
+  padding: 8px 14px 20px;
+}
+.site-privacy-links a, .site-privacy-links button, .privacy-panel a, .privacy-legal a {
+  color: #aadecd;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.site-privacy-links button {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  min-height: 32px;
+  padding: 2px;
+  font: inherit;
+  cursor: pointer;
+}
+.privacy-panel {
+  background: #192922;
+  border: 1px solid #536a60;
+  color: #f0f7f4;
+  border-radius: 14px;
+  padding: 16px 20px;
+  width: min(calc(100% - 24px), 790px);
+  margin: 12px auto;
+  display: flex;
+  align-items: center;
+  gap: 12px 24px;
+}
+.privacy-panel h2 { font-size: 17px; line-height: 1.3; letter-spacing: normal; color: inherit; margin: 0 0 4px; }
+.privacy-panel p { margin: 0 0 4px; color: #e0ebe5; font: inherit; }
+.privacy-panel .privacy-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.privacy-button {
+  background: #273c33;
+  color: #fff;
+  border: 1px solid #93afa1;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 650;
+  min-height: 40px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+.privacy-button:hover, .privacy-button[aria-pressed="true"] { background: #3c574a; }
+.site-privacy-links :focus-visible, .privacy-panel :focus-visible, .privacy-legal :focus-visible {
+  outline: 3px solid #fbd68b;
+  outline-offset: 3px;
+}
+@media (max-width: 650px) {
+  .privacy-panel { flex-direction: column; align-items: flex-start; }
+}
+.privacy-body { margin: 0; background: #101714; color: #eff5f2; color-scheme: dark; }
+.privacy-legal { max-width: 740px; margin: 0 auto; padding: 36px clamp(18px, 5vw, 48px); }
+.privacy-legal h1 { font-size: clamp(32px, 6vw, 48px); line-height: 1.05; letter-spacing: -.04em; }
+.privacy-legal h2 { font-size: 22px; line-height: 1.25; margin: 1.5em 0 .4em; }
+.privacy-legal p { color: #d3ded7; margin: .5em 0; }
+.privacy-legal summary { cursor: pointer; color: #aadecd; padding: 5px 0; }
+/* Le bouton flottant du tournoi doit laisser accessibles les derniers contrôles. */
+body:has(.tournoi-fab) { padding-bottom: max(80px, env(safe-area-inset-bottom)); }

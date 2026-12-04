@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /api/
+
+Sitemap: https://rxse0.github.io/animedle-infini/sitemap.xml

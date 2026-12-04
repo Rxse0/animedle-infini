@@ -4,9 +4,23 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#08090b">
-  <meta name="description" content="AnimeDle infini : 12 mini-jeux Naruto, AOT, Tokyo Ghoul, Hunter x Hunter, Jujutsu Kaisen, Wordle, Image Mystère, Vidéo Mystère, Face Reveal, Quiz Battle, Imposteur Anime, Petit Bac.">
+  <meta name="description" content="Joue à 12 mini-jeux gratuits autour des animés. Devine un personnage, reconnais une image mystère ou défie tes amis au Quiz Battle.">
   <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
   <title>AnimeDle ∞ — Choisis ton jeu</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="./favicon.png">
+  <link rel="canonical" href="https://rxse0.github.io/animedle-infini/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="AnimeDle ∞">
+  <meta property="og:title" content="AnimeDle ∞ — Choisis ton jeu">
+  <meta property="og:description" content="Joue à 12 mini-jeux gratuits autour des animés. Devine un personnage, reconnais une image mystère ou défie tes amis au Quiz Battle.">
+  <meta property="og:url" content="https://rxse0.github.io/animedle-infini/">
+  <meta property="og:image" content="https://rxse0.github.io/animedle-infini/partage.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="AnimeDle, quiz et jeux de déduction autour des animés">
+  <meta name="twitter:card" content="summary_large_image">
   <style>
     :root{color-scheme:dark;--bg:#08090b;--panel:#0f1114;--white:#f5f5f6;--muted:#a1a5aa}
     *{box-sizing:border-box}
@@ -16,7 +30,9 @@
     a:focus-visible{outline:3px solid #dfebed;outline-offset:5px}
     .page{width:min(100%,796px);margin:0 auto;padding:clamp(20px,5vw,54px) clamp(14px,4vw,30px) 32px}
     .shell{padding:clamp(22px,4vw,38px);border:1px solid #262830;background:var(--panel);border-radius:24px;box-shadow:0 24px 70px #0005}
-    .heading{padding:4px 4px 25px}
+    .heading{padding:4px 4px 25px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:18px}
+    .quick-play{display:inline-flex;align-items:center;gap:9px;min-height:44px;background:#d3f0d7;color:#13251b;padding:12px 17px;border-radius:12px;font-size:14px;font-weight:780}
+    .quick-play:hover{background:#e2fae6}
     h1{font-size:clamp(31px,5vw,43px);letter-spacing:-1.3px;line-height:1.1;margin:0 0 14px;font-weight:870}
     h1 span{font-weight:750;color:#d8dade}
     .subtitle{margin:0;color:#a3aca8;font-size:clamp(12px,2.8vw,15px);line-height:1.5;font-weight:760;letter-spacing:.1px}
@@ -51,13 +67,18 @@
     @media(prefers-reduced-motion:reduce){*{transition:none!important}}
   </style>
   <link rel="stylesheet" href="./tournoi.css?v=4">
+  <link rel="stylesheet" href="./privacy.css">
+  <script defer src="./privacy.js"></script>
 </head>
 <body>
   <main class="page">
     <section class="shell" aria-labelledby="homeTitle">
       <header class="heading">
-        <h1 id="homeTitle">ANIMEDLE <span>∞</span></h1>
-        <p class="subtitle">CHOISIS UN JEU. JOUE SANS LIMITE.</p>
+        <div>
+          <h1 id="homeTitle">ANIMEDLE <span>∞</span></h1>
+          <p class="subtitle">12 mini-jeux pour tester ta culture anime.</p>
+        </div>
+        <a class="quick-play" id="quick-play" href="./quiz-battle.html"><span aria-hidden="true">▶</span> Jouer en solo</a>
       </header>
       <nav class="tiles" aria-label="Les douze jeux disponibles">
         <a class="tile naruto" href="./personnages.html#naruto" aria-label="Jouer à Narutodle">
@@ -97,10 +118,21 @@
           <span class="glyph" aria-hidden="true">✎</span><span class="tile-title">ANIME PETIT BAC</span><span class="arrow" aria-hidden="true">↗</span>
         </a>
       </nav>
-      <div class="home-extra"><a href="./classement.html" aria-label="Voir les profils de joueurs et le classement local">🏅 PROFILS & CLASSEMENT <span aria-hidden="true">↗</span></a><small>Personnalise ton avatar et retrouve vos records de tournois.</small></div>
+      <div class="home-extra"><a href="./classement.html" aria-label="Voir les profils de joueurs et le classement local">🏅 Profils et classement</a><small>Personnalise ton avatar et retrouve tes records de tournoi.</small></div>
     </section>
     <p class="footer">12 jeux · Parties illimitées · Gratuit · <a href="https://github.com/Rxse0/animedle-infini" target="_blank" rel="noopener noreferrer">Projet GitHub</a></p>
   </main>
+  <script>
+    const soloGames = document.querySelectorAll(".tiles a:not(.spy):not(.bac)");
+    const quickPlay = document.getElementById("quick-play");
+    quickPlay.href = soloGames[Math.floor(Math.random() * soloGames.length)].href;
+    quickPlay.lastChild.textContent = " Jeu solo au hasard";
+  </script>
   <script src="./tournoi.js?v=4" defer></script>
+<nav class="site-privacy-links" aria-label="Informations du site">
+  <a href="./confidentialite.html">Confidentialité</a>
+  <a href="./cgu.html">Conditions d’utilisation</a>
+  <button type="button" data-privacy-settings>Choix de confidentialité</button>
+</nav>
 </body>
 </html>

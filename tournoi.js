@@ -9,8 +9,9 @@ const normalizeName=name=>String(name||"").trim().normalize("NFD").replace(/[\u0
 function storeProfiles(){
  if(!state.active)return;
  try{
-  const data=JSON.parse(localStorage.getItem(PROFILES_KEY)||"{}");
-  const profiles=Array.isArray(data.profiles)?data.profiles:[];
+  let data;
+  try{data=JSON.parse(localStorage.getItem(PROFILES_KEY))}catch{}
+  const profiles=Array.isArray(data?.profiles)?data.profiles.filter(profile=>profile&&typeof profile.name==="string"):[];
   let changed=false;
   for(const name of state.names){
    if(profiles.some(profile=>normalizeName(profile.name)===normalizeName(name)))continue;
@@ -23,8 +24,9 @@ function storeProfiles(){
 function syncHistory(){
  if(!state.active||!state.id)return;
  try{
-  const old=JSON.parse(localStorage.getItem(HISTORY_KEY)||"{}");
-  const matches=Array.isArray(old.matches)?old.matches.filter(m=>m&&typeof m.id==="string"):[];
+  let old;
+  try{old=JSON.parse(localStorage.getItem(HISTORY_KEY))}catch{}
+  const matches=Array.isArray(old?.matches)?old.matches.filter(m=>m&&typeof m.id==="string"):[];
   const index=matches.findIndex(m=>m.id===state.id);
   if(!state.finished){if(index>=0){matches.splice(index,1);localStorage.setItem(HISTORY_KEY,JSON.stringify({version:1,matches}))}return;}
   const points=totals();
@@ -40,6 +42,10 @@ const validCount=n=>Number.isInteger(n)&&n>=3&&n<=6;
 const $=id=>document.getElementById(id);
 const blank=(count=4)=>({version:3,id:newId(),count,active:false,finished:false,names:Array(count).fill(""),rounds:Array.from({length:LIMIT},()=>Array(count).fill(false)),round:1});
 const validNames=names=>Array.isArray(names)&&validCount(names.length)&&names.every(n=>typeof n==="string"&&n.trim().length>0&&n.trim().length<=22)&&new Set(names.map(n=>n.trim().toLocaleLowerCase("fr"))).size===names.length;
+function distinctProfiles(names){
+ const keys=names.map(normalizeName);
+ return validNames(names)&&keys.every(Boolean)&&new Set(keys).size===names.length;
+}
 function load(){
  try{
   const data=JSON.parse(localStorage.getItem(KEY));
@@ -92,7 +98,7 @@ rename.addEventListener("click",()=>{
   if(value===null)return;
   proposed.push(value.trim());
  }
- if(!validNames(proposed)){window.alert("Les prénoms doivent être différents (22 caractères max).");return}
+ if(!distinctProfiles(proposed)){window.alert("Les prénoms doivent être différents (22 caractères max).");return}
  state.names=proposed;save();render();
 });
 function renderButton(){
@@ -166,8 +172,9 @@ function render(){
 }
 $("tournoi-form").addEventListener("submit",e=>{
  e.preventDefault();
+ if(state.active)return;
  const count=Number($("tournoi-count").value),names=inputNames();
- if(!validCount(count)||names.length!==count||!validNames(names)){$("tournoi-error").textContent="Indique "+count+" prénoms différents (22 caractères maximum).";return;}
+ if(!validCount(count)||names.length!==count||!distinctProfiles(names)){$("tournoi-error").textContent="Indique "+count+" prénoms différents (22 caractères maximum).";return;}
  state=blank(count);state.active=true;state.names=names;
  $("tournoi-error").textContent="";
  save();render();
@@ -210,5 +217,6 @@ launch.addEventListener("click",()=>{
  else dialog.setAttribute("open","");
 });
 window.addEventListener("storage",e=>{if(e.key===KEY){state=load();render();}});
-save();render();
+if(state.active)save();
+render();
 })();

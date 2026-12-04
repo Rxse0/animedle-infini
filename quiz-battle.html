@@ -2,8 +2,24 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090b10">
 <meta name="description" content="Anime Quiz Battle : un quiz anime infini à difficulté variable, jouable à quatre.">
 <title>Quiz Battle ∞ — AnimeDle</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="./favicon.png">
+  <link rel="canonical" href="https://rxse0.github.io/animedle-infini/quiz-battle.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="AnimeDle ∞">
+  <meta property="og:title" content="Quiz Battle ∞ — AnimeDle">
+  <meta property="og:description" content="Anime Quiz Battle : un quiz anime infini à difficulté variable, jouable à quatre.">
+  <meta property="og:url" content="https://rxse0.github.io/animedle-infini/quiz-battle.html">
+  <meta property="og:image" content="https://rxse0.github.io/animedle-infini/partage.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="AnimeDle, quiz et jeux de déduction autour des animés">
+  <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="./arcade.css?v=1"><link rel="stylesheet" href="./tournoi.css?v=4">
-<style>:root{--accent:#f4d18c}.qb-q{font-size:clamp(23px,3.8vw,35px);font-weight:900;letter-spacing:-.7px;line-height:1.32;margin:14px 0 25px}.qb-timer{color:#f4d18c;font-weight:900;font-size:23px;font-variant-numeric:tabular-nums}.qb-score{display:flex;gap:12px;flex-wrap:wrap}.qb-score>span{font-size:12px;color:#b9c9d2}.qb-score b{color:#fff}.qb-controls{display:flex;gap:11px;align-items:end;flex-wrap:wrap;margin-bottom:20px}.qb-controls>*{flex:1;min-width:145px}.qb-answers{min-height:145px}@media(max-width:600px){.qb-controls>*{min-width:130px}}</style></head>
+<style>:root{--accent:#f4d18c}.qb-q{font-size:clamp(23px,3.8vw,35px);font-weight:900;letter-spacing:-.7px;line-height:1.32;margin:14px 0 25px}.qb-timer{color:#f4d18c;font-weight:900;font-size:23px;font-variant-numeric:tabular-nums}.qb-score{display:flex;gap:12px;flex-wrap:wrap}.qb-score>span{font-size:12px;color:#b9c9d2}.qb-score b{color:#fff}.qb-controls{display:flex;gap:11px;align-items:end;flex-wrap:wrap;margin-bottom:20px}.qb-controls>*{flex:1;min-width:145px}.qb-answers{min-height:145px}@media(max-width:600px){.qb-controls>*{min-width:130px}}</style>  <link rel="stylesheet" href="./privacy.css">
+  <script defer src="./privacy.js"></script>
+</head>
 <body><main class="av-wrap">
 <header class="av-bar"><a href="./index.html" class="av-logo"><i>∞</i> ANIMEDLE</a><a href="./index.html" class="av-back">← Tous les jeux</a></header>
 <section class="av-heading"><span class="av-kicker">⚡ Réflexes et culture anime</span><h1>QUIZ <em>BATTLE</em></h1><p>Choisissez une série ou mélangez tous les animés. Répondez à 3–6, découvrez les réponses et attribuez vos points via le tournoi.</p></section>
@@ -17,7 +33,7 @@
 <p class="qb-q" id="qb-question" aria-live="polite"></p>
 <div class="av-panel-top"><div class="av-pill-row"><span class="av-chip" id="qb-diff">Facile</span><span class="av-chip" id="qb-topic">Naruto</span></div><span class="qb-timer" id="qb-timer">30s</span></div>
 <div class="av-answer-list qb-answers" id="qb-options"></div>
-<div class="av-feedback" id="qb-feedback" hidden><strong id="qb-result"></strong><p id="qb-explanation"></p></div>
+<div class="av-feedback" id="qb-feedback" role="status" hidden><strong id="qb-result"></strong><p id="qb-explanation"></p></div>
 <div class="av-actions"><button type="button" class="av-btn ghost" id="qb-reveal">👁️ Révéler sans répondre</button><button type="button" class="av-btn secondary" id="qb-next">Question suivante →</button></div>
 <p class="av-score-hint">🏆 Répondez à voix haute, puis ouvrez le bouton Tournoi pour donner <b>+1 point</b> à celui ou celle qui a trouvé. Vous pouvez aussi cliquer directement sur les réponses.</p>
 </section>
@@ -30,7 +46,15 @@ const $=id=>document.getElementById(id);
 const KEY="animedle-quiz-battle-v1";
 const names=[...new Set(BANK.map(x=>x.a))].sort((a,b)=>a.localeCompare(b,"fr"));
 for(const name of names){const o=document.createElement("option");o.value=name;o.textContent=name;$("qb-anime").append(o)}
-let db={round:0,wins:0,streak:0};try{const old=JSON.parse(localStorage.getItem(KEY)||"{}");if(Number.isInteger(old.round))db={round:old.round,wins:old.wins||0,streak:old.streak||0}}catch{}
+const db={round:0,wins:0,streak:0};
+try{
+ const saved=JSON.parse(localStorage.getItem(KEY));
+ for(const field of Object.keys(db)){
+  if(Number.isSafeInteger(saved?.[field])&&saved[field]>=0)db[field]=saved[field];
+ }
+ db.wins=Math.min(db.wins,db.round);
+ db.streak=Math.min(db.streak,db.wins);
+}catch{}
 let bag=[],active=null,selected=null,remaining=30,started=0,interval=null;
 function save(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch{}}
 function shuffle(list){const copy=[...list];for(let i=copy.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[copy[i],copy[j]]=[copy[j],copy[i]]}return copy}
@@ -93,4 +117,9 @@ $("qb-clock").addEventListener("change",()=>{if(active&&selected===null){$("qb-p
 document.addEventListener("keydown",e=>{if(e.target.closest("input,select,textarea,button")||e.altKey||e.ctrlKey||e.metaKey||!active||selected!==null)return;const i=Number(e.key);if(i>=1&&i<=4)choose(i-1)});
 pick();
 })();
-</script></body></html>
+</script><nav class="site-privacy-links" aria-label="Informations du site">
+  <a href="./confidentialite.html">Confidentialité</a>
+  <a href="./cgu.html">Conditions d’utilisation</a>
+  <button type="button" data-privacy-settings>Choix de confidentialité</button>
+</nav>
+</body></html>

@@ -33,6 +33,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
 .av-answer-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .av-answer{min-height:74px;padding:17px;border:1px solid #48566c;background:#1b2432;border-radius:14px;text-align:left;color:#f3f7fa;font-weight:800;font-size:14px;transition:background .2s,border-color .2s}
 .av-answer:hover:not(:disabled){background:#2b3e50;border-color:#9fc6b2}.av-answer.correct{border-color:#64dc98;background:#244536;color:#dcffeb}.av-answer.incorrect{border-color:#c7767f;background:#4d2e39;color:#ffdce2}
+.av-answer.correct:disabled,.av-answer.incorrect:disabled{opacity:1}
 .av-answer small{display:inline-block;margin-right:10px;color:#91acac}.av-answer[aria-pressed=true]{border-width:2px;border-color:#b6c4ee}
 .av-feedback{background:#1c302c;border:1px solid #426656;border-radius:13px;padding:17px;color:#defce7;margin-top:15px}
 .av-feedback strong{display:block;font-size:15px}.av-feedback p{margin:6px 0 0;font-size:13px;color:#bdd8c9}

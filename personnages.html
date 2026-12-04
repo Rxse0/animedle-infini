@@ -4,8 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0c0d15">
-  <meta name="description" content="Devine les personnages de Naruto, Attack on Titan et Tokyo Ghoul. Parties illimitées, indices, séries et statistiques.">
-  <title>Personnages ∞ — Naruto, AOT et Tokyo Ghoul | AnimeDle</title>
+  <meta name="description" content="Devine les personnages de Naruto, Attack on Titan, Tokyo Ghoul, Hunter × Hunter et Jujutsu Kaisen. Compare les indices à chaque essai.">
+  <title>Personnages ∞ — Devine le personnage | AnimeDle</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="./favicon.png">
+  <link rel="canonical" href="https://rxse0.github.io/animedle-infini/personnages.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="AnimeDle ∞">
+  <meta property="og:title" content="Personnages ∞ — Devine le personnage | AnimeDle">
+  <meta property="og:description" content="Devine les personnages de Naruto, Attack on Titan, Tokyo Ghoul, Hunter × Hunter et Jujutsu Kaisen. Compare les indices à chaque essai.">
+  <meta property="og:url" content="https://rxse0.github.io/animedle-infini/personnages.html">
+  <meta property="og:image" content="https://rxse0.github.io/animedle-infini/partage.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="AnimeDle, quiz et jeux de déduction autour des animés">
+  <meta name="twitter:card" content="summary_large_image">
   
   <style>
 
@@ -24,7 +38,7 @@
 .hints{display:flex;flex-wrap:wrap;gap:9px;margin-top:15px}.hint-chip{color:#d6c3a8;background:#44352983;border:1px solid #876747;font-size:12px;padding:10px 14px;border-radius:8px}.hint-chip b{color:#fff0c4}.hint-progress{color:#aba5b1;font-size:11px;border:1px dashed #44424d;border-radius:8px;padding:10px 13px}
 .results-head{display:flex;align-items:center;justify-content:space-between;gap:15px;margin:42px 0 12px}.results-head h3{margin:0 0 4px;font-size:18px}.results-head p{margin:0;font-size:11px;color:var(--muted)}.guess-count{font-family:'Barlow Condensed',sans-serif;font-weight:800;color:#c9c8d1;font-size:14px;letter-spacing:1px}.legend{display:flex;flex-wrap:wrap;align-items:center;gap:19px;margin-bottom:15px;font-size:10px;font-weight:800;color:#a09cac;letter-spacing:1.1px}.legend>span{display:flex;align-items:center;gap:7px}.legend-square{display:inline-block;width:12px;height:12px;border-radius:3px}.correct{background:var(--green)!important;border-color:#459b78!important}.close{background:var(--yellow)!important;border-color:#c59b50!important}.wrong{background:var(--red)!important;border-color:#b46a78!important}.legend-arrows{margin-left:auto;color:#cabfad}.legend-arrows span{color:#a09cac;font-weight:600;letter-spacing:0}
 .table-scroll{border-radius:13px;border:1px solid #2c2d3b;overflow-x:auto;overflow-y:visible;background:#13151e;scrollbar-color:#45475a #161722;scrollbar-width:thin}.guess-table{width:100%;border-collapse:separate;border-spacing:6px;min-width:860px;table-layout:fixed}.guess-table thead th{background:#1d1f2b;color:#b6b4c2;font-size:10px;letter-spacing:.6px;text-align:center;white-space:nowrap;font-weight:800;padding:12px 6px}.guess-table thead th:first-child{width:166px;position:sticky;left:0;z-index:2;border-radius:5px 0 0 5px;box-shadow:6px 0 9px #10111983}.guess-table thead th:last-child{border-radius:0 5px 5px 0}.guess-table td{height:68px;padding:5px 6px;text-align:center;vertical-align:middle;border-radius:5px;font-size:10.5px;font-weight:700;line-height:1.35;overflow-wrap:anywhere}.guess-table td.character-cell{width:166px;min-width:166px;position:sticky;left:0;z-index:1;text-align:left;padding:10px;color:#fff;background:#232632;border:1px solid #323645;box-shadow:6px 0 9px #10111983}.character-name{font-weight:800;font-size:12px;line-height:1.3}.character-sub{font-size:9px;color:#aaa6bc;font-weight:500;margin-top:4px}.guess-table td.correct{color:#d5fbe7;border:1px solid #378763}.guess-table td.close{color:#fff1bf;border:1px solid #c79d52}.guess-table td.wrong{color:#fbcfd0;border:1px solid #95505e}.cell-symbol{display:block;opacity:.9;font-weight:900;font-size:13px;line-height:1.25;margin-top:2px}.guess-table tbody tr{animation:rise .25s ease both}.guess-table tbody tr+tr td{border-top-width:1px}
-.empty-state{min-height:257px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:35px 10px;gap:10px}.empty-orbit{width:77px;height:77px;border:1px dashed #47465b;border-radius:50%;display:grid;place-items:center;position:relative;margin-bottom:5px}.empty-orbit:before{content:'';position:absolute;width:44px;height:44px;border-radius:50%;border:1px solid #383746;background:#24232f}.empty-orbit span{font-family:'Barlow Condensed',sans-serif;color:var(--accent);font-size:30px;font-weight:800;z-index:1}.empty-state strong{font-size:15px}.empty-state>span{color:#878698;font-size:11px}.table-tip{color:#777688;font-size:10px;margin-top:9px;display:none}
+.empty-state{min-height:257px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:35px 10px;gap:10px}.empty-orbit{width:77px;height:77px;border:1px dashed #47465b;border-radius:50%;display:grid;place-items:center;position:relative;margin-bottom:5px}.empty-orbit:before{content:'';position:absolute;width:44px;height:44px;border-radius:50%;border:1px solid #383746;background:#24232f}.empty-orbit span{font-family:'Barlow Condensed',sans-serif;color:var(--accent);font-size:30px;font-weight:800;z-index:1}.empty-state strong{font-size:15px}.empty-state>span{color:#878698;font-size:11px}.table-tip{color:#a5a3b6;font-size:10px;margin-top:9px;display:none}
 .footer{min-height:140px;border-top:1px solid #ffffff16;display:flex;align-items:center;gap:26px;padding:22px 0 35px}.footer-logo{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:900;letter-spacing:.7px;white-space:nowrap}.footer-logo span{color:var(--accent)}.footer p{font-size:10px;color:#8b8799;margin:0;flex:1}.footer>span{font-size:9px;font-weight:800;letter-spacing:1.4px;color:#878596;white-space:nowrap}
 dialog{padding:0;max-width:560px;width:calc(100% - 28px);max-height:calc(100dvh - 36px);overflow:auto;border:1px solid #55576d;border-radius:15px;background:#1d1e2c;color:#f3f1f5;box-shadow:0 22px 90px #000b}dialog::backdrop{background:#07070bc9;backdrop-filter:blur(5px)}.dialog-header{display:flex;justify-content:space-between;align-items:center;padding:17px 23px;border-bottom:1px solid #353547;font-size:10px;font-weight:900;letter-spacing:2px;color:var(--accent)}.close-dialog{background:transparent;color:#e8e0e5;font-size:31px;border:0;line-height:1}.dialog-body{padding:24px}.dialog-body h2{font-family:'Barlow Condensed',sans-serif;font-size:35px;margin:0}.dialog-body>p{font-size:12px;color:#aaaabc;line-height:1.9;margin:13px 0 18px}.help-rule{display:flex;gap:13px;align-items:center;padding:11px 0;border-top:1px solid #ffffff14}.help-square{display:grid;place-items:center;flex-shrink:0;border:1px solid;width:44px;height:44px;border-radius:8px;font-size:20px;font-weight:900}.help-rule strong{display:block;font-size:12px}.help-rule p{margin:2px 0 0;color:#a8a5b6;font-size:11px}.dialog-body .spoiler-note{background:#61453c60;padding:12px 14px;border:1px solid #9d6d59;border-radius:8px;color:#efcebf}
 .toast{position:fixed;left:50%;bottom:27px;transform:translate(-50%,110px);background:#282635;color:white;border:1px solid #656274;border-radius:100px;z-index:50;box-shadow:0 15px 40px #0007;padding:12px 22px;font-size:12px;font-weight:700;transition:transform .25s;max-width:90%;text-align:center;pointer-events:none}.toast.visible{transform:translate(-50%,0)}@keyframes rise{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
@@ -106,6 +120,8 @@ body[data-world="jjk"] .char-tab.active{border-color:#bda4ef;background:#49325e7
   
   
   <link rel="stylesheet" href="./tournoi.css?v=4">
+  <link rel="stylesheet" href="./privacy.css">
+  <script defer src="./privacy.js"></script>
 </head>
 <body data-world="naruto">
   <div class="backdrop" aria-hidden="true"><div class="glow g1"></div><div class="glow g2"></div><div class="stars"></div></div>
@@ -115,7 +131,7 @@ body[data-world="jjk"] .char-tab.active{border-color:#bda4ef;background:#49325e7
         <span class="brand-symbol" aria-hidden="true">∞</span>
         <span class="brand-title">ANIME<span>DLE</span><sup>∞</sup></span>
       </a>
-      <div class="top-right"><span class="pill-online"><span class="tiny-spark"></span> MODE INFINI</span><button class="help-trigger" id="helpOpen" type="button"><span>?</span> <span class="help-label">Comment jouer</span></button></div>
+      <div class="top-right"><span class="pill-online"><span class="tiny-spark"></span> MODE INFINI</span><button class="help-trigger" aria-label="Comment jouer" id="helpOpen" type="button"><span>?</span> <span class="help-label">Comment jouer</span></button></div>
     </header>
 
     <main>
@@ -125,13 +141,13 @@ body[data-world="jjk"] .char-tab.active{border-color:#bda4ef;background:#49325e7
         <h1>DEVINE LE <span>PERSONNAGE</span></h1>
         <p>Choisis ton univers, compare les indices et enchaîne les parties à l'infini.</p>
       </section>
-      <nav class="char-nav" role="tablist" aria-label="Choisir un univers">
-        <button class="char-tab" type="button" data-switch="naruto" role="tab" aria-selected="true" aria-controls="gameArea">🌀 Naruto</button>
-        <button class="char-tab" type="button" data-switch="aot" role="tab" aria-selected="false" aria-controls="gameArea">⚔️ Attack on Titan</button>
-        <button class="char-tab" type="button" data-switch="tokyo" role="tab" aria-selected="false" aria-controls="gameArea">🌺 Tokyo Ghoul</button>
-        <button class="char-tab" type="button" data-switch="hxh" role="tab" aria-selected="false" aria-controls="gameArea">🕷️ Hunter × Hunter</button>
-        <button class="char-tab" type="button" data-switch="jjk" role="tab" aria-selected="false" aria-controls="gameArea">⚡ Jujutsu Kaisen</button>
-      </nav>
+      <div class="char-nav" role="group" aria-label="Choisir un univers">
+        <button class="char-tab" type="button" data-switch="naruto" aria-pressed="true" aria-controls="gameArea">🌀 Naruto</button>
+        <button class="char-tab" type="button" data-switch="aot" aria-pressed="false" aria-controls="gameArea">⚔️ Attack on Titan</button>
+        <button class="char-tab" type="button" data-switch="tokyo" aria-pressed="false" aria-controls="gameArea">🌺 Tokyo Ghoul</button>
+        <button class="char-tab" type="button" data-switch="hxh" aria-pressed="false" aria-controls="gameArea">🕷️ Hunter × Hunter</button>
+        <button class="char-tab" type="button" data-switch="jjk" aria-pressed="false" aria-controls="gameArea">⚡ Jujutsu Kaisen</button>
+      </div>
       <section class="game-area" id="gameArea">
         <div class="section-kicker"><span class="round-label">02</span> LA PARTIE <span class="thin-line"></span><span class="live-tag"><span class="pulse-dot"></span> EN COURS</span></div>
         <div class="game-topline">
@@ -151,7 +167,7 @@ body[data-world="jjk"] .char-tab.active{border-color:#bda4ef;background:#49325e7
           <form class="guess-form" id="guessForm" autocomplete="off">
             <div class="combobox" id="combobox">
               <span class="search-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.2 4.2"></path></svg></span>
-              <input id="guessInput" type="search" placeholder="Ex. Naruto Uzumaki, Sasuke..." aria-label="Rechercher un personnage" aria-controls="suggestions" aria-expanded="false" aria-autocomplete="list" autocomplete="off" spellcheck="false" maxlength="80">
+              <input id="guessInput" type="text" role="combobox" placeholder="Ex. Naruto Uzumaki, Sasuke..." aria-label="Rechercher un personnage" aria-controls="suggestions" aria-expanded="false" aria-autocomplete="list" autocomplete="off" spellcheck="false" maxlength="80">
               <span class="key-hint" aria-hidden="true">↵</span>
               <div class="suggestions" id="suggestions" role="listbox" aria-label="Suggestions de personnages" hidden></div>
             </div>
@@ -170,7 +186,7 @@ body[data-world="jjk"] .char-tab.active{border-color:#bda4ef;background:#49325e7
 
         <div class="results-head"><div><h3>Historique des essais</h3><p id="historySubtitle">Tes indices apparaîtront ici après ta première proposition.</p></div><span class="guess-count" id="guessCount">0 ESSAI</span></div>
         <div class="legend"><span><i class="legend-square correct"></i> CORRECT</span><span><i class="legend-square close"></i> PROCHE</span><span><i class="legend-square wrong"></i> DIFFÉRENT</span><span class="legend-arrows">↑ ↓ <span>avant / après</span></span></div>
-        <div class="table-scroll" id="tableScroll"><table class="guess-table" id="guessTable"><thead id="guessHead"></thead><tbody id="guessBody"></tbody></table><div class="empty-state" id="emptyState"><div class="empty-orbit" aria-hidden="true"><span>?</span></div><strong>Le mystère commence ici</strong><span>À toi de jouer. Les indices s'afficheront après chaque essai.</span></div></div>
+        <div class="table-scroll" id="tableScroll" tabindex="0" role="region" aria-label="Historique des essais"><table class="guess-table" id="guessTable"><thead id="guessHead"></thead><tbody id="guessBody"></tbody></table><div class="empty-state" id="emptyState"><div class="empty-orbit" aria-hidden="true"><span>?</span></div><strong>Le mystère commence ici</strong><span>À toi de jouer. Les indices s'afficheront après chaque essai.</span></div></div>
         <div class="table-tip">↔ Fais défiler le tableau horizontalement sur téléphone.</div>
       </section>
     </main>
@@ -1307,7 +1323,7 @@ for(const [world, config] of Object.entries(DATA)) {
     for (const b of document.querySelectorAll('[data-switch]')) {
       const selected=b.dataset.switch===activeWorld;
       b.classList.toggle('active',selected);
-      b.setAttribute('aria-selected',String(selected));
+      b.setAttribute('aria-pressed',String(selected));
     }
     const messages={
       naruto:['NARUTO · DÉFI INFINI','Qui est le shinobi mystère<span> ?</span>','Trouve le ninja mystère grâce à son village, son clan, son rang et ses pouvoirs.','Ex. Naruto Uzumaki, Sasuke...'],
@@ -1331,6 +1347,7 @@ for(const [world, config] of Object.entries(DATA)) {
     $('suggestions').hidden=true;
     $('suggestions').replaceChildren();
     $('guessInput').setAttribute('aria-expanded','false');
+    $('guessInput').removeAttribute('aria-activedescendant');
     suggestionCandidates=[];highlightedSuggestion=-1;
   }
   function getCandidates(query) {
@@ -1352,14 +1369,19 @@ for(const [world, config] of Object.entries(DATA)) {
     suggestionCandidates=options;
     const box=$('suggestions');box.replaceChildren();box.hidden=false;
     $('guessInput').setAttribute('aria-expanded','true');
+    if (options[highlightedSuggestion]) {
+      $('guessInput').setAttribute('aria-activedescendant', 'suggestion-' + highlightedSuggestion);
+    } else {
+      $('guessInput').removeAttribute('aria-activedescendant');
+    }
     if(!options.length){const empty=document.createElement('div');empty.className='suggestion-none';empty.textContent='Aucun personnage trouvé.';box.append(empty);return;}
     options.forEach((character,index)=>{
       const used=s().guesses.includes(character.name);
-      const b=document.createElement('button');b.type='button';b.role='option';b.className='suggestion';b.id=`suggestion-${index}`;
+      const b=document.createElement('button');b.type='button';b.role='option';b.tabIndex=-1;b.className='suggestion';b.id=`suggestion-${index}`;
       b.setAttribute('aria-selected',String(index===highlightedSuggestion));
       if(index===highlightedSuggestion)b.classList.add('active');
       b.disabled=used;
-      const avatar=document.createElement('span');avatar.className='small-avatar';avatar.textContent=character.name.slice(0,1).toUpperCase();
+      const avatar=document.createElement('span');avatar.className='small-avatar';avatar.setAttribute('aria-hidden','true');avatar.textContent=character.name.slice(0,1).toUpperCase();
       const name=document.createElement('span');name.textContent=character.name;
       b.append(avatar,name);
       if(used){const sub=document.createElement('span');sub.className='already';sub.textContent='Déjà essayé';b.append(sub);}
@@ -1396,7 +1418,9 @@ for(const [world, config] of Object.entries(DATA)) {
       const available=suggestionCandidates.map((c,i)=>s().guesses.includes(c.name)?-1:i).filter(i=>i!==-1);
       if(!available.length)return;
       const pos=available.indexOf(highlightedSuggestion);
-      highlightedSuggestion=available[(pos+(e.key==='ArrowDown'?1:-1)+available.length)%available.length];
+      const step=e.key==='ArrowDown'?1:-1;
+      const start=pos===-1 && step===-1?0:pos;
+      highlightedSuggestion=available[(start+step+available.length)%available.length];
       showSuggestions();
       const selected=$(`suggestion-${highlightedSuggestion}`);
       selected?.scrollIntoView({block:'nearest'});
@@ -1437,5 +1461,10 @@ for(const [world, config] of Object.entries(DATA)) {
 
 </script>
   <script src="./tournoi.js?v=4" defer></script>
+<nav class="site-privacy-links" aria-label="Informations du site">
+  <a href="./confidentialite.html">Confidentialité</a>
+  <a href="./cgu.html">Conditions d’utilisation</a>
+  <button type="button" data-privacy-settings>Choix de confidentialité</button>
+</nav>
 </body>
 </html>

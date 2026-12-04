@@ -2,6 +2,20 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090b10">
 <meta name="description" content="L'Imposteur Anime : le jeu de déduction et de bluff pour trois à six joueurs sur un seul ordinateur.">
 <title>L'Imposteur Anime — AnimeDle</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="./favicon.png">
+  <link rel="canonical" href="https://rxse0.github.io/animedle-infini/imposteur-anime.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="AnimeDle ∞">
+  <meta property="og:title" content="L&#x27;Imposteur Anime — AnimeDle">
+  <meta property="og:description" content="L&#x27;Imposteur Anime : le jeu de déduction et de bluff pour trois à six joueurs sur un seul ordinateur.">
+  <meta property="og:url" content="https://rxse0.github.io/animedle-infini/imposteur-anime.html">
+  <meta property="og:image" content="https://rxse0.github.io/animedle-infini/partage.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="AnimeDle, quiz et jeux de déduction autour des animés">
+  <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="./arcade.css?v=1"><link rel="stylesheet" href="./tournoi.css?v=4">
 <style>:root{--accent:#f4a8ba}.spy-stage{max-width:740px;margin:0 auto}.spy-secret{display:grid;place-items:center;gap:12px;min-height:242px;background:radial-gradient(circle at 50% 25%,#493347,#1a1d2b 75%);border:1px solid #625064;border-radius:20px;text-align:center;padding:26px;margin:19px 0}.spy-secret h2{font-size:clamp(29px,5vw,47px);letter-spacing:-1px;margin:0;line-height:1.13}.spy-secret strong{color:#f9d1da}.spy-secret p{color:#b7c1d0;margin:0;font-size:12px}.spy-secret .spy-icon{font-size:39px}.spy-steps{display:flex;gap:7px;justify-content:center;flex-wrap:wrap}.spy-steps span{background:#242c3a;border:1px solid #4b5363;border-radius:100px;padding:7px 12px;font-size:11px;color:#c9d1df;font-weight:800}.spy-steps span.on{background:#4b304a;border-color:#c587a5;color:#ffedf1}.spy-player{display:grid;gap:14px}.spy-votes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.spy-votes button{padding:18px 13px;border:1px solid #4e5e6f;border-radius:13px;background:#1c2736;color:#edf2f7;font-weight:850;font-size:14px}.spy-votes button:hover{background:#354557;border-color:#f4a8ba}.spy-final{background:#241e2a;border:1px solid #73506b;border-radius:17px;padding:22px;margin-top:18px}.spy-final h3{margin:0;font-size:25px}.spy-final p{color:#bac2ce;font-size:13px}.spy-bullets{display:grid;gap:8px;margin:16px 0}.spy-bullets>span{display:block;color:#bbc8d5;font-size:12px}.spy-swap{font-size:12px;color:#aab8c5;text-align:center;max-width:610px;margin:10px auto}.spy-big-number{font-variant-numeric:tabular-nums;font-size:55px;font-weight:950;letter-spacing:-2px;color:#f8cad8}.spy-bubble{border:1px solid #554655;background:#2c2632;padding:10px;border-radius:11px;text-align:center;font-size:12px;color:#d4c3d6}@media(max-width:600px){.spy-secret{min-height:202px;padding:19px}.spy-votes button{padding:13px 10px}}
 .spy-white-option{display:flex;align-items:flex-start;gap:14px;border:1px solid #735b88;border-radius:14px;background:linear-gradient(115deg,#2c2a3f,#262333);padding:16px;margin-top:17px;cursor:pointer}
@@ -11,12 +25,14 @@
 .spy-white-guide{margin:8px 0 0;color:#aeb8c9;font-size:12px}
 .spy-guess-input{margin:15px 0}
 .spy-white-reveal{font-weight:900;color:#f8e5ff}
-</style></head>
+</style>  <link rel="stylesheet" href="./privacy.css">
+  <script defer src="./privacy.js"></script>
+</head>
 <body><main class="av-wrap">
 <header class="av-bar"><a href="./index.html" class="av-logo"><i>∞</i> ANIMEDLE</a><a href="./index.html" class="av-back">← Tous les jeux</a></header>
 <section class="av-heading"><span class="av-kicker">🕵️ Jeu de bluff à 3–6 joueurs</span><h1>L'IMPOSTEUR <em>ANIME</em></h1><p>Trouvez l'imposteur… ou activez Mr White : il ne verra aucun personnage et devra bluffer pour passer inaperçu !</p></section>
 <section class="av-panel spy-stage"><div class="av-panel-top"><h2 id="spy-heading">Préparer la partie</h2><span class="av-tag" id="spy-round-label">3–6 JOUEURS</span></div>
-<section id="spy-setup">
+<form id="spy-setup">
 <p class="av-sub">Jouez sur <strong>le même PC</strong>. Chaque joueur révèle sa carte en privé, puis la cache avant de passer l'écran au suivant. Ne prononcez pas le nom de votre personnage !</p>
 <div class="av-field" style="max-width:260px;margin:12px 0 15px"><label for="spy-count">Nombre de joueurs</label><select class="av-select" id="spy-count"><option value="3">3 joueurs</option><option value="4" selected>4 joueurs</option><option value="5">5 joueurs</option><option value="6">6 joueurs</option></select></div>
 <div class="av-grid2" id="spy-name-fields"></div>
@@ -29,10 +45,10 @@
  <div><strong>🎭 Activer Mr White</strong><span>Un joueur n'a aucun personnage à découvrir. À lui d'improviser des indices sans se faire repérer !</span></div>
 </label>
 <p class="spy-white-guide" id="spy-white-guide">À 4–6 joueurs : 1 imposteur + 1 Mr White. À 3 joueurs : 2 joueurs normaux + 1 Mr White.</p>
-<p class="av-alert error" id="spy-error" hidden>Indique des prénoms différents pour démarrer.</p>
-<div class="av-actions"><button type="button" class="av-btn full" id="spy-start">Mélanger les rôles →</button></div>
+<p class="av-alert error" id="spy-error" role="alert" hidden>Chaque joueur doit choisir un pseudo différent de 1 à 22 caractères.</p>
+<div class="av-actions"><button type="submit" class="av-btn full" id="spy-start">Mélanger les rôles →</button></div>
 <p class="av-score-hint">🏆 Le tournoi à 3–6 joueurs reste disponible en bas à droite. Attribuez les points après chaque manche selon vos règles.</p>
-</section>
+</form>
 <section id="spy-peek" hidden>
 <div class="spy-steps" id="spy-steps"></div><p class="spy-swap">⚠️ Les autres doivent détourner le regard pendant la révélation !</p>
 <div class="spy-secret" aria-live="polite"><div class="spy-icon" id="spy-peek-icon">🔐</div><span class="av-kicker" id="spy-peek-label">CARTE SECRÈTE</span><h2 id="spy-peek-name">Cache la carte</h2><p id="spy-peek-desc">Appuie pour voir ton personnage.</p></div>
@@ -96,7 +112,7 @@ function makeNameFields(n,initial=[]){
  for(let i=0;i<n;i++){
   const wrap=document.createElement("div");wrap.className="av-field";
   const label=document.createElement("label");label.htmlFor="spy-n"+i;label.textContent="Joueur "+(i+1);
-  const input=document.createElement("input");input.id="spy-n"+i;input.className="av-input";input.maxLength=20;input.autocomplete="off";
+  const input=document.createElement("input");input.id="spy-n"+i;input.className="av-input";input.required=true;input.maxLength=22;input.autocomplete="off";
   input.placeholder="Prénom "+(i+1);input.value=initial[i]||old[i]||"";
   wrap.append(label,input);out.append(wrap);
  }
@@ -122,7 +138,7 @@ function shuffle(a){const c=[...a];for(let i=c.length-1;i>0;i--){const j=random(
 function stop(){if(timer!==null){clearInterval(timer);timer=null}}
 function show(name){for(const id of ["setup","peek","discuss","voting","guess","result"])$("spy-"+id).hidden=name!==id;phase=name}
 function checkNames(){
- const list=names();const valid=validCount(count())&&list.length===count()&&list.every(s=>s.length>0&&s.length<=20)&&new Set(list.map(s=>s.toLocaleLowerCase("fr"))).size===list.length;
+ const list=names();const valid=validCount(count())&&list.length===count()&&list.every(s=>s.length>0&&s.length<=22)&&new Set(list.map(s=>s.toLocaleLowerCase("fr"))).size===list.length;
  $("spy-error").hidden=valid;return valid;
 }
 function makeRound(){
@@ -155,7 +171,7 @@ function renderPeek(){
  $("spy-peek-desc").textContent=peekVisible?(isWhite?"Tu ne connais ni le personnage ni son animé. Écoute les indices et bluffe sans te faire repérer !":"Anime : "+pair[0]+". Mémorise le personnage et cache la carte."):"Personne d'autre ne doit regarder. Tu découvriras ton rôle secret.";
  $("spy-peek-button").textContent=peekVisible?"🔒 Cacher et passer":"👁️ Voir ma carte (en privé)";
 }
-$("spy-start").addEventListener("click",makeRound);
+$("spy-setup").addEventListener("submit",event=>{event.preventDefault();if(phase==="setup")makeRound()});
 $("spy-peek-button").addEventListener("click",()=>{
  if(!peekVisible){peekVisible=true;renderPeek();return}
  peekVisible=false;peekIndex++;
@@ -203,16 +219,20 @@ function finishVotes(){
  eliminated=top.length===1?top[0]:-1;
  if(mrWhite>=0&&eliminated===mrWhite){
   $("spy-guess-message").textContent=players[mrWhite]+", c'est ta dernière chance ! Devine le personnage que les joueurs normaux ont reçu. Les autres doivent détourner le regard.";
-  $("spy-guess-input").value="";
+  $("spy-guess-input").value="";$("spy-guess-input").setCustomValidity("");
   show("guess");return;
  }
  show("result");renderResult();
 }
+$("spy-guess-input").addEventListener("input",event=>event.target.setCustomValidity(""));
 $("spy-guess-form").addEventListener("submit",event=>{
  event.preventDefault();
  if(phase!=="guess"||mrWhite<0)return;
  const entered=$("spy-guess-input").value.trim();
- if(!entered)return;
+ if(!entered){
+  const field=$("spy-guess-input");
+  field.setCustomValidity("Écris un nom de personnage.");field.reportValidity();return;
+ }
  whiteGuess={text:entered,correct:guessIsCorrect(entered,pair[1])};
  show("result");renderResult();
 });
@@ -255,4 +275,9 @@ $("spy-next").addEventListener("click",makeRound);
 $("spy-reset").addEventListener("click",()=>{stop();show("setup");$("spy-heading").textContent="Préparer la partie";$("spy-round-label").textContent="3–6 JOUEURS"});
 show("setup");
 })();
-</script></body></html>
+</script><nav class="site-privacy-links" aria-label="Informations du site">
+  <a href="./confidentialite.html">Confidentialité</a>
+  <a href="./cgu.html">Conditions d’utilisation</a>
+  <button type="button" data-privacy-settings>Choix de confidentialité</button>
+</nav>
+</body></html>

@@ -6,6 +6,20 @@
 <meta name="theme-color" content="#090a0c">
 <meta name="description" content="Devine l'animé : image mystère ou bande-annonce floutée, défis illimités, indices et séries de victoires.">
 <title>Anime Mystery ∞ — AnimeDle</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="./favicon.png">
+  <link rel="canonical" href="https://rxse0.github.io/animedle-infini/anime-mystery.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="AnimeDle ∞">
+  <meta property="og:title" content="Anime Mystery ∞ — AnimeDle">
+  <meta property="og:description" content="Devine l&#x27;animé : image mystère ou bande-annonce floutée, défis illimités, indices et séries de victoires.">
+  <meta property="og:url" content="https://rxse0.github.io/animedle-infini/anime-mystery.html">
+  <meta property="og:image" content="https://rxse0.github.io/animedle-infini/partage.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="AnimeDle, quiz et jeux de déduction autour des animés">
+  <meta name="twitter:card" content="summary_large_image">
 <style>
 :root{color-scheme:dark;--bg:#090a0c;--panel:#111216;--border:#292b32;--text:#f5f5f7;--muted:#9497a0;--green:#94d3ae;--accent:#b5b7f0}
 *{box-sizing:border-box}
@@ -24,7 +38,7 @@ main{max-width:770px;margin:auto;padding:40px 0 36px}
 .heading h1 span{color:#afaefa}.heading p{color:var(--muted);margin:0 auto 27px;max-width:450px;font-size:12px}
 .tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:5px;background:#111216;border:1px solid #292b31;border-radius:15px;max-width:550px;margin:0 auto 26px}
 .tab{border:1px solid transparent;background:none;color:#8d909a;padding:13px 10px;border-radius:11px;font-size:12px;font-weight:750}
-.tab:hover{color:#ddd}.tab[aria-selected="true"]{background:#292b32;border-color:#444651;color:#fff;box-shadow:0 4px 12px #0005}
+.tab:hover{color:#ddd}.tab[aria-pressed="true"]{background:#292b32;border-color:#444651;color:#fff;box-shadow:0 4px 12px #0005}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:600px;margin:0 auto 24px}
 .stats>div{min-height:75px;background:var(--panel);border:1px solid var(--border);border-radius:12px;display:flex;justify-content:center;align-items:center;flex-direction:column;gap:2px}
 .stats strong{font-size:24px;font-weight:850;line-height:1.15;letter-spacing:-.6px;font-variant-numeric:tabular-nums}
@@ -33,6 +47,7 @@ main{max-width:770px;margin:auto;padding:40px 0 36px}
 .topline{display:flex;justify-content:space-between;align-items:center;gap:15px;margin:0 0 10px;color:#888b97;font-size:10px;font-weight:780;letter-spacing:1.3px;text-transform:uppercase}
 .topline strong{font-weight:850;color:#d8dae1}
 .media{position:relative;overflow:hidden;background:#191c22;border:1px solid #343640;border-radius:16px;aspect-ratio:16/9;isolation:isolate}
+#local-clue{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:1.75rem;color:#f1eef9;font-size:clamp(16px,3vw,26px);font-weight:650}#local-clue[hidden]{display:none}
 .media::after{content:"";inset:0;position:absolute;pointer-events:none;border-radius:inherit;box-shadow:inset 0 0 60px #0009}
 .media img,.media iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(10px) saturate(.86) brightness(.88);transform:scale(1.08);transition:filter .5s,transform .5s}
 .media[data-hint="1"] img,.media[data-hint="1"] iframe{filter:blur(5px) saturate(.94) brightness(.95);transform:scale(1.04)}
@@ -41,7 +56,8 @@ main{max-width:770px;margin:auto;padding:40px 0 36px}
 .media iframe{border:0;pointer-events:none;z-index:1}
 .media .film{display:grid;place-items:center;position:absolute;z-index:2;top:12px;left:12px;background:#08090cba;border:1px solid #ffffff2b;color:#fff;font-size:10px;letter-spacing:1px;font-weight:800;padding:6px 10px;border-radius:8px}
 .media .film[hidden]{display:none}
-.play-wrap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:3}
+.play-wrap{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;z-index:3;padding:10px}
+.play-disclosure{background:#12141bef;color:#fff;border-radius:7px;padding:4px 8px;max-width:38ch;text-align:center;font-size:12px;line-height:1.35}
 .play{border:1px solid #ffffff5e;color:#fff;background:#08090ddc;backdrop-filter:blur(7px);padding:15px 22px;border-radius:100px;font-size:13px;font-weight:800;box-shadow:0 14px 28px #0008}
 .play:hover{background:#26262eea}
 .media .corner{position:absolute;bottom:14px;right:14px;z-index:2;font-size:10px;letter-spacing:1px;background:#090a0cbc;border:1px solid #ffffff29;border-radius:8px;padding:5px 9px;color:#ddd}
@@ -70,12 +86,14 @@ main{max-width:770px;margin:auto;padding:40px 0 36px}
 .notice strong{color:#d2d3dc}.notice p{margin:5px 0}
 .loading{text-align:center;color:#a5a7b1;padding:40px 15px;border:1px solid #2b2d35;background:#111216;border-radius:14px}
 .retry{margin:12px auto 0;border:1px solid #545660;background:#282a32;color:white;font-weight:800;padding:10px 15px;border-radius:9px}
-footer{padding:18px;border-top:1px solid #25262b;text-align:center;color:#747781;font-size:10px}
+footer{padding:18px;border-top:1px solid #25262b;text-align:center;color:#989ba6;font-size:10px}
 footer a{text-decoration:underline;text-underline-offset:3px}
 @media(max-width:600px){.wrap{padding:0 14px}header{min-height:62px}.tag{font-size:9px}main{padding:25px 0}.heading p{font-size:11px}.tabs{margin-bottom:19px}.tab{font-size:11px;padding:12px 6px}.stats{gap:6px;margin-bottom:18px}.stats>div{min-height:66px}.stats strong{font-size:22px}.stats small{font-size:8px}.media{border-radius:12px}.choices{gap:7px}.choice{padding:12px 10px;min-height:67px;font-size:11px}.choice b{width:23px;height:23px;font-size:10px}.tool{padding:8px 9px;font-size:10px}.hint-count{font-size:10px}.question{font-size:16px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 </style>
   <link rel="stylesheet" href="./tournoi.css?v=4">
+  <link rel="stylesheet" href="./privacy.css">
+  <script defer src="./privacy.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -89,9 +107,9 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 <h1>ANIME <span>MYSTERY</span></h1>
 <p>Reconnais ton animé avec une image ou une vidéo floutée.<br>Choisis la bonne réponse et bats ton record.</p>
 </div>
-<div class="tabs" role="tablist" aria-label="Mode de jeu">
-<button id="modeImage" type="button" class="tab" role="tab" aria-selected="true">▧ &nbsp; Image mystère</button>
-<button id="modeVideo" type="button" class="tab" role="tab" aria-selected="false">▶ &nbsp; Vidéo mystère</button>
+<div class="tabs" role="group" aria-label="Mode de jeu">
+<button id="modeImage" type="button" class="tab" aria-pressed="true">▧ &nbsp; Image mystère</button>
+<button id="modeVideo" type="button" class="tab" aria-pressed="false">▶ &nbsp; Vidéo mystère</button>
 </div>
 <div class="stats" aria-label="Statistiques du mode">
 <div class="streak"><strong id="streak">0</strong><small>Série actuelle</small></div>
@@ -99,16 +117,19 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 <div><strong id="best">0</strong><small>Record</small></div>
 </div>
 <div id="loading" class="loading" role="status" aria-live="polite">Chargement des animés…</div>
+<p id="catalog-note" role="status" hidden></p>
 <div id="game" hidden>
 <div class="topline"><strong id="round">PARTIE #001</strong><span id="modeLabel">IMAGE · NIVEAU 1</span></div>
 <div id="media" class="media" data-hint="0" data-revealed="false">
-<img id="picture" src="" alt="Image d'animé volontairement floutée">
+<img id="picture" decoding="async" alt="Image d'animé volontairement floutée">
+<p id="local-clue" hidden></p>
 <span class="film" id="film" hidden>VIDÉO FLOUTÉE</span>
-<div class="play-wrap" id="playWrap" hidden><button type="button" class="play" id="play">▶ Lancer la vidéo (muet)</button></div>
+<div class="play-wrap" id="playWrap" hidden><span class="play-disclosure" id="play-disclosure">En lançant cette vidéo, tu autorises YouTube à recevoir ton adresse IP et à utiliser son lecteur.</span><button type="button" class="play" id="play" aria-describedby="play-disclosure">Autoriser et lire cette vidéo</button></div>
 <span class="corner" id="corner">INDICE VISUEL</span>
 </div>
 <div class="tools">
 <button class="tool" type="button" id="hintBtn">✦ Révéler un indice</button>
+<button class="tool" type="button" id="stopVideo" hidden>Arrêter le lecteur YouTube</button>
 <button class="tool" type="button" id="changeVideo" hidden>↻ Changer de vidéo</button>
 <span class="hint-count" id="hintCounter">0 / 2 indices</span>
 </div>
@@ -117,7 +138,7 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 <div class="choices" id="choices" aria-label="Choix de réponses"></div>
 <div class="result" id="result" hidden>
 <h2 id="resultTitle"></h2>
-<p id="resultText"></p>
+<p id="resultText" role="status"></p>
 <button type="button" id="next">Nouvelle partie →</button>
 </div>
 <button class="skip" id="skip" type="button">Abandonner la partie (série remise à zéro)</button>
@@ -131,10 +152,11 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 </main>
 </div>
 <footer>Images et bandes-annonces fournies par leurs plateformes d'origine, métadonnées <a href="https://anilist.co/" target="_blank" rel="noopener noreferrer">AniList</a> ou <a href="https://jikan.moe/" target="_blank" rel="noopener noreferrer">Jikan</a>. Mini-jeu indépendant · Aucune vidéo enregistrée sur ce site.</footer>
+<script src="./local-clues.js"></script>
 <script>
 (function(){
 "use strict";
-var API="https://graphql.anilist.co";
+
 var CACHE_KEY="animedle-anime-media-v2";
 var STATE_KEY="animedle-anime-mystery-v1";
 var MAX_AGE=7*24*60*60*1000;
@@ -173,36 +195,17 @@ function normalizeJikan(m){
     poster:pic.large_image_url||pic.image_url||"",
     video:validYoutube(trailer.youtube_id)?trailer.youtube_id:null};
 }
-var query="query($page:Int){Page(page:$page,perPage:50){media(type:ANIME,sort:POPULARITY_DESC,isAdult:false){id title{english romaji} bannerImage coverImage{extraLarge large} trailer{id site thumbnail} genres seasonYear}}}";
-async function fromAniList(){
+async function loadCatalog(source){
   var pages=[];
   for(var p=1;p<=3;p++){
-    var controller=new AbortController();
-    var timer=setTimeout(function(){controller.abort();},11000);
-    try{
-      var res=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({query:query,variables:{page:p}}),signal:controller.signal});
-      if(!res.ok)throw new Error("Service AniList "+res.status);
-      var body=await res.json();
-      if(body.errors||!body.data||!body.data.Page)throw new Error("Réponse AniList incorrecte");
-      pages=pages.concat(body.data.Page.media.map(normalizeAniList));
-    }finally{clearTimeout(timer);}
+    var url="./game-data/catalog/"+source+"/"+p+".json";
+    var result=await fetch(url,{signal:AbortSignal.timeout(6000)});
+    if(!result.ok)throw new Error("Catalogue indisponible");
+    var rows=await result.json();
+    if(source==="jikan")rows=rows.filter(function(row){return !row.rating||!row.rating.startsWith("Rx");});
+    pages=pages.concat(rows.map(source==="anilist"?normalizeAniList:normalizeJikan));
   }
-  return pages;
-}
-async function fromJikan(){
-  var pages=[];
-  for(var p=1;p<=3;p++){
-    var ctrl=new AbortController();
-    var timer=setTimeout(function(){ctrl.abort();},11000);
-    try{
-      var res=await fetch("https://api.jikan.moe/v4/top/anime?filter=bypopularity&limit=25&page="+p,{signal:ctrl.signal});
-      if(!res.ok)throw new Error("Service Jikan "+res.status);
-      var data=await res.json();
-      pages=pages.concat((data.data||[]).filter(function(m){return !m.rating||!m.rating.startsWith("Rx");}).map(normalizeJikan));
-    }finally{clearTimeout(timer);}
-    if(p<3)await new Promise(function(resolve){setTimeout(resolve,550);});
-  }
-  return pages;
+  return sanitize(pages);
 }
 function sanitize(items){
   var seen=new Set();
@@ -214,20 +217,24 @@ function sanitize(items){
   });
 }
 async function getData(force){
-  if(!force){
+  var stored=[];
+  try{
+    var cache=JSON.parse(localStorage.getItem(CACHE_KEY));
+    if(cache&&Array.isArray(cache.items))stored=sanitize(cache.items);
+    if(!force&&stored.length>=20&&Date.now()-cache.at<MAX_AGE)return stored;
+  }catch(e){}
+  for(var source of ["anilist","jikan"]){
     try{
-      var cache=JSON.parse(localStorage.getItem(CACHE_KEY));
-      if(cache&&Date.now()-cache.at<MAX_AGE&&Array.isArray(cache.items)&&cache.items.length>=30)return sanitize(cache.items);
+      var result=await loadCatalog(source);
+      if(result.length<20)continue;
+      try{localStorage.setItem(CACHE_KEY,JSON.stringify({at:Date.now(),items:result}));}catch(e){}
+      return result;
     }catch(e){}
   }
-  var result=[];
-  try{result=sanitize(await fromAniList());}
-  catch(e){try{result=sanitize(await fromJikan());}catch(e2){throw new Error("Impossible de charger les images et les bandes-annonces pour le moment. Vérifie ta connexion, puis réessaie.");}}
-  if(result.length<20)throw new Error("Pas assez d'animés disponibles pour créer des parties.");
-  try{localStorage.setItem(CACHE_KEY,JSON.stringify({at:Date.now(),items:result}));}catch(e){}
-  return result;
+  if(stored.length>=4)return stored;
+  return AnimeDleClues.anime;
 }
-function pool(mode){return anime.filter(function(a){return !!a.img&&(mode!=="video"||validYoutube(a.video));});}
+function pool(mode){return anime.filter(function(a){return (a.img||a.clue)&&(mode!=="video"||validYoutube(a.video));});}
 function pickOptions(target){
   var peers=anime.filter(function(a){return a.id!==target.id;});
   peers.sort(function(a,b){
@@ -265,8 +272,8 @@ function ensureRound(mode){
 function changeMode(mode){
   if(!ensureRound(mode)){showError("Il n'y a pas assez de vidéos intégrables. Essaie le mode Image mystère.");return;}
   active=mode;currentlyPlaying=false;loadedVideo="";
-  $("modeImage").setAttribute("aria-selected",String(mode==="image"));
-  $("modeVideo").setAttribute("aria-selected",String(mode==="video"));
+  $("modeImage").setAttribute("aria-pressed",String(mode==="image"));
+  $("modeVideo").setAttribute("aria-pressed",String(mode==="video"));
   render();
 }
 function statusInfo(){
@@ -283,17 +290,30 @@ function showError(msg){
 }
 function setPicture(a){
   var pic=$("picture");
-  pic.onerror=function(){if(pic.src!==a.poster&&a.poster)pic.src=a.poster;};
+  var clue=$("local-clue");
+  pic.hidden=!!a.clue;
+  clue.hidden=!a.clue;
+  clue.textContent=a.clue||"";
+  pic.onerror=null;
+  if(a.clue){pic.removeAttribute("src");return;}
+  pic.onerror=function(){
+    if(a.poster&&pic.src!==a.poster){pic.src=a.poster;return;}
+    pic.onerror=null;
+    pic.hidden=true;
+    clue.hidden=false;
+    clue.textContent="Image indisponible · "+[a.year,a.genres.join(", ")].filter(Boolean).join(" · ");
+  };
   pic.src=a.img;
 }
 function renderMedia(target,finished,hint){
   var m=$("media");
   m.dataset.hint=String(hint);
   m.dataset.revealed=String(finished);
+  $("picture").alt=finished?"Illustration de "+target.title:"Image mystère de l’animé à deviner";
   $("film").hidden=active!=="video";
   $("changeVideo").hidden=active!=="video"||finished;
   $("playWrap").hidden=active!=="video"||currentlyPlaying;
-  $("corner").textContent=finished?"RÉPONSE RÉVÉLÉE":active==="video"?"VIDÉO MYSTÈRE":"IMAGE MYSTÈRE";
+  $("corner").textContent=finished?"RÉPONSE RÉVÉLÉE":target.clue?"INDICE ÉCRIT":active==="video"?"VIDÉO MYSTÈRE":"IMAGE MYSTÈRE";
   var key=active+":"+target.id;
   if(m.dataset.key!==key){
     m.dataset.key=key;
@@ -307,6 +327,7 @@ function renderMedia(target,finished,hint){
     var frame=m.querySelector("iframe");if(frame)frame.remove();
     currentlyPlaying=false;loadedVideo="";
   }
+  $("stopVideo").hidden=!currentlyPlaying;
 }
 function renderChoices(target,finished){
   var s=state(), parent=$("choices");parent.replaceChildren();
@@ -361,6 +382,16 @@ function playTrailer(){
   m.append(frame);
   currentlyPlaying=true;loadedVideo=target.video;
   $("playWrap").hidden=true;
+  $("stopVideo").hidden=false;
+  $("stopVideo").focus({preventScroll:true});
+}
+function stopTrailer(){
+  var frame=$("media").querySelector("iframe");
+  if(frame)frame.remove();
+  currentlyPlaying=false;loadedVideo="";
+  $("stopVideo").hidden=true;
+  $("playWrap").hidden=active!=="video";
+  $("play").focus({preventScroll:true});
 }
 function answer(id){
   var s=state();
@@ -387,6 +418,9 @@ async function initialize(){
   $("game").hidden=true;
   try{
     anime=await getData(false);
+    var local=!!anime[0].clue;
+    $("catalog-note").hidden=!local;
+    $("catalog-note").textContent=local?"Catalogue multimédia indisponible. Cette manche se joue avec un indice écrit. Recharge la page pour réessayer les images et vidéos.":"";
     ensureRound("image");
     if(pool("video").length>=4)ensureRound("video");
     $("modeVideo").disabled=pool("video").length<4;
@@ -397,6 +431,7 @@ $("modeImage").addEventListener("click",function(){if(active!=="image")changeMod
 $("modeVideo").addEventListener("click",function(){if(active!=="video")changeMode("video");});
 $("hintBtn").addEventListener("click",function(){var s=state();if(s.result||s.hints>=2)return;s.hints++;save();render();});
 $("play").addEventListener("click",playTrailer);
+$("stopVideo").addEventListener("click",stopTrailer);
 $("changeVideo").addEventListener("click",freeChangeVideo);
 $("skip").addEventListener("click",abandon);
 $("next").addEventListener("click",function(){nextRound(active);currentlyPlaying=false;loadedVideo="";render();});
@@ -411,5 +446,10 @@ initialize();
 })();
 </script>
   <script src="./tournoi.js?v=4" defer></script>
+<nav class="site-privacy-links" aria-label="Informations du site">
+  <a href="./confidentialite.html">Confidentialité</a>
+  <a href="./cgu.html">Conditions d’utilisation</a>
+  <button type="button" data-privacy-settings>Choix de confidentialité</button>
+</nav>
 </body>
 </html>

@@ -6,8 +6,22 @@
   <meta name="theme-color" content="#090a0b">
   <meta name="description" content="Wordle français infini : des milliers de mots, 6 essais et une série de victoires à battre.">
   <title>WORDLE ∞ — AnimeDle</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="./favicon.png">
+  <link rel="canonical" href="https://rxse0.github.io/animedle-infini/wordle.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="AnimeDle ∞">
+  <meta property="og:title" content="WORDLE ∞ — AnimeDle">
+  <meta property="og:description" content="Wordle français infini : des milliers de mots, 6 essais et une série de victoires à battre.">
+  <meta property="og:url" content="https://rxse0.github.io/animedle-infini/wordle.html">
+  <meta property="og:image" content="https://rxse0.github.io/animedle-infini/partage.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="AnimeDle, quiz et jeux de déduction autour des animés">
+  <meta name="twitter:card" content="summary_large_image">
   <style>
-  :root{color-scheme:dark;--bg:#090a0b;--panel:#101114;--text:#f2f2f2;--mute:#90939b;--line:#272a2e;--tile:#17191c;--green:#477e62;--gold:#b79749;--absent:#34363a;--focus:#d6d6d6}
+  :root{color-scheme:dark;--bg:#090a0b;--panel:#101114;--text:#f2f2f2;--mute:#90939b;--line:#272a2e;--tile:#17191c;--green:#3e7257;--gold:#b79749;--absent:#34363a;--focus:#d6d6d6}
   *{box-sizing:border-box}
   body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
   button,a{font:inherit}a{color:inherit;text-decoration:none}button{cursor:pointer}button:disabled{cursor:default}
@@ -47,7 +61,7 @@
   .keyrow{display:flex;gap:4px;justify-content:center}
   .key{flex:1 1 0;min-width:0;height:49px;padding:0 1px;border:1px solid #3a3d42;border-radius:5px;background:#33363b;color:#efefef;font-size:13px;font-weight:800;touch-action:manipulation;transition:background .12s}
   .key:hover:not(:disabled){background:#4a4e54}.key:active:not(:disabled){transform:scale(.97)}
-  .key.wide{flex:1.55;font-size:10px;letter-spacing:.2px}.key.correct{background:var(--green);border-color:var(--green)}.key.present{background:var(--gold);border-color:var(--gold)}.key.absent{background:#1b1d21;border-color:#27292c;color:#72757d}
+  .key.wide{flex:1.55;font-size:10px;letter-spacing:.2px}.key.correct{background:var(--green);border-color:var(--green)}.key.present:hover:not(:disabled),.key.present,.tile.present{background:var(--gold);border-color:var(--gold);color:#171409}.tile.correct{text-decoration:underline;text-underline-offset:.14em}.tile.present::after{content:"";position:absolute;bottom:7%;width:5px;height:5px;border-radius:50%;background:currentColor}.tile{position:relative}.key.absent{background:#1b1d21;border-color:#27292c;color:#a1a3ab}
   .help{border-top:1px solid #24262a;margin:27px auto 0;max-width:440px;padding-top:20px}
   .help h2{margin:0 0 9px;color:#e5e5e5;font-size:13px;font-weight:750}
   .help p{font-size:12px;line-height:1.85;color:#93969d;margin:0 0 9px}
@@ -60,6 +74,8 @@
   @media(max-width:540px){.shell{padding:0 14px}.top{min-height:62px}.topright{font-size:9px}.back{font-size:12px}main{padding:26px 0 20px}.intro p{font-size:12px}.score{margin:20px auto 18px}.score>div{min-height:62px}.score b{font-size:23px}.score span{font-size:8px}.board{max-width:min(342px,calc(100vw - 55px))}.tile{border-radius:5px}.keyboard{gap:5px}.keyrow{gap:3px}.key{height:46px;font-size:12px}.key.wide{font-size:9px}.help{margin-top:22px}}
   @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
   </style>
+  <link rel="stylesheet" href="./privacy.css">
+  <script defer src="./privacy.js"></script>
 </head>
 <body>
   <div class="shell">
@@ -80,7 +96,7 @@
       </section>
       <section aria-label="Partie de Wordle">
         <div class="game-label"><span class="number" id="round">Partie #1</span><span id="attempts">0 / 6 essais</span></div>
-        <div id="board" class="board" role="grid" aria-label="Grille de 6 lignes et 5 lettres"></div>
+        <div id="board" class="board" role="table" aria-label="Grille de 6 lignes et 5 lettres"></div>
         <p id="prompt" class="prompt" role="status" aria-live="polite">Tape un mot pour commencer.</p>
         <div class="result" id="result" hidden>
           <h2 id="result-title"></h2>
@@ -92,7 +108,7 @@
       <section class="help">
         <h2>Comment jouer ?</h2>
         <p>Trouve le mot caché en 6 essais. Seuls les mots français de 5 lettres sont acceptés. Tu peux taper avec ton clavier ou utiliser les touches à l'écran. Les accents ne sont pas nécessaires.</p>
-        <div class="legend"><span><i class="g"></i> Bonne place</span><span><i class="y"></i> Mauvaise place</span><span><i class="n"></i> Absente</span></div>
+        <div class="legend"><span><i class="g"></i> Soulignée · bonne place</span><span><i class="y"></i> Avec un point · mauvaise place</span><span><i class="n"></i> Absente</span></div>
         <p style="margin-top:12px">Une victoire augmente ta série. Une défaite remet <strong style="color:#ddd">la série actuelle à zéro</strong>, mais ton record reste sauvegardé. Des mots différents te sont proposés à chaque manche jusqu'à épuisement de la liste.</p>
       </section>
     </main>
@@ -201,7 +217,7 @@
           const letter=letters[col]||"";
           const status=statuses?statuses[col]:"";
           tile.className="tile"+(status?" "+status:(letter?" filled":""));
-          tile.setAttribute("role","gridcell");
+          tile.setAttribute("role","cell");
           tile.setAttribute("aria-label",letter?(letter+(status?", "+(status==="correct"?"bien placée":status==="present"?"présente ailleurs":"absente"):"")):"Case vide");
           tile.textContent=letter;
           line.append(tile);
@@ -257,8 +273,10 @@
     }
     document.addEventListener("keydown",event=>{
       if(event.ctrlKey||event.altKey||event.metaKey||event.repeat)return;
+      if (event.defaultPrevented || document.querySelector("dialog[open]")) return;
       const node=event.target;
-      if((node.closest&&node.closest("a"))||(node.closest&&node.closest("button")&&event.key==="Enter"))return;
+      if (node.closest("a,input,select,textarea,[contenteditable=true]")) return;
+      if (node.closest("button") && event.key==="Enter") return;
       if(event.key==="Enter"){event.preventDefault();press("ENTER");}
       else if(event.key==="Backspace"){event.preventDefault();press("BACK");}
       else if(cleanLetter(event.key).match(/^[A-Z]$/)){event.preventDefault();press(event.key);}
@@ -268,5 +286,10 @@
     if(!game.word)nextRound();else render();
   })();
   </script>
+<nav class="site-privacy-links" aria-label="Informations du site">
+  <a href="./confidentialite.html">Confidentialité</a>
+  <a href="./cgu.html">Conditions d’utilisation</a>
+  <button type="button" data-privacy-settings>Choix de confidentialité</button>
+</nav>
 </body>
 </html>

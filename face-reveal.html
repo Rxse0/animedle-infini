@@ -3,6 +3,20 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#090b10"><meta name="description" content="Anime Face Reveal : devine les personnages d'animés derrière leur visage caché, seul ou à quatre.">
 <title>Face Reveal ∞ — AnimeDle</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="./favicon.png">
+  <link rel="canonical" href="https://rxse0.github.io/animedle-infini/face-reveal.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="AnimeDle ∞">
+  <meta property="og:title" content="Face Reveal ∞ — AnimeDle">
+  <meta property="og:description" content="Anime Face Reveal : devine les personnages d&#x27;animés derrière leur visage caché, seul ou à quatre.">
+  <meta property="og:url" content="https://rxse0.github.io/animedle-infini/face-reveal.html">
+  <meta property="og:image" content="https://rxse0.github.io/animedle-infini/partage.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="AnimeDle, quiz et jeux de déduction autour des animés">
+  <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="./arcade.css?v=1"><link rel="stylesheet" href="./tournoi.css?v=4">
 <style>
 :root{--accent:#a9d8fc}
@@ -26,7 +40,9 @@
 .face-seq span{height:5px;border-radius:80px;background:#364353;flex:1}
 .face-seq span.on{background:#a9d8fc}
 @media(max-width:770px){.face-layout{grid-template-columns:1fr}.face-stage{max-width:260px;aspect-ratio:3/3.3}.face-question{font-size:24px}}
-</style></head>
+</style>  <link rel="stylesheet" href="./privacy.css">
+  <script defer src="./privacy.js"></script>
+</head>
 <body>
 <div class="av-wrap">
 <header class="av-bar"><a class="av-logo" href="./index.html"><i>∞</i> ANIMEDLE</a><a href="./index.html" class="av-back">← Tous les jeux</a></header>
@@ -38,16 +54,17 @@
  <div class="av-pill-row"><span class="av-chip">✅ <b id="face-wins">0</b> trouvés</span><span class="av-chip">🔥 <b id="face-streak">0</b> de suite</span></div>
 </div>
 <div class="face-layout">
- <div><div class="face-stage" id="face-stage"><div class="face-cover" id="face-loading"><div style="font-size:44px">👁️</div><div id="face-load-label">Chargement des personnages…</div><button id="face-retry" type="button" class="av-btn secondary" hidden>↻ Réessayer</button></div><img class="face-photo" id="face-photo" alt="Visage d'un personnage mystère" referrerpolicy="no-referrer" hidden><div class="face-mask"></div><span class="face-symbol" id="face-step-label">MYSTÈRE</span></div><div class="face-tools"><button class="av-btn secondary" id="face-hint" type="button" disabled>👁️ Plus d'indices</button><button class="av-btn ghost" id="face-skip" type="button" disabled>Révéler</button></div><p class="av-sub av-center">Portraits chargés depuis AniList (avec source de secours). Connexion Internet nécessaire.</p></div>
+ <div><div class="face-stage" id="face-stage"><div class="face-cover" id="face-loading"><div style="font-size:44px">👁️</div><div id="face-load-label" role="status">Chargement des personnages…</div><button id="face-retry" type="button" class="av-btn secondary" hidden>↻ Réessayer</button></div><img class="face-photo" id="face-photo" alt="Visage d'un personnage mystère" referrerpolicy="no-referrer" hidden><div class="face-mask"></div><span class="face-symbol" id="face-step-label">MYSTÈRE</span></div><div class="face-tools"><button class="av-btn secondary" id="face-hint" type="button" disabled>👁️ Plus d'indices</button><button class="av-btn ghost" id="face-skip" type="button" disabled>Révéler</button></div><p class="av-sub av-center">Si les portraits sont indisponibles, devine le personnage avec des indices écrits.</p></div>
  <div><div class="av-meta" style="margin-bottom:13px"><span>UNIVERS</span><strong id="face-series">Anime mystère</strong></div><p class="face-question">À toi de <em>deviner !</em></p><p class="av-sub">Clique sur une réponse, ou utilise « Plus d'indices » pour dévoiler davantage le visage.</p><div class="face-seq" id="face-seq"><span class="on"></span><span></span><span></span></div>
- <div class="av-answer-list" id="face-choices" style="grid-template-columns:1fr 1fr"></div>
- <div class="face-reveal-box" id="face-reveal-box" hidden><span>LE PERSONNAGE ÉTAIT</span><b id="face-reveal-name"></b><span id="face-result-text"></span></div>
+ <div class="av-answer-list" id="face-choices"></div>
+ <div class="face-reveal-box" id="face-reveal-box" hidden><span>LE PERSONNAGE ÉTAIT</span><b id="face-reveal-name"></b><span id="face-result-text" role="status"></span></div>
  <div class="av-actions"><button class="av-btn full" id="face-next" type="button" disabled>Personnage suivant →</button></div>
  <p class="av-score-hint">🏆 Vous jouez à plusieurs ? Ouvrez <strong>Tournoi</strong> en bas à droite pour attribuer +1 au premier qui trouve.</p></div>
 </div></section>
 <footer class="av-footer">Jeu indépendant · Images servies par des sources tierces · <a href="./index.html">Retour à AnimeDle ∞</a></footer>
 </div>
 <script src="./tournoi.js?v=4" defer></script>
+<script src="./local-clues.js"></script>
 <script>
 (()=>{
 "use strict";
@@ -65,7 +82,6 @@ try{const d=JSON.parse(localStorage.getItem(CACHE)||"{}");if(d.updated&&Date.now
 function save(){try{localStorage.setItem(STATS,JSON.stringify({round:status.round,correct:status.correct,streak:status.streak}));}catch{}}
 function savePool(){try{localStorage.setItem(CACHE,JSON.stringify({updated:Date.now(),pools}));}catch{}}
 function shuffle(a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
-function sleep(ms){return new Promise(ok=>setTimeout(ok,ms))}
 async function fetchJSON(url,options={},deadline=8000){
  const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),deadline);
  try{
@@ -91,23 +107,16 @@ function cleanPool(values,universe){
  return out.slice(0,40);
 }
 async function fromAniList(universe){
- const query="query($id:Int){Media(idMal:$id,type:ANIME){characters(page:1,perPage:50,sort:[FAVOURITES_DESC]){nodes{id name{full} image{large medium}}}}}";
- const json=await fetchJSON("https://graphql.anilist.co",{
-  method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},
-  body:JSON.stringify({query,variables:{id:universe.id}})
- },9500);
- const nodes=json.data?.Media?.characters?.nodes;
+ const nodes=await fetchJSON("./game-data/characters/anilist/"+universe.id+".json");
  if(!Array.isArray(nodes))throw Error("Personnages AniList indisponibles");
  const pool=cleanPool(nodes.map(x=>({name:x.name?.full,id:x.id,images:[x.image?.large,x.image?.medium]})),universe);
  if(pool.length<4)throw Error("Pas assez de personnages AniList");return pool;
 }
-async function fromEdge(universe){
- const json=await fetchJSON("https://jikan.lucashdo.com/v1/anime/"+universe.id+"/characters",{},9500);
- const raw=Array.isArray(json.data)?json.data:Array.isArray(json.data?.characters)?json.data.characters:[];
- const items=raw.map(x=>{
-  const ch=x.character||x,images=ch.images||{},jpg=images.jpg||{},webp=images.webp||{},pic=ch.image||{};
-  return {name:ch.name,id:ch.malId||ch.mal_id||ch.id,
-   images:[images.large,images.medium,ch.imageUrl,pic.large,pic.medium,jpg.large_image_url,jpg.image_url,webp.large_image_url,webp.image_url]};
+async function fromJikan(universe){
+ const raw=await fetchJSON("./game-data/characters/jikan/"+universe.id+".json");
+ const items=raw.map(character=>{
+  const jpg=character.images?.jpg,webp=character.images?.webp;
+  return {name:character.name,id:character.mal_id,images:[webp?.image_url,jpg?.image_url]};
  });
  const pool=cleanPool(items,universe);
  if(pool.length<4)throw Error("Pas assez de personnages sur le serveur de secours");return pool;
@@ -115,10 +124,10 @@ async function fromEdge(universe){
 async function getPool(universe,forceBackup=false){
  if(!forceBackup&&Array.isArray(pools[universe.id])&&pools[universe.id].length>=4&&pools[universe.id].every(x=>Array.isArray(x.images)))return pools[universe.id];
  let data;
- if(forceBackup)data=await fromEdge(universe);
+ if(forceBackup)data=await fromJikan(universe);
  else{
   // Les deux sources sont indépendantes : la plus rapide qui fonctionne est utilisée.
-  data=await Promise.any([fromAniList(universe),fromEdge(universe)]);
+  data=await Promise.any([fromAniList(universe),fromJikan(universe)]);
  }
  pools[universe.id]=data;savePool();return data;
 }
@@ -134,14 +143,17 @@ function preload(src){
  });
 }
 async function findWorkingPortrait(pool,previous){
- const candidates=shuffle(pool).filter(x=>x.name!==previous).slice(0,7);
- const tests=await Promise.all(candidates.map(async candidate=>{
-  for(const src of candidate.images.slice(0,3)){
-   if(await preload(src))return {...candidate,image:src};
-  }
-  return null;
- }));
- return tests.find(Boolean)||null;
+ const candidates=shuffle(pool).filter(x=>x.name!==previous).slice(0,4);
+ for(let i=0;i<candidates.length;i+=2){
+  const pair=candidates.slice(i,i+2);
+  const loaded=await Promise.all(pair.map(async candidate=>{
+   const src=candidate.images[0];
+   return await preload(src)?{...candidate,image:src}:null;
+  }));
+  const usable=loaded.find(Boolean);
+  if(usable)return usable;
+ }
+ return null;
 }
 function display(){
  $("face-count").textContent="MANCHE #"+String(status.round).padStart(3,"0");
@@ -151,9 +163,15 @@ function display(){
  $("face-next").disabled=!status.locked;
  if(!status.current)return;
  const character=status.current;
+ $("face-photo").alt=status.locked?"Portrait de "+character.name:"Portrait mystère de l’univers "+character.series;
  $("face-photo").dataset.step=String(status.locked?3:status.step);
- $("face-photo").hidden=false;$("face-loading").hidden=true;
+ $("face-photo").hidden=!!character.clues;$("face-loading").hidden=!character.clues;
+ if(character.clues){
+  $("face-load-label").textContent=character.clues.slice(0,status.locked?3:status.step+1).join(" · ");
+  $("face-retry").hidden=true;
+ }
  $("face-step-label").textContent=status.locked?"RÉVÉLÉ":(["YEUX","CHEVEUX + YEUX","VISAGE FLOU"][status.step]);
+ if(character.clues)$("face-step-label").textContent="PORTRAIT INDISPONIBLE · INDICES ÉCRITS";
  $("face-series").textContent=character.series;
  for(const [i,dot] of [...$("face-seq").children].entries())dot.classList.toggle("on",i<=status.step);
  const container=$("face-choices");container.replaceChildren();
@@ -190,23 +208,24 @@ async function nextRound(){
  const ticket=++sequence;loading=true;status.current=null;status.locked=false;status.step=0;
  showLoading("Recherche d'un portrait…");
  const desired=$("face-universe").value;
- const options=desired==="all"?shuffle(universes).slice(0,4):universes.filter(u=>String(u.id)===desired);
+ const universe=desired==="all"?shuffle(universes)[0]:universes.find(u=>String(u.id)===desired);
  let chosen=null,others=[];
- for(const universe of options){
-  if(ticket!==sequence)return;
-  try{
-   let pool=await getPool(universe);
+ try{
+  let pool=await getPool(universe);
+  chosen=await findWorkingPortrait(pool,status.lastName);
+  if(!chosen){
+   pool=await getPool(universe,true);
    chosen=await findWorkingPortrait(pool,status.lastName);
-   // Une liste correcte mais des images refusées par le CDN ? On essaie le serveur alternatif.
-   if(!chosen){
-    pool=await getPool(universe,true);
-    chosen=await findWorkingPortrait(pool,status.lastName);
-   }
-   if(chosen){others=pool.filter(x=>x.name!==chosen.name);break}
-  }catch(err){
-   console.warn("Face Reveal : "+universe.name+" n'a pas répondu.",err);
   }
-  if(options.length>1)await sleep(250);
+  if(chosen)others=pool.filter(x=>x.name!==chosen.name);
+ }catch(err){}
+ if(!chosen){
+  const pool=AnimeDleClues.characters[universe.id]||[];
+  const candidate=shuffle(pool).find(item=>item.name!==status.lastName);
+  if(candidate){
+   chosen={...candidate,series:universe.name};
+   others=pool.filter(item=>item.name!==chosen.name);
+  }
  }
  if(ticket!==sequence)return;
  loading=false;
@@ -230,7 +249,8 @@ async function nextRound(){
   $("face-next").textContent="Réessayer →";
   status.current=null;
  };
- photo.src=chosen.image;
+ if(chosen.image)photo.src=chosen.image;
+ else photo.removeAttribute("src");
  $("face-next").textContent="Personnage suivant →";
  display();
 }
@@ -242,4 +262,9 @@ $("face-retry").addEventListener("click",nextRound);
 display();nextRound();
 })();
 </script>
+<nav class="site-privacy-links" aria-label="Informations du site">
+  <a href="./confidentialite.html">Confidentialité</a>
+  <a href="./cgu.html">Conditions d’utilisation</a>
+  <button type="button" data-privacy-settings>Choix de confidentialité</button>
+</nav>
 </body></html>
