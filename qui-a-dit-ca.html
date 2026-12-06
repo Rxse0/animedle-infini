@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090b10">
+<meta name="description" content="350 énigmes originales sur les personnages d'animés : lis une phrase mystérieuse, devine le personnage et enchaîne les manches infinies !">
+<title>Qui a dit ça ? ∞ — AnimeDle</title>
+<link rel="stylesheet" href="./arcade.css?v=1">
+<link rel="stylesheet" href="./tournoi.css?v=4">
+<link rel="stylesheet" href="./privacy.css">
+<style>
+:root{--accent:#e0c3ff;--accent2:#99eaca}
+.quote-hero{position:relative;text-align:center;padding:17px 0 30px}
+.quote-hero .av-kicker{background:#40295666;border:1px solid #6d4d85;border-radius:100px;padding:8px 14px}
+.quote-hero h1{font-size:clamp(34px,6.6vw,72px);line-height:1.04;font-weight:950;letter-spacing:-3px;margin:12px auto}
+.quote-hero h1 em{font-style:normal;color:#e3c9ff}
+.quote-hero p{color:#acb9ca;font-size:13px;max-width:680px;margin:0 auto}
+.quote-number{font-variant-numeric:tabular-nums}
+.quote-controls{display:flex;align-items:end;gap:12px;flex-wrap:wrap}
+.quote-controls .av-field{min-width:215px;flex:1}
+.quote-controls .quote-pills{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.quote-pills .av-chip{background:#29253a;color:#ecdeff;border-color:#554969}
+.quote-stage{position:relative;overflow:hidden;border:1px solid #554567;border-radius:20px;background:radial-gradient(ellipse at 9% 9%,#4c346056 0,transparent 37%),radial-gradient(ellipse at 93% 98%,#285d5450 0,transparent 36%),linear-gradient(145deg,#211f2f,#141c26);min-height:290px;display:flex;flex-direction:column;justify-content:center;text-align:center;align-items:center;padding:clamp(25px,6vw,65px) clamp(20px,5vw,62px)}
+.quote-stage::before{content:"“";position:absolute;top:-44px;left:19px;color:#9874af33;font-family:Georgia,serif;font-size:210px;line-height:1;pointer-events:none}
+.quote-stage::after{content:"”";position:absolute;bottom:-99px;right:28px;color:#7a94b233;font-family:Georgia,serif;font-size:195px;pointer-events:none}
+.quote-stage>*{position:relative;z-index:1}
+.quote-eyebrow{display:inline-flex;align-items:center;gap:6px;color:#bea9d5;text-transform:uppercase;letter-spacing:2px;font-size:10px;font-weight:900;margin-bottom:20px}
+.quote-text{font-size:clamp(21px,4.2vw,33px);font-weight:770;line-height:1.48;letter-spacing:-.4px;max-width:790px;margin:0;overflow-wrap:break-word}
+.quote-text:before{content:"« ";color:#cdabf5}.quote-text:after{content:" »";color:#cdabf5}
+.quote-mystery{margin-top:24px;color:#acbdcf;font-size:12px;font-weight:780;letter-spacing:.5px}
+.quote-hints{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:17px 0 3px}
+.quote-hint{border:1px solid #71618a;border-radius:100px;padding:8px 14px;background:#282c3a;color:#f0e2ff;font-weight:730;font-size:12px}
+.quote-hint.hidden-hint{color:#82919e;border-color:#3b4554;background:#1a222e}
+.quote-input-wrap{display:grid;grid-template-columns:1fr auto;gap:10px;margin-top:8px}
+.quote-guess{min-height:55px!important;font-size:15px!important;letter-spacing:.2px}
+.quote-submit{min-height:55px;padding:12px 24px}
+.quote-message{font-size:13px;line-height:1.5;margin:12px 0 0;padding:13px 15px;border:1px solid #485565;background:#202936;border-radius:11px;color:#c5d6e5}
+.quote-message.ok{background:#213b33;border-color:#66a787;color:#c5f9d8}
+.quote-message.error{background:#392832;border-color:#98616b;color:#f7d0d5}
+.quote-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
+.quote-actions .av-btn{flex:1}
+.quote-result{border:1px solid #5f765c;background:linear-gradient(110deg,#22392c,#1c3032);border-radius:16px;padding:22px;margin-top:16px;text-align:center}
+.quote-result .quote-result-label{font-size:11px;letter-spacing:2px;color:#a6d9bd;text-transform:uppercase;font-weight:900}
+.quote-result h2{font-size:clamp(24px,4vw,36px);line-height:1.15;letter-spacing:-.7px;margin:7px 0}
+.quote-result p{color:#bed3c8;margin:5px 0 0;font-size:13px}
+.quote-footer-info{text-align:center;color:#a4b2c2;font-size:12px;margin:15px 0 4px;line-height:1.6}
+.quote-footer-info b{color:#d9e8e2}
+.quote-secondary{font-size:12px;color:#aebcce}
+.quote-meter{margin-top:14px}
+.quote-meter-line{display:flex;justify-content:space-between;align-items:center;color:#b1bfce;font-size:11px;margin-bottom:7px}
+.quote-meter-line strong{color:#e1cfff}
+.quote-meter .av-progress{height:7px}
+.quote-nopopup{color:#b6c1cf;font-size:11px;text-align:center;margin:15px 0}
+@media(max-width:620px){.quote-hero h1{letter-spacing:-1.7px}.quote-stage{min-height:225px;padding:34px 18px}.quote-input-wrap{grid-template-columns:1fr}.quote-submit{width:100%}.quote-controls .av-field{min-width:100%}.quote-hero{padding-bottom:22px}}
+</style>
+<script defer src="./privacy.js"></script>
+</head><body>
+<main class="av-wrap">
+<header class="av-bar"><a class="av-logo" href="./index.html"><i>∞</i> ANIMEDLE</a><a href="./index.html" class="av-back">← Tous les jeux</a></header>
+<section class="quote-hero"><span class="av-kicker">🗝️ Le jeu des identités secrètes</span><h1>QUI A <em>DIT ÇA ?</em></h1>
+<p>Une phrase mystérieuse, un personnage à retrouver. Analyse son histoire, sa personnalité et ses secrets : <strong>qui pourrait parler ainsi ?</strong></p></section>
+<section class="av-panel">
+<div class="av-panel-top"><h2>Défi du personnage</h2><span class="av-tag quote-number" id="quote-round">ÉNIGME #001</span></div>
+<div class="quote-controls">
+ <div class="av-field"><label for="quote-series">Choisir un univers</label><select class="av-select" id="quote-series"><option value="all">🎲 Tous les animés</option></select></div>
+ <div class="quote-pills"><span class="av-chip">✅ <b id="quote-wins">0</b> trouvés</span><span class="av-chip">🔥 <b id="quote-streak">0</b> de suite</span><span class="av-chip">⭐ <b id="quote-points">0</b> points</span></div>
+</div>
+<div class="quote-meter"><div class="quote-meter-line"><span>Rotation des phrases dans ce mode</span><strong id="quote-left">350 restantes</strong></div><div class="av-progress"><div class="av-progress-bar" id="quote-progress"></div></div></div>
+</section>
+<section class="quote-stage" aria-label="Phrase mystère">
+ <div class="quote-eyebrow">◈ Devine le personnage ◈</div>
+ <blockquote class="quote-text" id="quote-text" aria-live="polite">Une nouvelle énigme t'attend…</blockquote>
+ <div class="quote-mystery" id="quote-mystery">IDENTITÉ INCONNUE · ? ? ?</div>
+</section>
+<section class="av-panel" style="margin-top:19px">
+ <div class="av-panel-top"><h2>À qui appartient cette histoire ?</h2><span class="av-tag" id="quote-value">+3 POINTS</span></div>
+ <div class="quote-hints"><span class="quote-hint hidden-hint" id="quote-hint-one">🔒 Univers inconnu</span><span class="quote-hint hidden-hint" id="quote-hint-two">🔒 Nom mystère</span></div>
+ <form id="quote-form">
+  <div class="av-field"><label for="quote-answer">Nom du personnage</label>
+   <div class="quote-input-wrap"><input id="quote-answer" type="text" class="av-input quote-guess" maxlength="70" placeholder="Ex. Kakashi, Gojo, Eren…" autocomplete="off" spellcheck="false" required aria-describedby="quote-msg">
+    <button type="submit" class="av-btn quote-submit" id="quote-check">Valider ma réponse ↗</button></div>
+  </div>
+ </form>
+ <div class="quote-message" id="quote-msg" role="status" aria-live="polite" hidden></div>
+ <div class="quote-result" id="quote-result" hidden>
+  <div class="quote-result-label" id="quote-result-label">PERSONNAGE TROUVÉ</div>
+  <h2 id="quote-result-name"></h2><p id="quote-result-meta"></p>
+ </div>
+ <div class="quote-actions">
+  <button type="button" class="av-btn secondary" id="quote-hint">💡 Un indice (−1 pt)</button>
+  <button type="button" class="av-btn ghost" id="quote-reveal">👁️ Révéler</button>
+  <button type="button" class="av-btn" id="quote-next">Phrase suivante →</button>
+ </div>
+ <p class="quote-footer-info">✅ Sans indice : <b>3 points</b> · 1 indice : <b>2 points</b> · 2 indices : <b>1 point</b>.</p>
+ <p class="quote-footer-info">♻️ <b>Les phrases reviennent !</b> Tu parcours toutes les phrases disponibles dans le mode choisi avant de les revoir dans un nouvel ordre.</p>
+ <p class="quote-footer-info">🏆 Vous jouez à 3–6 ? Ouvrez <b>Tournoi</b> en bas à droite et donnez +1 au premier qui trouve.</p>
+</section>
+<p class="quote-nopopup">Phrases écrites spécialement pour ce jeu, inspirées des personnages et non extraites des dialogues officiels. Certaines énigmes peuvent révéler des éléments de l'histoire.</p>
+<footer class="av-footer">AnimeDle ∞ · <a href="./index.html">Tous les jeux</a> · 350 énigmes · Parties illimitées</footer>
+</main>
+<script src="./phrases-anime-1.js?v=1"></script>
+<script src="./phrases-anime-2.js?v=1"></script>
+<script src="./phrases-anime-3.js?v=1"></script>
+<script src="./tournoi.js?v=4" defer></script>
+<script>
+(()=>{
+"use strict";
+const $=id=>document.getElementById(id);
+const BANK=Array.isArray(window.ANIMEDLE_PHRASES)?window.ANIMEDLE_PHRASES.map((row,id)=>({id,anime:row[0],name:row[1],phrase:row[2]})):[];
+const GROUPS=[...new Set(BANK.map(p=>p.anime))].sort((a,b)=>a.localeCompare(b,"fr"));
+for(const name of GROUPS){const option=document.createElement("option");option.value=name;option.textContent=name;$("quote-series").append(option)}
+const KEY="animedle-qui-a-dit-ca-v1";
+const defaults=()=>({version:1,filter:"all",decks:{},lastIds:{},current:null,round:0,wins:0,streak:0,best:0,points:0,hints:0,tries:0,locked:false,won:false});
+let state=defaults();
+try{
+ const old=JSON.parse(localStorage.getItem(KEY)||"{}");
+ if(old&&old.version===1&&typeof old.decks==="object"&&old.decks&&Number.isInteger(old.round)&&old.round>=0){
+  state={...defaults(),...old};
+  if(state.filter!=="all"&&!GROUPS.includes(state.filter))state.filter="all";
+  if(!BANK[state.current]||(state.filter!=="all"&&BANK[state.current].anime!==state.filter)){state.current=null;state.locked=false}
+ }
+}catch{}
+$("quote-series").value=state.filter;
+const normalized=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim().replace(/\s+/g," ");
+function nameMatch(input,p){
+ const guess=normalized(input),target=normalized(p.name);
+ if(!guess)return false;
+ if(guess===target)return true;
+ const standalone=normalized(p.name.replace(/\([^)]*\)/g," "));
+ if(guess===standalone)return true;
+ const inside=p.name.match(/\(([^)]*)\)/);
+ if(inside&&guess===normalized(inside[1]))return true;
+ if(guess.length<3)return false;
+ const candidates=standalone.split(" ").filter(word=>word.length>=3&&!["son","du","des","monkey","dr","mr","the","d"].includes(word));
+ if(!candidates.includes(guess))return false;
+ // Accept first names or surnames only when they identify a single character in the same anime.
+ const characters=new Set(BANK.filter(item=>item.anime===p.anime&&normalized(item.name).split(" ").includes(guess)).map(item=>normalized(item.name)));
+ return characters.size===1;
+}
+function save(){
+ try{localStorage.setItem(KEY,JSON.stringify(state))}catch{}
+}
+function shuffle(items){
+ const arr=[...items];for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]]}
+ return arr;
+}
+const available=filter=>BANK.filter(p=>filter==="all"||p.anime===filter);
+function next(){
+ if(!BANK.length){$("quote-text").textContent="La banque de phrases est indisponible. Recharge la page.";return}
+ const filter=state.filter,pool=available(filter),valid=new Set(pool.map(p=>p.id));
+ let queue=Array.isArray(state.decks[filter])?state.decks[filter].filter(id=>valid.has(id)):[];
+ if(!queue.length){
+  queue=shuffle([...valid]);
+  const last=state.lastIds[filter];
+  if(queue.length>1&&queue[queue.length-1]===last){
+   const swap=0;[queue[swap],queue[queue.length-1]]=[queue[queue.length-1],queue[swap]];
+  }
+ }
+ state.current=queue.pop();state.decks[filter]=queue;state.lastIds[filter]=state.current;
+ state.round++;state.hints=0;state.tries=0;state.locked=false;state.won=false;
+ $("quote-answer").value="";save();render();$("quote-answer").focus({preventScroll:true});
+}
+function hintWord(name){
+ const cleaned=name.replace(/\([^)]*\)/g,"").trim();
+ const words=cleaned.split(/\s+/);
+ return words.map(word=>word.charAt(0).toUpperCase()+Array(Math.min(word.length,12)).join("•")).join(" ");
+}
+function flash(message,kind=""){
+ const el=$("quote-msg");el.textContent=message;el.className="quote-message"+(kind?" "+kind:"");el.hidden=false;
+}
+function render(){
+ const p=BANK[state.current];
+ $("quote-round").textContent="ÉNIGME #"+String(state.round).padStart(3,"0");
+ $("quote-wins").textContent=state.wins;$("quote-streak").textContent=state.streak;$("quote-points").textContent=state.points;
+ const count=available(state.filter).length;
+ const left=Array.isArray(state.decks[state.filter])?state.decks[state.filter].length:count;
+ $("quote-left").textContent=left+" restante"+(left>1?"s":"")+" / "+count;
+ $("quote-progress").style.width=(count?100*(count-left)/count:0)+"%";
+ if(!p)return;
+ $("quote-text").textContent=p.phrase;
+ $("quote-hint-one").textContent=state.hints>=1||state.locked?"🌍 "+p.anime:"🔒 Univers inconnu";
+ $("quote-hint-one").classList.toggle("hidden-hint",state.hints<1&&!state.locked);
+ $("quote-hint-two").textContent=state.hints>=2||state.locked?"🔠 "+hintWord(p.name):"🔒 Nom mystère";
+ $("quote-hint-two").classList.toggle("hidden-hint",state.hints<2&&!state.locked);
+ $("quote-mystery").textContent=state.locked?p.anime+" · "+p.name:"IDENTITÉ INCONNUE · ? ? ?";
+ $("quote-value").textContent=state.locked?(state.won?"✅ TROUVÉ":"👁️ RÉVÉLÉ"):"+"+(3-state.hints)+" POINT"+(state.hints===2?"":"S");
+ $("quote-form").hidden=state.locked;
+ $("quote-hint").disabled=state.locked||state.hints>=2;
+ $("quote-reveal").disabled=state.locked;
+ $("quote-next").textContent=state.locked?"Nouvelle phrase →":"Passer →";
+ $("quote-result").hidden=!state.locked;
+ if(state.locked){
+  $("quote-result-label").textContent=state.won?"✅ PERSONNAGE TROUVÉ":"👁️ PERSONNAGE RÉVÉLÉ";
+  $("quote-result-name").textContent=p.name;
+  $("quote-result-meta").textContent=state.won?("Bonne réponse ! "+(3-state.hints)+" point"+(state.hints===2?"":"s")+" remporté"+(state.hints===2?"":"s")+"."):"La prochaine énigme t'attend !";
+ }
+ if(!state.locked)$("quote-msg").hidden=true;
+}
+$("quote-form").addEventListener("submit",e=>{
+ e.preventDefault();const p=BANK[state.current];
+ if(!p||state.locked)return;
+ const entered=$("quote-answer").value.trim();
+ if(!entered)return;
+ if(nameMatch(entered,p)){
+  state.locked=true;state.won=true;state.wins++;state.streak++;state.best=Math.max(state.best,state.streak);
+  state.points+=3-state.hints;save();render();
+  flash("🎉 Bien joué ! Tu as reconnu "+p.name+".","ok");
+ }else{
+  state.tries++;save();
+  flash(state.tries>=3?"Ce n'est pas encore ça ! Tu peux demander un indice ou révéler le personnage.":"Pas tout à fait ! Réessaie ou demande un indice.","error");
+  $("quote-answer").select();
+ }
+});
+$("quote-hint").addEventListener("click",()=>{
+ if(state.locked||state.hints>=2)return;
+ state.hints++;save();render();
+ flash(state.hints===1?"🌍 Premier indice : tu connais maintenant l'univers.":"🔠 Deuxième indice : regarde les initiales du nom.");
+});
+$("quote-reveal").addEventListener("click",()=>{
+ if(state.locked)return;
+ state.locked=true;state.won=false;state.streak=0;save();render();
+ flash("Le personnage est maintenant révélé. Tu peux passer à une nouvelle phrase.");
+});
+$("quote-next").addEventListener("click",next);
+$("quote-series").addEventListener("change",()=>{
+ state.filter=$("quote-series").value;state.current=null;save();next();
+});
+window.addEventListener("storage",e=>{
+ if(e.key!==KEY)return;
+ try{const x=JSON.parse(e.newValue||"{}");if(x.version!==1)return;state=x;$("quote-series").value=GROUPS.includes(state.filter)?state.filter:"all";render()}catch{}
+});
+if(state.current===null)next();else render();
+})();
+</script>
+<nav class="site-privacy-links" aria-label="Informations du site">
+ <a href="./confidentialite.html">Confidentialité</a>
+ <a href="./cgu.html">Conditions d’utilisation</a>
+ <button type="button" data-privacy-settings>Choix de confidentialité</button>
+</nav>
+</body></html>
