@@ -220,7 +220,7 @@ $("quote-reveal").addEventListener("click",()=>{
  state.locked=true;state.won=false;state.streak=0;save();render();
  flash("Le personnage est maintenant révélé. Tu peux passer à une nouvelle phrase.");
 });
-$("quote-next").addEventListener("click",next);
+$("quote-next").addEventListener("click",()=>{if(!state.locked&&state.current!==null)state.streak=0;next()});
 $("quote-series").addEventListener("change",()=>{
  state.filter=$("quote-series").value;state.current=null;save();next();
 });
