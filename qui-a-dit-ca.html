@@ -33,6 +33,14 @@
 .quote-input-wrap{display:grid;grid-template-columns:1fr auto;gap:10px;margin-top:8px}
 .quote-guess{min-height:55px!important;font-size:15px!important;letter-spacing:.2px}
 .quote-submit{min-height:55px;padding:12px 24px}
+.quote-autocomplete{position:relative;min-width:0}
+.quote-suggestions{position:absolute;z-index:25;top:calc(100% + 6px);left:0;right:0;max-height:300px;overflow-y:auto;overscroll-behavior:contain;border:1px solid #6f5c93;border-radius:13px;background:#1a2030;box-shadow:0 20px 55px #000b;padding:6px}
+.quote-suggestion{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;color:#f5f0ff;background:transparent;border:0;border-radius:9px;padding:11px 12px;min-height:45px;font-size:13px;font-weight:780;cursor:pointer}
+.quote-suggestion:hover,.quote-suggestion.active{background:#393454;color:#fff}
+.quote-suggestion small{font-size:10px;font-weight:600;color:#b1bfce;flex:none}
+.quote-suggestion mark{background:transparent;color:#c2f6d5;text-decoration:underline;text-underline-offset:2px}
+.quote-autocomplete-note{font-size:11px;color:#a8b3c6;margin-top:8px}
+@media(max-width:620px){.quote-suggestions{max-height:240px}}
 .quote-message{font-size:13px;line-height:1.5;margin:12px 0 0;padding:13px 15px;border:1px solid #485565;background:#202936;border-radius:11px;color:#c5d6e5}
 .quote-message.ok{background:#213b33;border-color:#66a787;color:#c5f9d8}
 .quote-message.error{background:#392832;border-color:#98616b;color:#f7d0d5}
@@ -76,8 +84,14 @@
  <div class="quote-hints"><span class="quote-hint hidden-hint" id="quote-hint-one">🔒 Univers inconnu</span><span class="quote-hint hidden-hint" id="quote-hint-two">🔒 Nom mystère</span></div>
  <form id="quote-form">
   <div class="av-field"><label for="quote-answer">Nom du personnage</label>
-   <div class="quote-input-wrap"><input id="quote-answer" type="text" class="av-input quote-guess" maxlength="70" placeholder="Ex. Kakashi, Gojo, Eren…" autocomplete="off" spellcheck="false" required aria-describedby="quote-msg">
-    <button type="submit" class="av-btn quote-submit" id="quote-check">Valider ma réponse ↗</button></div>
+   <div class="quote-input-wrap">
+    <div class="quote-autocomplete" id="quote-autocomplete">
+     <input id="quote-answer" type="text" class="av-input quote-guess" maxlength="70" placeholder="Ex. Kakashi, Gojo, Eren…" autocomplete="off" spellcheck="false" required aria-describedby="quote-msg quote-autocomplete-note" role="combobox" aria-autocomplete="list" aria-haspopup="listbox" aria-controls="quote-suggestions" aria-expanded="false">
+     <div id="quote-suggestions" class="quote-suggestions" role="listbox" aria-label="Personnages suggérés" hidden></div>
+    </div>
+    <button type="submit" class="av-btn quote-submit" id="quote-check">Valider ma réponse ↗</button>
+   </div>
+   <div id="quote-autocomplete-note" class="quote-autocomplete-note">🔎 Écris le début d'un prénom ou d'un nom : les personnages apparaissent automatiquement.</div>
   </div>
  </form>
  <div class="quote-message" id="quote-msg" role="status" aria-live="polite" hidden></div>
@@ -121,6 +135,79 @@ try{
 }catch{}
 $("quote-series").value=state.filter;
 const normalized=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim().replace(/\s+/g," ");
+
+const CHARACTER_LIST=[...new Map(BANK.map(p=>[p.anime+"|"+p.name,{name:p.name,anime:p.anime,search:normalized(p.name)}])).values()]
+ .sort((a,b)=>a.name.localeCompare(b.name,"fr")||a.anime.localeCompare(b.anime,"fr"));
+const MAX_SUGGESTIONS=8;
+let currentSuggestions=[],highlighted=-1;
+const input=$("quote-answer"),suggestions=$("quote-suggestions");
+function closeSuggestions(){
+ suggestions.hidden=true;suggestions.replaceChildren();
+ currentSuggestions=[];highlighted=-1;
+ input.setAttribute("aria-expanded","false");input.removeAttribute("aria-activedescendant");
+}
+function getSuggestions(query,filter){
+ const q=normalized(query);
+ if(!q||state.locked)return [];
+ return CHARACTER_LIST.filter(item=>(filter==="all"||item.anime===filter)&&item.search.includes(q))
+  .sort((a,b)=>{
+   const score=item=>item.search.startsWith(q)?0:item.search.split(" ").some(word=>word.startsWith(q))?1:2;
+   return score(a)-score(b)||a.name.localeCompare(b.name,"fr")||a.anime.localeCompare(b.anime,"fr");
+  }).slice(0,MAX_SUGGESTIONS);
+}
+function chooseSuggestion(i){
+ const item=currentSuggestions[i];if(!item)return;
+ input.value=item.name;closeSuggestions();
+ input.focus({preventScroll:true});
+}
+function highlightSuggestion(index){
+ highlighted=index;
+ [...suggestions.children].forEach((element,i)=>{
+  const selected=i===highlighted;element.classList.toggle("active",selected);
+  element.setAttribute("aria-selected",String(selected));
+ });
+ if(highlighted<0){input.removeAttribute("aria-activedescendant");return}
+ const selected=suggestions.children[highlighted];
+ input.setAttribute("aria-activedescendant",selected.id);
+ selected.scrollIntoView?.({block:"nearest"});
+}
+function showSuggestions(){
+ const list=getSuggestions(input.value,state.filter);
+ currentSuggestions=list;highlighted=-1;suggestions.replaceChildren();
+ if(!list.length){closeSuggestions();return}
+ const fragment=document.createDocumentFragment();
+ list.forEach((item,i)=>{
+  const button=document.createElement("button");
+  button.type="button";button.id="quote-suggestion-"+i;
+  button.className="quote-suggestion";button.setAttribute("role","option");button.setAttribute("aria-selected","false");
+  const name=document.createElement("span");name.textContent=item.name;
+  button.append(name);
+  if(state.filter==="all"){
+   const anime=document.createElement("small");anime.textContent=item.anime;button.append(anime);
+  }
+  button.addEventListener("pointerdown",e=>e.preventDefault());
+  button.addEventListener("click",()=>chooseSuggestion(i));
+  fragment.append(button);
+ });
+ suggestions.append(fragment);suggestions.hidden=false;input.setAttribute("aria-expanded","true");
+}
+input.addEventListener("input",showSuggestions);
+input.addEventListener("keydown",event=>{
+ if(suggestions.hidden||!currentSuggestions.length)return;
+ if(event.key==="ArrowDown"){
+  event.preventDefault();highlightSuggestion((highlighted+1)%currentSuggestions.length);
+ }else if(event.key==="ArrowUp"){
+  event.preventDefault();highlightSuggestion(highlighted<=0?currentSuggestions.length-1:highlighted-1);
+ }else if(event.key==="Escape"){
+  event.preventDefault();closeSuggestions();
+ }else if(event.key==="Enter"&&highlighted>=0){
+  event.preventDefault();chooseSuggestion(highlighted);
+ }else if(event.key==="Tab"){
+  closeSuggestions();
+ }
+});
+document.addEventListener("pointerdown",e=>{if(!$("quote-autocomplete").contains(e.target))closeSuggestions()});
+
 function nameMatch(input,p){
  const guess=normalized(input),target=normalized(p.name);
  if(!guess)return false;
@@ -157,7 +244,7 @@ function next(){
  }
  state.current=queue.pop();state.decks[filter]=queue;state.lastIds[filter]=state.current;
  state.round++;state.hints=0;state.tries=0;state.locked=false;state.won=false;
- $("quote-answer").value="";save();render();$("quote-answer").focus({preventScroll:true});
+ input.value="";closeSuggestions();save();render();input.focus({preventScroll:true});
 }
 function hintWord(name){
  const cleaned=name.replace(/\([^)]*\)/g,"").trim();
@@ -184,6 +271,7 @@ function render(){
  $("quote-mystery").textContent=state.locked?p.anime+" · "+p.name:"IDENTITÉ INCONNUE · ? ? ?";
  $("quote-value").textContent=state.locked?(state.won?"✅ TROUVÉ":"👁️ RÉVÉLÉ"):"+"+(3-state.hints)+" POINT"+(state.hints===2?"":"S");
  $("quote-form").hidden=state.locked;
+ if(state.locked)closeSuggestions();
  $("quote-hint").disabled=state.locked||state.hints>=2;
  $("quote-reveal").disabled=state.locked;
  $("quote-next").textContent=state.locked?"Nouvelle phrase →":"Passer →";
@@ -198,7 +286,8 @@ function render(){
 $("quote-form").addEventListener("submit",e=>{
  e.preventDefault();const p=BANK[state.current];
  if(!p||state.locked)return;
- const entered=$("quote-answer").value.trim();
+ const entered=input.value.trim();
+ closeSuggestions();
  if(!entered)return;
  if(nameMatch(entered,p)){
   state.locked=true;state.won=true;state.wins++;state.streak++;state.best=Math.max(state.best,state.streak);
@@ -222,11 +311,11 @@ $("quote-reveal").addEventListener("click",()=>{
 });
 $("quote-next").addEventListener("click",()=>{if(!state.locked&&state.current!==null)state.streak=0;next()});
 $("quote-series").addEventListener("change",()=>{
- state.filter=$("quote-series").value;state.current=null;save();next();
+ state.filter=$("quote-series").value;state.current=null;closeSuggestions();save();next();
 });
 window.addEventListener("storage",e=>{
  if(e.key!==KEY)return;
- try{const x=JSON.parse(e.newValue||"{}");if(x.version!==1)return;state=x;$("quote-series").value=GROUPS.includes(state.filter)?state.filter:"all";render()}catch{}
+ try{const x=JSON.parse(e.newValue||"{}");if(x.version!==1)return;state=x;$("quote-series").value=GROUPS.includes(state.filter)?state.filter:"all";closeSuggestions();render()}catch{}
 });
 if(state.current===null)next();else render();
 })();
