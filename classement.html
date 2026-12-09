@@ -18,7 +18,7 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="AnimeDle, quiz et jeux de déduction autour des animés">
   <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="./arcade.css?v=1"><link rel="stylesheet" href="./tournoi.css?v=4">
+<link rel="stylesheet" href="./arcade.css?v=1"><link rel="stylesheet" href="./tournoi.css?v=5">
 <style>
 :root{--accent:#b8a6ff;--shine:#c0f1df}
 .hall-hero{position:relative;overflow:hidden;padding:32px clamp(19px,4vw,36px);border:1px solid #474357;border-radius:22px;background:radial-gradient(circle at 82% 0%,#4c3b6999 0,transparent 42%),linear-gradient(140deg,#211f31,#121925)}
@@ -127,7 +127,7 @@
 <div class="hall-privacy">🔒 <strong>Classement local :</strong> les pseudos, avatars et scores sont enregistrés uniquement dans ce navigateur. Ce n'est pas encore un classement mondial et les profils ne sont pas des comptes en ligne. Pour jouer depuis plusieurs appareils avec les mêmes scores, il faudra un service de comptes et une base de données.</div>
 <footer class="av-footer">AnimeDle ∞ · <a href="./index.html">Accueil</a> · <a href="https://github.com/Rxse0/animedle-infini">GitHub</a></footer>
 </div>
-<script src="./tournoi.js?v=4" defer></script>
+<script src="./tournoi.js?v=5" defer></script>
 <script>
 (() => {
 "use strict";
@@ -143,7 +143,7 @@ function matches(){
  const stored=read(HISTORY_KEY).matches;
  if(!Array.isArray(stored))return [];
  return stored.filter(match=>match&&typeof match.id==="string"&&Array.isArray(match.players)&&
-  match.players.length>=3&&match.players.length<=6&&match.players.every(player=>
+  match.players.length>=3&&match.players.length<=12&&match.players.every(player=>
    player&&typeof player.name==="string"&&player.name.trim()&&Number.isInteger(player.points)&&player.points>=0&&player.points<=10));
 }
 let selected="",avatar=AVATARS[0],color=COLORS[0],editingNew=true;
@@ -192,7 +192,7 @@ function sorting(items){
 function renderPodium(items){
  const wrap=$("hall-podium");wrap.replaceChildren();
  const ranked=[items[1],items[0],items[2]];
- if(!items.length){const empty=el("div","hall-empty","Aucun champion pour le moment. Termine un tournoi à 3–6 joueurs pour débloquer le podium !");empty.style.gridColumn="1 / -1";wrap.append(empty);return}
+ if(!items.length){const empty=el("div","hall-empty","Aucun champion pour le moment. Termine un tournoi à 3–12 joueurs pour débloquer le podium !");empty.style.gridColumn="1 / -1";wrap.append(empty);return}
  ranked.forEach((p,index)=>{
   if(!p){wrap.append(el("div"));return}
   const look=decorated(p),card=el("div","hall-podium-card"+(index===1?" first":""));

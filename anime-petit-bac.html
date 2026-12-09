@@ -1,6 +1,6 @@
 <!doctype html><html lang="fr"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090b10">
-<meta name="description" content="Anime Petit Bac : un jeu chronométré pour 3 à 6 joueurs avec personnages, animés, techniques et lieux.">
+<meta name="description" content="Anime Petit Bac : un jeu chronométré pour 3 à 12 joueurs avec personnages, animés, techniques et lieux.">
 <title>Anime Petit Bac — AnimeDle</title>
   <link rel="icon" type="image/png" sizes="64x64" href="./favicon.png">
   <link rel="canonical" href="https://rxse0.github.io/animedle-infini/anime-petit-bac.html">
@@ -8,7 +8,7 @@
   <meta property="og:locale" content="fr_FR">
   <meta property="og:site_name" content="AnimeDle ∞">
   <meta property="og:title" content="Anime Petit Bac — AnimeDle">
-  <meta property="og:description" content="Anime Petit Bac : un jeu chronométré pour 3 à 6 joueurs avec personnages, animés, techniques et lieux.">
+  <meta property="og:description" content="Anime Petit Bac : un jeu chronométré pour 3 à 12 joueurs avec personnages, animés, techniques et lieux.">
   <meta property="og:url" content="https://rxse0.github.io/animedle-infini/anime-petit-bac.html">
   <meta property="og:image" content="https://rxse0.github.io/animedle-infini/partage.png">
   <meta property="og:image:type" content="image/png">
@@ -16,7 +16,7 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="AnimeDle, quiz et jeux de déduction autour des animés">
   <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="./arcade.css?v=1"><link rel="stylesheet" href="./tournoi.css?v=4">
+<link rel="stylesheet" href="./arcade.css?v=1"><link rel="stylesheet" href="./tournoi.css?v=5">
 <style>:root{--accent:#afdb94}.bac-letter{width:125px;height:125px;display:grid;place-items:center;background:radial-gradient(circle,#3c5a37,#182923);border:1px solid #639458;border-radius:22px;color:#d6ffb1;font-size:82px;line-height:1;font-weight:950;margin:17px auto 9px;box-shadow:0 12px 40px #0006}.bac-lead{text-align:center}.bac-lead h2{margin:0;font-size:21px}.bac-lead p{font-size:12px;color:#bbc6b8}.bac-clock{font-size:47px;font-weight:950;font-variant-numeric:tabular-nums;letter-spacing:-2px;color:#e3ffc7}.bac-clock.low{color:#ff979e}.bac-layout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:17px 0}.bac-card{padding:15px;background:#1a2226;border:1px solid #36484b;border-radius:13px}.bac-card h3{margin:0 0 11px;font-size:17px;letter-spacing:-.3px}.bac-card h3 span{color:#c3dfab;font-size:12px;font-weight:700}.bac-card .av-field{margin:8px 0}.bac-card .av-input{min-height:40px;padding:8px 10px;font-size:12px}.bac-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}.bac-score{padding:15px 10px;text-align:center;border-radius:12px;background:#202d29;border:1px solid #455b4a}.bac-score b{font-size:28px;display:block;color:#dbf8c4}.bac-score span{color:#bdcfbe;font-size:12px;overflow-wrap:anywhere}.bac-review{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.bac-review-card{border:1px solid #384846;border-radius:12px;padding:15px;background:#182127}.bac-review-card h3{margin:0 0 12px;font-size:15px}.bac-answer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #34413f}.bac-answer:last-child{border:0}.bac-answer small{display:block;color:#91aaa4}.bac-answer strong{font-size:13px;font-weight:750;overflow-wrap:anywhere}.bac-answer label{display:flex;align-items:center;gap:5px;font-size:11px;color:#c6dacc;white-space:nowrap;cursor:pointer}.bac-answer input{width:17px;height:17px;accent-color:#9ace8f}.bac-help{font-size:11px;color:#b1bfbe;line-height:1.75}.bac-progress{display:flex;gap:5px}.bac-progress>span{background:#374635;flex:1;height:6px;border-radius:100px}.bac-progress>span.on{background:#a5db99}
 @media(max-width:680px){.bac-layout,.bac-review{grid-template-columns:1fr}.bac-summary{grid-template-columns:repeat(2,1fr)}.bac-card{padding:12px}.bac-clock{font-size:37px}.bac-letter{width:100px;height:100px;font-size:65px}}
 </style>  <link rel="stylesheet" href="./privacy.css">
@@ -24,12 +24,12 @@
 </head>
 <body><main class="av-wrap">
 <header class="av-bar"><a href="./index.html" class="av-logo"><i>∞</i> ANIMEDLE</a><a href="./index.html" class="av-back">← Tous les jeux</a></header>
-<section class="av-heading"><span class="av-kicker">✍️ Mémoire, rapidité et créativité</span><h1>ANIME <em>PETIT BAC</em></h1><p>Une lettre, quatre catégories, 3 à 6 joueurs ! Trouvez des réponses avant la fin du temps, puis comparez-les et validez les points ensemble.</p></section>
+<section class="av-heading"><span class="av-kicker">✍️ Mémoire, rapidité et créativité</span><h1>ANIME <em>PETIT BAC</em></h1><p>Une lettre, quatre catégories, 3 à 12 joueurs ! Trouvez des réponses avant la fin du temps, puis comparez-les et validez les points ensemble.</p></section>
 <section class="av-panel">
-<div class="av-panel-top"><h2 id="bac-heading">Nouvelle partie</h2><span class="av-tag" id="bac-badge">3–6 JOUEURS</span></div>
+<div class="av-panel-top"><h2 id="bac-heading">Nouvelle partie</h2><span class="av-tag" id="bac-badge">3–12 JOUEURS</span></div>
 <form id="bac-setup">
 <p class="av-sub">Saisissez vos prénoms. Si un tournoi est déjà commencé, vos noms sont repris automatiquement. Tout se joue sur ce même ordinateur.</p>
-<div class="av-field" style="max-width:260px;margin:12px 0 15px"><label for="bac-count">Nombre de joueurs</label><select class="av-select" id="bac-count"><option value="3">3 joueurs</option><option value="4" selected>4 joueurs</option><option value="5">5 joueurs</option><option value="6">6 joueurs</option></select></div>
+<div class="av-field" style="max-width:260px;margin:12px 0 15px"><label for="bac-count">Nombre de joueurs</label><select class="av-select" id="bac-count"><option value="3">3 joueurs</option><option value="4" selected>4 joueurs</option><option value="5">5 joueurs</option><option value="6">6 joueurs</option><option value="7">7 joueurs</option><option value="8">8 joueurs</option><option value="9">9 joueurs</option><option value="10">10 joueurs</option><option value="11">11 joueurs</option><option value="12">12 joueurs</option></select></div>
 <div class="av-grid2" id="bac-name-fields"></div>
 <div class="av-grid2" style="margin-top:15px">
 <div class="av-field"><label for="bac-duration">Temps par manche</label><select class="av-select" id="bac-duration"><option value="90">90 secondes</option><option value="60">60 secondes</option><option value="120">120 secondes</option><option value="180">180 secondes (à tour de rôle)</option><option value="0">Sans chronomètre</option></select></div>
@@ -55,14 +55,14 @@
 <p class="av-score-hint">🏆 Ce classement est celui du Petit Bac. Pour le <strong>tournoi commun de 10 manches</strong>, ouvrez le bouton Tournoi pour attribuer +1 au(x) vainqueur(s) de la manche.</p>
 </section></section>
 <footer class="av-footer">Petit Bac à validation manuelle · <a href="./index.html">Retour à tous les mini-jeux</a></footer>
-</main><script src="./tournoi.js?v=4" defer></script><script>
+</main><script src="./tournoi.js?v=5" defer></script><script>
 (()=>{
 "use strict";
 const $=id=>document.getElementById(id);
 const LETTERS="ABCDEFGHIJKLMNOPRSTUV".split("");
 const CAT=[["character","Personnage"],["anime","Animé"],["technique","Technique / Pouvoir"],["place","Lieu"]];
 const KEY="animedle-petitbac-v1",TOURNAMENT="animedle-tournoi-10manches-v1";
-const validCount=n=>Number.isInteger(n)&&n>=3&&n<=6;
+const validCount=n=>Number.isInteger(n)&&n>=3&&n<=12;
 const defaults=(n=4)=>({version:2,phase:"setup",players:Array(n).fill(""),letter:"A",round:0,seconds:90,duration:90,paused:false,answers:Array.from({length:n},()=>["","","",""]),valid:Array.from({length:n},()=>[false,false,false,false])});
 let st=defaults(),ticker=null;
 try{

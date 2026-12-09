@@ -16,7 +16,7 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="AnimeDle, quiz et jeux de déduction autour des animés">
   <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="./arcade.css?v=1"><link rel="stylesheet" href="./tournoi.css?v=4">
+<link rel="stylesheet" href="./arcade.css?v=1"><link rel="stylesheet" href="./tournoi.css?v=5">
 <style>:root{--accent:#f4a8ba}.spy-stage{max-width:740px;margin:0 auto}.spy-secret{display:grid;place-items:center;gap:12px;min-height:242px;background:radial-gradient(circle at 50% 25%,#493347,#1a1d2b 75%);border:1px solid #625064;border-radius:20px;text-align:center;padding:26px;margin:19px 0}.spy-secret h2{font-size:clamp(29px,5vw,47px);letter-spacing:-1px;margin:0;line-height:1.13}.spy-secret strong{color:#f9d1da}.spy-secret p{color:#b7c1d0;margin:0;font-size:12px}.spy-secret .spy-icon{font-size:39px}.spy-steps{display:flex;gap:7px;justify-content:center;flex-wrap:wrap}.spy-steps span{background:#242c3a;border:1px solid #4b5363;border-radius:100px;padding:7px 12px;font-size:11px;color:#c9d1df;font-weight:800}.spy-steps span.on{background:#4b304a;border-color:#c587a5;color:#ffedf1}.spy-player{display:grid;gap:14px}.spy-votes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.spy-votes button{padding:18px 13px;border:1px solid #4e5e6f;border-radius:13px;background:#1c2736;color:#edf2f7;font-weight:850;font-size:14px}.spy-votes button:hover{background:#354557;border-color:#f4a8ba}.spy-final{background:#241e2a;border:1px solid #73506b;border-radius:17px;padding:22px;margin-top:18px}.spy-final h3{margin:0;font-size:25px}.spy-final p{color:#bac2ce;font-size:13px}.spy-bullets{display:grid;gap:8px;margin:16px 0}.spy-bullets>span{display:block;color:#bbc8d5;font-size:12px}.spy-swap{font-size:12px;color:#aab8c5;text-align:center;max-width:610px;margin:10px auto}.spy-big-number{font-variant-numeric:tabular-nums;font-size:55px;font-weight:950;letter-spacing:-2px;color:#f8cad8}.spy-bubble{border:1px solid #554655;background:#2c2632;padding:10px;border-radius:11px;text-align:center;font-size:12px;color:#d4c3d6}@media(max-width:600px){.spy-secret{min-height:202px;padding:19px}.spy-votes button{padding:13px 10px}}
 .spy-white-option{display:flex;align-items:flex-start;gap:14px;border:1px solid #735b88;border-radius:14px;background:linear-gradient(115deg,#2c2a3f,#262333);padding:16px;margin-top:17px;cursor:pointer}
 .spy-white-option input{width:20px;height:20px;flex-shrink:0;margin-top:3px;accent-color:#e4b7f4}
@@ -25,29 +25,31 @@
 .spy-white-guide{margin:8px 0 0;color:#aeb8c9;font-size:12px}
 .spy-guess-input{margin:15px 0}
 .spy-white-reveal{font-weight:900;color:#f8e5ff}
+.spy-role-config{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:17px 0 7px;padding:17px;border:1px solid #735b88;background:linear-gradient(115deg,#2c2a3f,#262333);border-radius:14px}
+@media(max-width:600px){.spy-role-config{grid-template-columns:1fr;padding:12px}}
 </style>  <link rel="stylesheet" href="./privacy.css">
   <script defer src="./privacy.js"></script>
 </head>
 <body><main class="av-wrap">
 <header class="av-bar"><a href="./index.html" class="av-logo"><i>∞</i> ANIMEDLE</a><a href="./index.html" class="av-back">← Tous les jeux</a></header>
-<section class="av-heading"><span class="av-kicker">🕵️ Jeu de bluff à 3–6 joueurs</span><h1>L'IMPOSTEUR <em>ANIME</em></h1><p>Trouvez l'imposteur… ou activez Mr White : il ne verra aucun personnage et devra bluffer pour passer inaperçu !</p></section>
-<section class="av-panel spy-stage"><div class="av-panel-top"><h2 id="spy-heading">Préparer la partie</h2><span class="av-tag" id="spy-round-label">3–6 JOUEURS</span></div>
+<section class="av-heading"><span class="av-kicker">🕵️ Jeu de bluff à 3–12 joueurs</span><h1>L'IMPOSTEUR <em>ANIME</em></h1><p>Choisis le nombre d'imposteurs et de Mr White. Les imposteurs voient un personnage différent ; les Mr White n'en voient aucun !</p></section>
+<section class="av-panel spy-stage"><div class="av-panel-top"><h2 id="spy-heading">Préparer la partie</h2><span class="av-tag" id="spy-round-label">3–12 JOUEURS</span></div>
 <form id="spy-setup">
 <p class="av-sub">Jouez sur <strong>le même PC</strong>. Chaque joueur révèle sa carte en privé, puis la cache avant de passer l'écran au suivant. Ne prononcez pas le nom de votre personnage !</p>
-<div class="av-field" style="max-width:260px;margin:12px 0 15px"><label for="spy-count">Nombre de joueurs</label><select class="av-select" id="spy-count"><option value="3">3 joueurs</option><option value="4" selected>4 joueurs</option><option value="5">5 joueurs</option><option value="6">6 joueurs</option></select></div>
+<div class="av-field" style="max-width:260px;margin:12px 0 15px"><label for="spy-count">Nombre de joueurs</label><select class="av-select" id="spy-count"><option value="3">3 joueurs</option><option value="4" selected>4 joueurs</option><option value="5">5 joueurs</option><option value="6">6 joueurs</option><option value="7">7 joueurs</option><option value="8">8 joueurs</option><option value="9">9 joueurs</option><option value="10">10 joueurs</option><option value="11">11 joueurs</option><option value="12">12 joueurs</option></select></div>
 <div class="av-grid2" id="spy-name-fields"></div>
 <div class="av-grid2" style="margin-top:16px">
 <div class="av-field"><label for="spy-category">Univers</label><select class="av-select" id="spy-category"><option value="all">Tous les animés</option><option value="Dragon Ball Z">Dragon Ball Z</option><option value="Bleach">Bleach</option></select></div>
 <div class="av-field"><label for="spy-seconds">Durée de discussion</label><select class="av-select" id="spy-seconds"><option value="90">90 secondes</option><option value="60">60 secondes</option><option value="120">120 secondes</option><option value="0">Sans chronomètre</option></select></div>
 </div>
-<label class="spy-white-option" for="spy-white">
- <input id="spy-white" type="checkbox">
- <div><strong>🎭 Activer Mr White</strong><span>Un joueur n'a aucun personnage à découvrir. À lui d'improviser des indices sans se faire repérer !</span></div>
-</label>
-<p class="spy-white-guide" id="spy-white-guide">À 4–6 joueurs : 1 imposteur + 1 Mr White. À 3 joueurs : 2 joueurs normaux + 1 Mr White.</p>
+<div class="spy-role-config">
+ <div class="av-field"><label for="spy-impostors">🕵️ Nombre d'imposteurs</label><select class="av-select" id="spy-impostors"></select></div>
+ <div class="av-field"><label for="spy-whites">🎭 Nombre de Mr White</label><select class="av-select" id="spy-whites"></select></div>
+</div>
+<p class="spy-white-guide" id="spy-role-guide" aria-live="polite">Au moins deux joueurs doivent avoir le personnage commun.</p>
 <p class="av-alert error" id="spy-error" role="alert" hidden>Chaque joueur doit choisir un pseudo différent de 1 à 22 caractères.</p>
 <div class="av-actions"><button type="submit" class="av-btn full" id="spy-start">Mélanger les rôles →</button></div>
-<p class="av-score-hint">🏆 Le tournoi à 3–6 joueurs reste disponible en bas à droite. Attribuez les points après chaque manche selon vos règles.</p>
+<p class="av-score-hint">🏆 Le tournoi à 3–12 joueurs reste disponible en bas à droite. Attribuez les points après chaque manche selon vos règles.</p>
 </form>
 <section id="spy-peek" hidden>
 <div class="spy-steps" id="spy-steps"></div><p class="spy-swap">⚠️ Les autres doivent détourner le regard pendant la révélation !</p>
@@ -86,12 +88,12 @@
 </section>
 </section>
 <footer class="av-footer">Jeu local sans serveur · Les cartes secrètes ne sont pas envoyées en ligne · <a href="./index.html">Retour à tous les jeux</a></footer>
-</main><script src="./tournoi.js?v=4" defer></script><script>
+</main><script src="./tournoi.js?v=5" defer></script><script>
 (()=>{
 "use strict";
 const PAIRS=[["Naruto","Naruto Uzumaki","Sasuke Uchiha"],["Naruto","Sakura Haruno","Hinata Hyûga"],["Naruto","Kakashi Hatake","Gaï Maito"],["Naruto","Itachi Uchiha","Sasuke Uchiha"],["Naruto","Shikamaru Nara","Neji Hyûga"],["Naruto","Jiraya","Orochimaru"],["Naruto","Pain","Obito Uchiha"],["Naruto","Kiba Inuzuka","Shino Aburame"],["Naruto","Rock Lee","Gaï Maito"],["Naruto","Gaara","Kankurô"],["Naruto","Tsunade","Sakura Haruno"],["Naruto","Madara Uchiha","Hashirama Senju"],["Naruto","Minato Namikaze","Kakashi Hatake"],["Naruto","Killer Bee","Naruto Uzumaki"],["Naruto","Deidara","Sasori"],["Jujutsu Kaisen","Satoru Gojo","Suguru Geto"],["Jujutsu Kaisen","Yuji Itadori","Megumi Fushiguro"],["Jujutsu Kaisen","Nobara Kugisaki","Maki Zenin"],["Jujutsu Kaisen","Ryomen Sukuna","Mahito"],["Jujutsu Kaisen","Jogo","Hanami"],["Jujutsu Kaisen","Kento Nanami","Satoru Gojo"],["Jujutsu Kaisen","Aoi Todo","Yuji Itadori"],["Jujutsu Kaisen","Yuta Okkotsu","Yuji Itadori"],["Jujutsu Kaisen","Panda","Toge Inumaki"],["Jujutsu Kaisen","Toji Fushiguro","Satoru Gojo"],["Hunter × Hunter","Gon Freecss","Killua Zoldyck"],["Hunter × Hunter","Kurapika","Leorio"],["Hunter × Hunter","Hisoka","Illumi Zoldyck"],["Hunter × Hunter","Chrollo Lucilfer","Feitan"],["Hunter × Hunter","Biscuit Krueger","Wing"],["Hunter × Hunter","Meruem","Neferpitou"],["Hunter × Hunter","Isaac Netero","Ging Freecss"],["Hunter × Hunter","Shalnark","Shizuku Murasaki"],["Hunter × Hunter","Zeno Zoldyck","Silva Zoldyck"],["Hunter × Hunter","Knuckle Bine","Shoot McMahon"],["Attack on Titan","Eren Jäger","Armin Arlert"],["Attack on Titan","Mikasa Ackerman","Annie Leonhart"],["Attack on Titan","Levi Ackerman","Erwin Smith"],["Attack on Titan","Reiner Braun","Bertholdt Hoover"],["Attack on Titan","Sasha Braus","Connie Springer"],["Attack on Titan","Hansi Zoë","Erwin Smith"],["Attack on Titan","Jean Kirstein","Marco Bott"],["Attack on Titan","Zeke Jäger","Eren Jäger"],["Tokyo Ghoul","Ken Kaneki","Hide Nagachika"],["Tokyo Ghoul","Touka Kirishima","Hinami Fueguchi"],["Tokyo Ghoul","Rize Kamishiro","Eto Yoshimura"],["Tokyo Ghoul","Jûzô Suzuya","Kôtarô Amon"],["Tokyo Ghoul","Shû Tsukiyama","Nishiki Nishio"],["Tokyo Ghoul","Yoshimura","Ken Kaneki"],["One Piece","Monkey D. Luffy","Roronoa Zoro"],["One Piece","Sanji","Zoro"],["One Piece","Nami","Nico Robin"],["One Piece","Usopp","Franky"],["One Piece","Tony Tony Chopper","Brook"],["One Piece","Shanks","Portgas D. Ace"],["Demon Slayer","Tanjiro Kamado","Zenitsu Agatsuma"],["Demon Slayer","Nezuko Kamado","Kanao Tsuyuri"],["Demon Slayer","Inosuke Hashibira","Zenitsu Agatsuma"],["Demon Slayer","Giyu Tomioka","Kyôjurô Rengoku"],["Demon Slayer","Shinobu Kochô","Mitsuri Kanroji"],["Demon Slayer","Muzan Kibutsuji","Akaza"],["Death Note","Light Yagami","L"],["Death Note","Near","Mello"],["Death Note","Ryuk","Rem"],["Death Note","Misa Amane","Kiyomi Takada"],["Naruto","Temari","Tenten"],["Naruto","Konohamaru Sarutobi","Iruka Umino"],["Naruto","Sai","Shino Aburame"],["Naruto","Ino Yamanaka","Sakura Haruno"],["Naruto","Chôji Akimichi","Shikamaru Nara"],["Naruto","Asuma Sarutobi","Kurenai Yûhi"],["Naruto","Hiruzen Sarutobi","Danzô Shimura"],["Naruto","Tobirama Senju","Hashirama Senju"],["Naruto","Kushina Uzumaki","Mikoto Uchiha"],["Naruto","Shisui Uchiha","Itachi Uchiha"],["Naruto","Kisame Hoshigaki","Zabuza Momochi"],["Naruto","Hidan","Kakuzu"],["Naruto","Konan","Nagato"],["Naruto","Suigetsu Hôzuki","Jûgo"],["Naruto","Karin Uzumaki","Sakura Haruno"],["Naruto","Kabuto Yakushi","Orochimaru"],["Naruto","Kimimaro","Haku"],["Naruto","Anko Mitarashi","Shizune"],["Naruto","Yamato","Kakashi Hatake"],["Naruto","Chiyo","Kankurô"],["Naruto","Mei Terumî","Tsunade"],["Naruto","Ônoki","Hiruzen Sarutobi"],["Naruto","Darui","Killer Bee"],["Naruto","Hinata Hyûga","Hanabi Hyûga"],["Naruto","Neji Hyûga","Hiashi Hyûga"],["Naruto","Rôshi","Han"],["Naruto","Yugito Nii","Fû"],["Naruto","Utakata","Yagura"],["Naruto","Tayuya","Kidômaru"],["Naruto","Jirôbô","Sakon"],["Naruto","Kurenai Yûhi","Anko Mitarashi"],["Naruto","Minato Namikaze","Kushina Uzumaki"],["Naruto","Madara Uchiha","Obito Uchiha"],["Naruto","Konohamaru Sarutobi","Moegi Kazamatsuri"],["Naruto","Izumo Kamizuki","Kotetsu Hagane"],["Dragon Ball Z","Son Goku","Vegeta"],["Dragon Ball Z","Son Gohan","Son Goten"],["Dragon Ball Z","Trunks","Son Goten"],["Dragon Ball Z","Piccolo","Krilin"],["Dragon Ball Z","Bulma","Chi-Chi"],["Dragon Ball Z","Freezer","Cell"],["Dragon Ball Z","Majin Buu","Freezer"],["Dragon Ball Z","C-17","C-18"],["Dragon Ball Z","C-16","C-19"],["Dragon Ball Z","Dr Gero","Dr Brief"],["Dragon Ball Z","Nappa","Raditz"],["Dragon Ball Z","Capitaine Ginyu","Jeice"],["Dragon Ball Z","Burter","Recoome"],["Dragon Ball Z","Guldo","Jeice"],["Dragon Ball Z","Zarbon","Dodoria"],["Dragon Ball Z","Roi Cold","Freezer"],["Dragon Ball Z","Bardock","Son Goku"],["Dragon Ball Z","Videl","Chi-Chi"],["Dragon Ball Z","Tenshinhan","Yamcha"],["Dragon Ball Z","Tortue Géniale","Maître Kaio"],["Dragon Ball Z","Dendé","Tout-Puissant"],["Dragon Ball Z","Nail","Piccolo"],["Dragon Ball Z","Yajirobé","Karin"],["Dragon Ball Z","Shin (Kaio Shin)","Kibito"],["Dragon Ball Z","Dabra","Babidi"],["Dragon Ball Z","Mr Satan","Majin Buu"],["Dragon Ball Z","Roi Enma","Maître Kaio"],["Dragon Ball Z","Shenron","Porunga"],["Dragon Ball Z","Oolong","Plume"],["Dragon Ball Z","C-18","Bulma"],["Dragon Ball Z","C-17","Trunks"],["Dragon Ball Z","Cell","Dabra"],["Dragon Ball Z","Gohan du futur","Trunks du futur"],["Dragon Ball Z","Vegeta","Nappa"],["Bleach","Ichigo Kurosaki","Rukia Kuchiki"],["Bleach","Orihime Inoue","Yasutora Sado"],["Bleach","Uryû Ishida","Ichigo Kurosaki"],["Bleach","Kisuke Urahara","Yoruichi Shihôin"],["Bleach","Byakuya Kuchiki","Renji Abarai"],["Bleach","Tôshirô Hitsugaya","Rangiku Matsumoto"],["Bleach","Kenpachi Zaraki","Ikkaku Madarame"],["Bleach","Yumichika Ayasegawa","Ikkaku Madarame"],["Bleach","Shunsui Kyôraku","Jûshirô Ukitake"],["Bleach","Genryûsai Yamamoto","Shunsui Kyôraku"],["Bleach","Sôsuke Aizen","Gin Ichimaru"],["Bleach","Kaname Tôsen","Gin Ichimaru"],["Bleach","Ulquiorra Cifer","Grimmjow Jaegerjaquez"],["Bleach","Nnoitra Gilga","Szayelaporro Granz"],["Bleach","Tier Harribel","Nelliel Tu Odelschwanck"],["Bleach","Coyote Starrk","Baraggan Louisenbairn"],["Bleach","Yammy Llargo","Aaroniero Arruruerie"],["Bleach","Shinji Hirako","Hiyori Sarugaki"],["Bleach","Love Aikawa","Rôjûrô Ôtoribashi"],["Bleach","Soi Fon","Yoruichi Shihôin"],["Bleach","Momo Hinamori","Izuru Kira"],["Bleach","Shûhei Hisagi","Izuru Kira"],["Bleach","Mayuri Kurotsuchi","Nemu Kurotsuchi"],["Bleach","Retsu Unohana","Isane Kotetsu"],["Bleach","Lisa Yadômaru","Nanao Ise"],["Bleach","Isshin Kurosaki","Ryûken Ishida"],["Bleach","Karin Kurosaki","Yuzu Kurosaki"],["Bleach","Kon","Jinta Hanakari"],["Bleach","Yhwach","Jugram Haschwalth"],["Bleach","Bazz-B","Jugram Haschwalth"],["Bleach","Bambietta Basterbine","Candice Catnipp"],["Bleach","Giselle Gewelle","Liltotto Lamperd"],["Bleach","Askin Nakk Le Vaar","Quilge Opie"],["Bleach","Gremmy Thoumeaux","Äs Nödt"],["Bleach","Lille Barro","Gerard Valkyrie"]];
 const $=id=>document.getElementById(id);
-const KEY="animedle-imposteur-players-v1",TOURNAMENT="animedle-tournoi-10manches-v1",WHITE_KEY="animedle-imposteur-mrwhite-v1";
+const KEY="animedle-imposteur-players-v1",TOURNAMENT="animedle-tournoi-10manches-v1",WHITE_KEY="animedle-imposteur-mrwhite-v1",ROLES_KEY="animedle-imposteur-roles-v2";
 const normalize=text=>String(text||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase("fr").replace(/[^a-z0-9]+/g," ").trim().replace(/\s+/g," ");
 function guessIsCorrect(input,secret){
  const guess=normalize(input),answer=normalize(secret);
@@ -100,7 +102,7 @@ function guessIsCorrect(input,secret){
 
 const count=()=>Number($("spy-count").value);
 const names=()=>[...$("spy-name-fields").querySelectorAll("input")].map(el=>el.value.trim());
-const validCount=n=>Number.isInteger(n)&&n>=3&&n<=6;
+const validCount=n=>Number.isInteger(n)&&n>=3&&n<=12;
 let saved=[];
 try{
  const t=JSON.parse(localStorage.getItem(TOURNAMENT)||"{}");
@@ -120,17 +122,57 @@ function makeNameFields(n,initial=[]){
 }
 $("spy-count").value=String(saved.length||4);
 makeNameFields(count(),saved);
-try{$("spy-white").checked=localStorage.getItem(WHITE_KEY)==="true"}catch{}
-$("spy-white").addEventListener("change",()=>{try{localStorage.setItem(WHITE_KEY,String($("spy-white").checked))}catch{}});
-$("spy-count").addEventListener("change",()=>{const n=count();if(validCount(n))makeNameFields(n)});
-
+let settings={impostors:1,whites:0};
+try{
+ const stored=JSON.parse(localStorage.getItem(ROLES_KEY)||"null");
+ if(stored&&Number.isInteger(stored.impostors)&&Number.isInteger(stored.whites))settings=stored;
+ else if(localStorage.getItem(WHITE_KEY)==="true")settings={impostors:count()===3?0:1,whites:1};
+}catch{}
+$("spy-impostors").value=String(settings.impostors);
+$("spy-whites").value=String(settings.whites);
+function renderRoleOptions(changed=""){
+ const n=count(),limit=n-2;
+ let impostorCount=$("spy-impostors").options.length?Number($("spy-impostors").value):settings.impostors;
+ let whiteCount=$("spy-whites").options.length?Number($("spy-whites").value):settings.whites;
+ if(!Number.isInteger(impostorCount))impostorCount=settings.impostors;
+ if(!Number.isInteger(whiteCount))whiteCount=settings.whites;
+ impostorCount=Math.max(0,Math.min(limit,impostorCount));
+ whiteCount=Math.max(0,Math.min(limit,whiteCount));
+ if(impostorCount+whiteCount>limit){
+  if(changed==="whites")impostorCount=limit-whiteCount;
+  else whiteCount=limit-impostorCount;
+ }
+ if(impostorCount+whiteCount===0){
+  if(changed==="impostors")whiteCount=1;
+  else impostorCount=1;
+ }
+ for(const [id,value,singular,plural] of [["spy-impostors",impostorCount,"imposteur","imposteurs"],["spy-whites",whiteCount,"Mr White","Mr White"]]){
+  const select=$(id),fragment=document.createDocumentFragment();
+  for(let i=0;i<=limit;i++){
+   const option=document.createElement("option");option.value=String(i);
+   option.textContent=i+" "+(i===1?singular:plural);fragment.append(option);
+  }
+  select.replaceChildren(fragment);select.value=String(value);
+ }
+ settings={impostors:impostorCount,whites:whiteCount};
+ const civilians=n-impostorCount-whiteCount;
+ $("spy-role-guide").textContent="Répartition : "+civilians+" joueurs normaux, "+impostorCount+" imposteur"+(impostorCount>1?"s":"")+
+  ", "+whiteCount+" Mr White. Au moins 2 joueurs partagent le même personnage.";
+ try{localStorage.setItem(ROLES_KEY,JSON.stringify(settings))}catch{}
+}
+renderRoleOptions();
+$("spy-impostors").addEventListener("change",()=>renderRoleOptions("impostors"));
+$("spy-whites").addEventListener("change",()=>renderRoleOptions("whites"));
+$("spy-count").addEventListener("change",()=>{
+ const n=count();if(validCount(n)){makeNameFields(n);renderRoleOptions("count")}
+});
 const universes=[...new Set(PAIRS.map(x=>x[0]))].sort();
 for(const name of universes){
  if([...$("spy-category").options].some(opt=>opt.value===name))continue;
  const el=document.createElement("option");el.value=name;el.textContent=name;$("spy-category").append(el);
 }
-let round=0,phase="setup",players=[],pair=null,impostor=-1,mrWhite=-1,
- whiteEnabled=false,whiteGuess=null,eliminated=-1,peekIndex=0,peekVisible=false,voter=0,ballotOpen=false,votes=[],seconds=0,timer=null;
+let round=0,phase="setup",players=[],pair=null,impostors=new Set(),mrWhites=new Set(),
+ whiteGuess=null,eliminated=-1,peekIndex=0,peekVisible=false,voter=0,ballotOpen=false,votes=[],seconds=0,timer=null;
 let bag=[];
 $("spy-category").addEventListener("change",()=>{bag=[]});
 function random(max){if(window.crypto&&window.crypto.getRandomValues){const a=new Uint32Array(1);window.crypto.getRandomValues(a);return a[0]%max}return Math.floor(Math.random()*max)}
@@ -150,11 +192,15 @@ function makeRound(){
  if(!bag.length)bag=shuffle(all);
  pair=bag.pop();
  if(random(2)===1)pair=[pair[0],pair[2],pair[1]];
- whiteEnabled=$("spy-white").checked;
- if(whiteEnabled){
-  mrWhite=random(players.length);
-  impostor=players.length>=4?(mrWhite+1+random(players.length-1))%players.length:-1;
- }else{mrWhite=-1;impostor=random(players.length)}
+ const shuffledIndices=shuffle([...Array(players.length).keys()]);
+ const impostorCount=Number($("spy-impostors").value),whiteCount=Number($("spy-whites").value);
+ if(!Number.isInteger(impostorCount)||!Number.isInteger(whiteCount)||impostorCount+whiteCount<1||
+  impostorCount<0||whiteCount<0||impostorCount+whiteCount>players.length-2){
+  $("spy-error").textContent="Garde au moins 2 joueurs normaux et un rôle spécial.";
+  $("spy-error").hidden=false;return;
+ }
+ impostors=new Set(shuffledIndices.slice(0,impostorCount));
+ mrWhites=new Set(shuffledIndices.slice(impostorCount,impostorCount+whiteCount));
  whiteGuess=null;eliminated=-1;
  round++;peekIndex=0;peekVisible=false;votes=[];voter=0;ballotOpen=false;
  $("spy-round-label").textContent="MANCHE "+round;
@@ -164,10 +210,10 @@ function makeRound(){
 function renderPeek(){
  const steps=$("spy-steps");steps.replaceChildren();
  players.forEach((name,i)=>{const chip=document.createElement("span");chip.textContent=(i+1)+" · "+name;chip.className=i===peekIndex?"on":"";steps.append(chip)});
- const p=players[peekIndex],isWhite=peekIndex===mrWhite;
+ const p=players[peekIndex],isWhite=mrWhites.has(peekIndex);
  $("spy-peek-label").textContent="CARTE DE "+p.toLocaleUpperCase("fr");
  $("spy-peek-icon").textContent=peekVisible?(isWhite?"🎭":"👁️"):"🔐";
- $("spy-peek-name").textContent=peekVisible?(isWhite?"MR WHITE · Aucun personnage":peekIndex===impostor?pair[2]:pair[1]):"À "+p+" de regarder";
+ $("spy-peek-name").textContent=peekVisible?(isWhite?"MR WHITE · Aucun personnage":impostors.has(peekIndex)?pair[2]:pair[1]):"À "+p+" de regarder";
  $("spy-peek-desc").textContent=peekVisible?(isWhite?"Tu ne connais ni le personnage ni son animé. Écoute les indices et bluffe sans te faire repérer !":"Anime : "+pair[0]+". Mémorise le personnage et cache la carte."):"Personne d'autre ne doit regarder. Tu découvriras ton rôle secret.";
  $("spy-peek-button").textContent=peekVisible?"🔒 Cacher et passer":"👁️ Voir ma carte (en privé)";
 }
@@ -217,8 +263,8 @@ function finishVotes(){
  votes.forEach(i=>{if(Number.isInteger(i)&&i>=0&&i<counts.length)counts[i]++});
  const max=Math.max(...counts),top=counts.map((n,i)=>n===max?i:-1).filter(i=>i>=0);
  eliminated=top.length===1?top[0]:-1;
- if(mrWhite>=0&&eliminated===mrWhite){
-  $("spy-guess-message").textContent=players[mrWhite]+", c'est ta dernière chance ! Devine le personnage que les joueurs normaux ont reçu. Les autres doivent détourner le regard.";
+ if(mrWhites.has(eliminated)){
+  $("spy-guess-message").textContent=players[eliminated]+", c'est ta dernière chance ! Devine le personnage que les joueurs normaux ont reçu. Les autres doivent détourner le regard.";
   $("spy-guess-input").value="";$("spy-guess-input").setCustomValidity("");
   show("guess");return;
  }
@@ -227,52 +273,48 @@ function finishVotes(){
 $("spy-guess-input").addEventListener("input",event=>event.target.setCustomValidity(""));
 $("spy-guess-form").addEventListener("submit",event=>{
  event.preventDefault();
- if(phase!=="guess"||mrWhite<0)return;
+ if(phase!=="guess"||!mrWhites.has(eliminated))return;
  const entered=$("spy-guess-input").value.trim();
  if(!entered){
   const field=$("spy-guess-input");
   field.setCustomValidity("Écris un nom de personnage.");field.reportValidity();return;
  }
- whiteGuess={text:entered,correct:guessIsCorrect(entered,pair[1])};
+ whiteGuess={player:eliminated,text:entered,correct:guessIsCorrect(entered,pair[1])};
  show("result");renderResult();
 });
 $("spy-guess-pass").addEventListener("click",()=>{
  if(phase!=="guess")return;
- whiteGuess={text:"",correct:false};show("result");renderResult();
+ whiteGuess={player:eliminated,text:"",correct:false};show("result");renderResult();
 });
 function renderResult(){
  const counts=Array(players.length).fill(0);
  votes.forEach(i=>{if(Number.isInteger(i)&&i>=0&&i<counts.length)counts[i]++});
  const common=pair[1],different=pair[2],parts=[];
- if(whiteGuess?.correct){
-  $("spy-final-title").textContent="🎭 Mr White remporte la manche !";
- }else if(eliminated===mrWhite&&mrWhite>=0){
-  $("spy-final-title").textContent="🎯 Mr White démasqué !";
- }else if(eliminated===impostor&&impostor>=0){
-  $("spy-final-title").textContent="🎯 Imposteur démasqué !";
- }else{
-  $("spy-final-title").textContent="🕵️ Personne n'a été démasqué !";
- }
+ if(whiteGuess?.correct)$("spy-final-title").textContent="🎭 "+players[eliminated]+" (Mr White) a deviné !";
+ else if(mrWhites.has(eliminated))$("spy-final-title").textContent="🎯 Un Mr White démasqué !";
+ else if(impostors.has(eliminated))$("spy-final-title").textContent="🎯 Un imposteur démasqué !";
+ else if(eliminated>=0)$("spy-final-title").textContent="🕵️ Un innocent a été désigné !";
+ else $("spy-final-title").textContent="🤝 Égalité des votes !";
  parts.push("Personnage commun : « "+common+" » ("+pair[0]+").");
- if(impostor>=0)parts.push("Imposteur : "+players[impostor]+" avait « "+different+" ».");
- if(mrWhite>=0)parts.push("Mr White : "+players[mrWhite]+" ne connaissait aucun personnage.");
+ if(impostors.size)parts.push("Imposteur"+(impostors.size>1?"s":"")+" : "+
+  [...impostors].map(i=>players[i]).join(", ")+" avaient « "+different+" ».");
+ if(mrWhites.size)parts.push("Mr White : "+
+  [...mrWhites].map(i=>players[i]).join(", ")+" ne connaissaient aucun personnage.");
  if(eliminated<0)parts.push("Égalité des votes : aucun joueur n'a été désigné.");
  else parts.push("Le joueur désigné par les votes était "+players[eliminated]+".");
  if(whiteGuess){
-  parts.push(whiteGuess.text?"Mr White a proposé « "+whiteGuess.text+" » : "+(whiteGuess.correct?"bonne réponse, il gagne !":"mauvaise réponse."):"Mr White n'a pas tenté de réponse.");
+  parts.push(players[whiteGuess.player]+" a proposé « "+(whiteGuess.text||"aucune réponse")+" » : "+
+   (whiteGuess.correct?"bonne réponse, il remporte le défi !":"mauvaise réponse."));
  }
- if(mrWhite>=0&&impostor>=0&&eliminated===mrWhite&&!whiteGuess?.correct)parts.push("Mr White est découvert, mais l'imposteur classique reste en jeu.");
- if(mrWhite>=0&&impostor>=0&&eliminated===impostor)parts.push("L'imposteur est découvert, mais Mr White n'a pas été éliminé.");
  $("spy-final-text").textContent=parts.join(" ");
  const lines=$("spy-final-votes");lines.replaceChildren();
  players.forEach((p,i)=>{
-  const span=document.createElement("span");
-  span.textContent=p+" : "+counts[i]+" vote"+(counts[i]>1?"s":"");
-  lines.append(span);
+  const item=document.createElement("span");
+  item.textContent=p+" : "+counts[i]+" vote"+(counts[i]>1?"s":"");lines.append(item);
  });
 }
 $("spy-next").addEventListener("click",makeRound);
-$("spy-reset").addEventListener("click",()=>{stop();show("setup");$("spy-heading").textContent="Préparer la partie";$("spy-round-label").textContent="3–6 JOUEURS"});
+$("spy-reset").addEventListener("click",()=>{stop();show("setup");$("spy-heading").textContent="Préparer la partie";$("spy-round-label").textContent="3–12 JOUEURS"});
 show("setup");
 })();
 </script><nav class="site-privacy-links" aria-label="Informations du site">
